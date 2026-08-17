@@ -12,10 +12,18 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_blockstorage_availability_zones_v3",
-			Category:         "Data Sources",
+			Category:         "Block Storage / Cinder",
 			ShortDescription: `Get a list of Block Storage availability zones from OpenStack`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"block",
+				"storage",
+				"cinder",
+				"blockstorage",
+				"availability",
+				"zones",
+				"v3",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -56,10 +64,17 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_blockstorage_quotaset_v3",
-			Category:         "Data Sources",
+			Category:         "Block Storage / Cinder",
 			ShortDescription: `Get information on a BlockStorage Quotaset v3 of a project.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"block",
+				"storage",
+				"cinder",
+				"blockstorage",
+				"quotaset",
+				"v3",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -155,99 +170,18 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
-			Type:             "openstack_blockstorage_snapshot_v2",
-			Category:         "Data Sources",
-			ShortDescription: `Get information on an OpenStack Snapshot.`,
-			Description:      ``,
-			Keywords:         []string{},
-			Arguments: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V2 Block Storage client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
-				},
-				resource.Attribute{
-					Name:        "name",
-					Description: `(Optional) The name of the snapshot.`,
-				},
-				resource.Attribute{
-					Name:        "status",
-					Description: `(Optional) The status of the snapshot.`,
-				},
-				resource.Attribute{
-					Name:        "volume_id",
-					Description: `(Optional) The ID of the snapshot's volume.`,
-				},
-				resource.Attribute{
-					Name:        "most_recent",
-					Description: `(Optional) Pick the most recently created snapshot if there are multiple results. ## Attributes Reference The following attributes are exported:`,
-				},
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "name",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "status",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "volume_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "description",
-					Description: `The snapshot's description.`,
-				},
-				resource.Attribute{
-					Name:        "size",
-					Description: `The size of the snapshot.`,
-				},
-				resource.Attribute{
-					Name:        "metadata",
-					Description: `The snapshot's metadata.`,
-				},
-			},
-			Attributes: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "name",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "status",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "volume_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "description",
-					Description: `The snapshot's description.`,
-				},
-				resource.Attribute{
-					Name:        "size",
-					Description: `The size of the snapshot.`,
-				},
-				resource.Attribute{
-					Name:        "metadata",
-					Description: `The snapshot's metadata.`,
-				},
-			},
-		},
-		&resource.Resource{
-			Name:             "",
 			Type:             "openstack_blockstorage_snapshot_v3",
-			Category:         "Data Sources",
+			Category:         "Block Storage / Cinder",
 			ShortDescription: `Get information on an OpenStack Snapshot.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"block",
+				"storage",
+				"cinder",
+				"blockstorage",
+				"snapshot",
+				"v3",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -326,108 +260,23 @@ var (
 				resource.Attribute{
 					Name:        "metadata",
 					Description: `The snapshot's metadata.`,
-				},
-			},
-		},
-		&resource.Resource{
-			Name:             "",
-			Type:             "openstack_blockstorage_volume_v2",
-			Category:         "Data Sources",
-			ShortDescription: `Get information on an OpenStack Volume.`,
-			Description:      ``,
-			Keywords:         []string{},
-			Arguments: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V2 Block Storage client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
-				},
-				resource.Attribute{
-					Name:        "name",
-					Description: `(Optional) The name of the volume.`,
-				},
-				resource.Attribute{
-					Name:        "status",
-					Description: `(Optional) The status of the volume.`,
-				},
-				resource.Attribute{
-					Name:        "metadata",
-					Description: `(Optional) Metadata key/value pairs associated with the volume. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found volume. In addition, the following attributes are exported:`,
-				},
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "name",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "status",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "metadata",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "volume_type",
-					Description: `The type of the volume.`,
-				},
-				resource.Attribute{
-					Name:        "bootable",
-					Description: `Indicates if the volume is bootable.`,
-				},
-				resource.Attribute{
-					Name:        "size",
-					Description: `The size of the volume in GBs.`,
-				},
-				resource.Attribute{
-					Name:        "source_volume_id",
-					Description: `The ID of the volume from which the current volume was created.`,
-				},
-			},
-			Attributes: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "name",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "status",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "metadata",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "volume_type",
-					Description: `The type of the volume.`,
-				},
-				resource.Attribute{
-					Name:        "bootable",
-					Description: `Indicates if the volume is bootable.`,
-				},
-				resource.Attribute{
-					Name:        "size",
-					Description: `The size of the volume in GBs.`,
-				},
-				resource.Attribute{
-					Name:        "source_volume_id",
-					Description: `The ID of the volume from which the current volume was created.`,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_blockstorage_volume_v3",
-			Category:         "Data Sources",
+			Category:         "Block Storage / Cinder",
 			ShortDescription: `Get information on an OpenStack Volume.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"block",
+				"storage",
+				"cinder",
+				"blockstorage",
+				"volume",
+				"v3",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -478,12 +327,12 @@ var (
 					Description: `The ID of the volume from which the current volume was created.`,
 				},
 				resource.Attribute{
-					Name:        "multiattach",
-					Description: `Indicates if the volume can be attached to more then one server.`,
-				},
-				resource.Attribute{
 					Name:        "host",
 					Description: `The OpenStack host on which the volume is located.`,
+				},
+				resource.Attribute{
+					Name:        "attachment",
+					Description: `If a volume is attached to an instance, this attribute will display the Attachment ID, Instance ID, and the Device as the Instance sees it.`,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -520,22 +369,93 @@ var (
 					Description: `The ID of the volume from which the current volume was created.`,
 				},
 				resource.Attribute{
-					Name:        "multiattach",
-					Description: `Indicates if the volume can be attached to more then one server.`,
-				},
-				resource.Attribute{
 					Name:        "host",
 					Description: `The OpenStack host on which the volume is located.`,
+				},
+				resource.Attribute{
+					Name:        "attachment",
+					Description: `If a volume is attached to an instance, this attribute will display the Attachment ID, Instance ID, and the Device as the Instance sees it.`,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_compute_aggregate_v2",
+			Category:         "Compute / Nova",
+			ShortDescription: `Get information on Openstack Host Aggregate`,
+			Description:      ``,
+			Keywords: []string{
+				"compute",
+				"nova",
+				"aggregate",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Compute client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Required) The name of the host aggregate. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found Host Aggregate. In addition, the following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "zone",
+					Description: `Availability zone of the Host Aggregate`,
+				},
+				resource.Attribute{
+					Name:        "metadata",
+					Description: `Metadata of the Host Aggregate`,
+				},
+				resource.Attribute{
+					Name:        "hosts",
+					Description: `List of Hypervisors contained in the Host Aggregate`,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "zone",
+					Description: `Availability zone of the Host Aggregate`,
+				},
+				resource.Attribute{
+					Name:        "metadata",
+					Description: `Metadata of the Host Aggregate`,
+				},
+				resource.Attribute{
+					Name:        "hosts",
+					Description: `List of Hypervisors contained in the Host Aggregate`,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_compute_availability_zones_v2",
-			Category:         "Data Sources",
+			Category:         "Compute / Nova",
 			ShortDescription: `Get a list of availability zones from OpenStack`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"compute",
+				"nova",
+				"availability",
+				"zones",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -560,11 +480,16 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_compute_flavor_v2",
-			Category:         "Data Sources",
+			Category:         "Compute / Nova",
 			ShortDescription: `Get information on an OpenStack Flavor.`,
 			Description:      ``,
 			Icon:             "flavor-gray.svg",
-			Keywords:         []string{},
+			Keywords: []string{
+				"compute",
+				"nova",
+				"flavor",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -599,6 +524,10 @@ var (
 					Description: `(Optional) The amount of VCPUs.`,
 				},
 				resource.Attribute{
+					Name:        "description",
+					Description: `(Optional) The description of the flavor.`,
+				},
+				resource.Attribute{
 					Name:        "swap",
 					Description: `(Optional) The amount of swap (in gigabytes).`,
 				},
@@ -624,20 +553,122 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
-			Type:             "openstack_compute_keypair_v2",
-			Category:         "Data Sources",
-			ShortDescription: `Get information on an OpenStack Keypair.`,
+			Type:             "openstack_compute_hypervisor_v2",
+			Category:         "Compute / Nova",
+			ShortDescription: `Get information on Openstack Hypervisor`,
 			Description:      ``,
-			Icon:             "keypair-gray.svg",
-			Keywords:         []string{},
+			Keywords: []string{
+				"compute",
+				"nova",
+				"hypervisor",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
 					Description: `(Optional) The region in which to obtain the V2 Compute client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
 				},
 				resource.Attribute{
-					Name:        "name",
-					Description: `(Required) The unique name of the keypair. ## Attributes Reference The following attributes are exported:`,
+					Name:        "hostname",
+					Description: `(Optional) The hostname of the hypervisor. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found Hypervisor. In addition, the following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "hostname",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "host_ip",
+					Description: `The IP address of the Hypervisor`,
+				},
+				resource.Attribute{
+					Name:        "state",
+					Description: `The state of the hypervisor (` + "`" + `up` + "`" + ` or ` + "`" + `down` + "`" + `)`,
+				},
+				resource.Attribute{
+					Name:        "status",
+					Description: `The status of the hypervisor (` + "`" + `enabled` + "`" + ` or ` + "`" + `disabled` + "`" + `)`,
+				},
+				resource.Attribute{
+					Name:        "type",
+					Description: `The type of the hypervisor (example: ` + "`" + `QEMU` + "`" + `)`,
+				},
+				resource.Attribute{
+					Name:        "vcpus",
+					Description: `The number of virtual CPUs the hypervisor can provide`,
+				},
+				resource.Attribute{
+					Name:        "memory",
+					Description: `The number in MegaBytes of memory the hypervisor can provide`,
+				},
+				resource.Attribute{
+					Name:        "disk",
+					Description: `The amount in GigaBytes of local storage the hypervisor can provide`,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "hostname",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "host_ip",
+					Description: `The IP address of the Hypervisor`,
+				},
+				resource.Attribute{
+					Name:        "state",
+					Description: `The state of the hypervisor (` + "`" + `up` + "`" + ` or ` + "`" + `down` + "`" + `)`,
+				},
+				resource.Attribute{
+					Name:        "status",
+					Description: `The status of the hypervisor (` + "`" + `enabled` + "`" + ` or ` + "`" + `disabled` + "`" + `)`,
+				},
+				resource.Attribute{
+					Name:        "type",
+					Description: `The type of the hypervisor (example: ` + "`" + `QEMU` + "`" + `)`,
+				},
+				resource.Attribute{
+					Name:        "vcpus",
+					Description: `The number of virtual CPUs the hypervisor can provide`,
+				},
+				resource.Attribute{
+					Name:        "memory",
+					Description: `The number in MegaBytes of memory the hypervisor can provide`,
+				},
+				resource.Attribute{
+					Name:        "disk",
+					Description: `The amount in GigaBytes of local storage the hypervisor can provide`,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_compute_instance_v2",
+			Category:         "Compute / Nova",
+			ShortDescription: `Get information on an OpenStack Instance`,
+			Description:      ``,
+			Icon:             "server-gray.svg",
+			Keywords: []string{
+				"compute",
+				"nova",
+				"instance",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Compute client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
+				resource.Attribute{
+					Name:        "id",
+					Description: `(Required) The UUID of the instance ## Attributes Reference In addition to the above, the following attributes are exported:`,
 				},
 				resource.Attribute{
 					Name:        "region",
@@ -645,6 +676,224 @@ var (
 				},
 				resource.Attribute{
 					Name:        "name",
+					Description: `The name of the server.`,
+				},
+				resource.Attribute{
+					Name:        "image_id",
+					Description: `The image ID used to create the server.`,
+				},
+				resource.Attribute{
+					Name:        "image_name",
+					Description: `The image name used to create the server.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_id",
+					Description: `The flavor ID used to create the server.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_name",
+					Description: `The flavor name used to create the server.`,
+				},
+				resource.Attribute{
+					Name:        "user_data",
+					Description: `The user data added when the server was created.`,
+				},
+				resource.Attribute{
+					Name:        "security_groups",
+					Description: `An array of security group names associated with this server.`,
+				},
+				resource.Attribute{
+					Name:        "availability_zone",
+					Description: `The availability zone of this server.`,
+				},
+				resource.Attribute{
+					Name:        "network",
+					Description: `An array of maps, detailed below.`,
+				},
+				resource.Attribute{
+					Name:        "access_ip_v4",
+					Description: `The first IPv4 address assigned to this server.`,
+				},
+				resource.Attribute{
+					Name:        "access_ip_v6",
+					Description: `The first IPv6 address assigned to this server.`,
+				},
+				resource.Attribute{
+					Name:        "key_pair",
+					Description: `The name of the key pair assigned to this server.`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `A set of string tags assigned to this server.`,
+				},
+				resource.Attribute{
+					Name:        "metadata",
+					Description: `A set of key/value pairs made available to the server.`,
+				},
+				resource.Attribute{
+					Name:        "created",
+					Description: `The creation time of the instance.`,
+				},
+				resource.Attribute{
+					Name:        "updated",
+					Description: `The time when the instance was last updated. The ` + "`" + `network` + "`" + ` block is defined as:`,
+				},
+				resource.Attribute{
+					Name:        "uuid",
+					Description: `The UUID of the network`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `The name of the network`,
+				},
+				resource.Attribute{
+					Name:        "fixed_ip_v4",
+					Description: `The IPv4 address assigned to this network port.`,
+				},
+				resource.Attribute{
+					Name:        "fixed_ip_v6",
+					Description: `The IPv6 address assigned to this network port.`,
+				},
+				resource.Attribute{
+					Name:        "port",
+					Description: `The port UUID for this network`,
+				},
+				resource.Attribute{
+					Name:        "mac",
+					Description: `The MAC address assigned to this network interface.`,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `The name of the server.`,
+				},
+				resource.Attribute{
+					Name:        "image_id",
+					Description: `The image ID used to create the server.`,
+				},
+				resource.Attribute{
+					Name:        "image_name",
+					Description: `The image name used to create the server.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_id",
+					Description: `The flavor ID used to create the server.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_name",
+					Description: `The flavor name used to create the server.`,
+				},
+				resource.Attribute{
+					Name:        "user_data",
+					Description: `The user data added when the server was created.`,
+				},
+				resource.Attribute{
+					Name:        "security_groups",
+					Description: `An array of security group names associated with this server.`,
+				},
+				resource.Attribute{
+					Name:        "availability_zone",
+					Description: `The availability zone of this server.`,
+				},
+				resource.Attribute{
+					Name:        "network",
+					Description: `An array of maps, detailed below.`,
+				},
+				resource.Attribute{
+					Name:        "access_ip_v4",
+					Description: `The first IPv4 address assigned to this server.`,
+				},
+				resource.Attribute{
+					Name:        "access_ip_v6",
+					Description: `The first IPv6 address assigned to this server.`,
+				},
+				resource.Attribute{
+					Name:        "key_pair",
+					Description: `The name of the key pair assigned to this server.`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `A set of string tags assigned to this server.`,
+				},
+				resource.Attribute{
+					Name:        "metadata",
+					Description: `A set of key/value pairs made available to the server.`,
+				},
+				resource.Attribute{
+					Name:        "created",
+					Description: `The creation time of the instance.`,
+				},
+				resource.Attribute{
+					Name:        "updated",
+					Description: `The time when the instance was last updated. The ` + "`" + `network` + "`" + ` block is defined as:`,
+				},
+				resource.Attribute{
+					Name:        "uuid",
+					Description: `The UUID of the network`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `The name of the network`,
+				},
+				resource.Attribute{
+					Name:        "fixed_ip_v4",
+					Description: `The IPv4 address assigned to this network port.`,
+				},
+				resource.Attribute{
+					Name:        "fixed_ip_v6",
+					Description: `The IPv6 address assigned to this network port.`,
+				},
+				resource.Attribute{
+					Name:        "port",
+					Description: `The port UUID for this network`,
+				},
+				resource.Attribute{
+					Name:        "mac",
+					Description: `The MAC address assigned to this network interface.`,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_compute_keypair_v2",
+			Category:         "Compute / Nova",
+			ShortDescription: `Get information on an OpenStack Keypair.`,
+			Description:      ``,
+			Icon:             "keypair-gray.svg",
+			Keywords: []string{
+				"compute",
+				"nova",
+				"keypair",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Compute client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Required) The unique name of the keypair.`,
+				},
+				resource.Attribute{
+					Name:        "user_id",
+					Description: `(Optional) The user id of the owner of the key pair. This parameter can be specified only if the provider is configured to use the credentials of an OpenStack administrator. ## Attributes Reference The following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "user_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -666,6 +915,10 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "user_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "fingerprint",
 					Description: `The fingerprint of the OpenSSH key.`,
 				},
@@ -678,10 +931,15 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_compute_limits_v2",
-			Category:         "Data Sources",
+			Category:         "Compute / Nova",
 			ShortDescription: `Get information on a Compute Limits of a project.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"compute",
+				"nova",
+				"limits",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -866,10 +1124,15 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_compute_quotaset_v2",
-			Category:         "Data Sources",
+			Category:         "Compute / Nova",
 			ShortDescription: `Get information on a Compute Quotaset of a project.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"compute",
+				"nova",
+				"quotaset",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -1013,11 +1276,100 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
+			Type:             "openstack_compute_servergroup_v2",
+			Category:         "Compute / Nova",
+			ShortDescription: `Get information on an OpenStack server group.`,
+			Description:      ``,
+			Icon:             "stack-gray.svg",
+			Keywords: []string{
+				"compute",
+				"nova",
+				"servergroup",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Compute client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Required) The name of the server group. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found server group. In addition, the following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "user_id",
+					Description: `User ID of the server group.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `Project ID of the server group.`,
+				},
+				resource.Attribute{
+					Name:        "policies",
+					Description: `Policy name associated with the server group.`,
+				},
+				resource.Attribute{
+					Name:        "rules",
+					Description: `Rules which are applied to specified policy.`,
+				},
+				resource.Attribute{
+					Name:        "members",
+					Description: `The instances that are part of this server group.`,
+				},
+				resource.Attribute{
+					Name:        "metadata",
+					Description: `Metadata of the server group.`,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "user_id",
+					Description: `User ID of the server group.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `Project ID of the server group.`,
+				},
+				resource.Attribute{
+					Name:        "policies",
+					Description: `Policy name associated with the server group.`,
+				},
+				resource.Attribute{
+					Name:        "rules",
+					Description: `Rules which are applied to specified policy.`,
+				},
+				resource.Attribute{
+					Name:        "members",
+					Description: `The instances that are part of this server group.`,
+				},
+				resource.Attribute{
+					Name:        "metadata",
+					Description: `Metadata of the server group.`,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
 			Type:             "openstack_containerinfra_cluster_v1",
-			Category:         "Data Sources",
+			Category:         "Container Infra / Magnum",
 			ShortDescription: `Get information on an OpenStack Magnum cluster.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"container",
+				"infra",
+				"magnum",
+				"containerinfra",
+				"cluster",
+				"v1",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -1096,6 +1448,10 @@ var (
 					Description: `The number of master nodes for the cluster.`,
 				},
 				resource.Attribute{
+					Name:        "master_lb_enabled",
+					Description: `Whether a load balancer is created for the master cluster nodes.`,
+				},
+				resource.Attribute{
 					Name:        "node_count",
 					Description: `The number of nodes for the cluster.`,
 				},
@@ -1118,6 +1474,30 @@ var (
 				resource.Attribute{
 					Name:        "stack_id",
 					Description: `UUID of the Orchestration service stack.`,
+				},
+				resource.Attribute{
+					Name:        "kubeconfig",
+					Description: `The Kubernetes cluster's credentials`,
+				},
+				resource.Attribute{
+					Name:        "raw_config",
+					Description: `The raw kubeconfig file`,
+				},
+				resource.Attribute{
+					Name:        "host",
+					Description: `The cluster's API server URL`,
+				},
+				resource.Attribute{
+					Name:        "cluster_ca_certificate",
+					Description: `The cluster's CA certificate`,
+				},
+				resource.Attribute{
+					Name:        "client_key",
+					Description: `The client's RSA key`,
+				},
+				resource.Attribute{
+					Name:        "client_certificate",
+					Description: `The client's certificate`,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -1190,6 +1570,10 @@ var (
 					Description: `The number of master nodes for the cluster.`,
 				},
 				resource.Attribute{
+					Name:        "master_lb_enabled",
+					Description: `Whether a load balancer is created for the master cluster nodes.`,
+				},
+				resource.Attribute{
 					Name:        "node_count",
 					Description: `The number of nodes for the cluster.`,
 				},
@@ -1213,15 +1597,46 @@ var (
 					Name:        "stack_id",
 					Description: `UUID of the Orchestration service stack.`,
 				},
+				resource.Attribute{
+					Name:        "kubeconfig",
+					Description: `The Kubernetes cluster's credentials`,
+				},
+				resource.Attribute{
+					Name:        "raw_config",
+					Description: `The raw kubeconfig file`,
+				},
+				resource.Attribute{
+					Name:        "host",
+					Description: `The cluster's API server URL`,
+				},
+				resource.Attribute{
+					Name:        "cluster_ca_certificate",
+					Description: `The cluster's CA certificate`,
+				},
+				resource.Attribute{
+					Name:        "client_key",
+					Description: `The client's RSA key`,
+				},
+				resource.Attribute{
+					Name:        "client_certificate",
+					Description: `The client's certificate`,
+				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_containerinfra_clustertemplate_v1",
-			Category:         "Data Sources",
+			Category:         "Container Infra / Magnum",
 			ShortDescription: `Get information on an OpenStack Magnum cluster template.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"container",
+				"infra",
+				"magnum",
+				"containerinfra",
+				"clustertemplate",
+				"v1",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -1359,6 +1774,10 @@ var (
 					Name:        "volume_driver",
 					Description: `The name of the driver that is used for the volumes of the cluster nodes.`,
 				},
+				resource.Attribute{
+					Name:        "hidden",
+					Description: `Indicates whether the ClusterTemplate is hidden or not.`,
+				},
 			},
 			Attributes: []resource.Attribute{
 				resource.Attribute{
@@ -1489,15 +1908,26 @@ var (
 					Name:        "volume_driver",
 					Description: `The name of the driver that is used for the volumes of the cluster nodes.`,
 				},
+				resource.Attribute{
+					Name:        "hidden",
+					Description: `Indicates whether the ClusterTemplate is hidden or not.`,
+				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_containerinfra_nodegroup_v1",
-			Category:         "Data Sources",
+			Category:         "Container Infra / Magnum",
 			ShortDescription: `Get information on an OpenStack Magnum node group.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"container",
+				"infra",
+				"magnum",
+				"containerinfra",
+				"nodegroup",
+				"v1",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -1621,11 +2051,114 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
+			Type:             "openstack_dns_zone_share_v2",
+			Category:         "DNS / Designate",
+			ShortDescription: `Data source for retrieving shared DNS zone in the OpenStack DNS Service (Designate V2).`,
+			Description:      ``,
+			Keywords: []string{
+				"dns",
+				"designate",
+				"zone",
+				"share",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 DNS client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new DNS zone share data source.`,
+				},
+				resource.Attribute{
+					Name:        "zone_id",
+					Description: `(Required) The ID of the DNS zone for which to get share.`,
+				},
+				resource.Attribute{
+					Name:        "share_id",
+					Description: `(Optional) The ID of the DNS zone share to retrieve. If provided, the data source returns only the share with this ID.`,
+				},
+				resource.Attribute{
+					Name:        "all_projects",
+					Description: `(Optional) If set to ` + "`" + `true` + "`" + `, the data source will search across all projects. If set to ` + "`" + `false` + "`" + `, it will only search within the current project. Defaults to ` + "`" + `false` + "`" + `.`,
+				},
+				resource.Attribute{
+					Name:        "target_project_id",
+					Description: `(Optional) If provided, the data source returns the share with this target project ID.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `(Optional) The owner project ID. If omitted, it is derived from the zone share details. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found DNS share. In addition, the following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "zone_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "share_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "all_projects",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "target_project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "share_id",
+					Description: `The ID of the zone share.`,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "zone_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "share_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "all_projects",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "target_project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "share_id",
+					Description: `The ID of the zone share.`,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
 			Type:             "openstack_dns_zone_v2",
-			Category:         "Data Sources",
+			Category:         "DNS / Designate",
 			ShortDescription: `Get information on an OpenStack DNS Zone.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"dns",
+				"designate",
+				"zone",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -1797,39 +2330,218 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
-			Type:             "openstack_fw_policy_v1",
-			Category:         "Data Sources",
-			ShortDescription: `Get information on an OpenStack Firewall Policy.`,
+			Type:             "openstack_fw_group_v2",
+			Category:         "FWaaS / Neutron",
+			ShortDescription: `Get information on an OpenStack Firewall Group V2.`,
 			Description:      ``,
-			Icon:             "firewall-gray.svg",
-			Keywords:         []string{},
+			Keywords: []string{
+				"fwaas",
+				"neutron",
+				"fw",
+				"group",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Neutron client. A Neutron client is needed to retrieve firewall group ids. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Optional) The name of the firewall group.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `(Optional) Human-readable description of the firewall group.`,
+				},
+				resource.Attribute{
+					Name:        "group_id",
+					Description: `(Optional) The ID of the firewall group.`,
+				},
+				resource.Attribute{
+					Name:        "tenant_id",
+					Description: `(Optional) - This argument conflicts and is interchangeable with ` + "`" + `project_id` + "`" + `. The owner of the firewall group.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `(Optional) - This argument conflicts and is interchangeable with ` + "`" + `tenant_id` + "`" + `. The owner of the firewall group.`,
+				},
+				resource.Attribute{
+					Name:        "shared",
+					Description: `(Optional) The sharing status of the firewall group.`,
+				},
+				resource.Attribute{
+					Name:        "admin_state_up",
+					Description: `(Optional) Administrative up/down status for the firewall group.`,
+				},
+				resource.Attribute{
+					Name:        "ingress_firewall_policy_id",
+					Description: `(Optional) The ingress policy ID of the firewall group.`,
+				},
+				resource.Attribute{
+					Name:        "egress_firewall_policy_id",
+					Description: `(Optional) The egress policy ID of the firewall group.`,
+				},
+				resource.Attribute{
+					Name:        "status",
+					Description: `(Optional) Enabled status for the firewall group. ## Attributes Reference The following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "group_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tenant_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "shared",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "admin_state_up",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "ingress_firewall_policy_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "egress_firewall_policy_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "ports",
+					Description: `Ports associated with the firewall group.`,
+				},
+				resource.Attribute{
+					Name:        "status",
+					Description: `See Argument Reference above.`,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "group_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tenant_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "shared",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "admin_state_up",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "ingress_firewall_policy_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "egress_firewall_policy_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "ports",
+					Description: `Ports associated with the firewall group.`,
+				},
+				resource.Attribute{
+					Name:        "status",
+					Description: `See Argument Reference above.`,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_fw_policy_v2",
+			Category:         "FWaaS / Neutron",
+			ShortDescription: `Get information on an OpenStack Firewall Policy V2.`,
+			Description:      ``,
+			Keywords: []string{
+				"fwaas",
+				"neutron",
+				"fw",
+				"policy",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
 					Description: `(Optional) The region in which to obtain the V2 Neutron client. A Neutron client is needed to retrieve firewall policy ids. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
 				},
 				resource.Attribute{
-					Name:        "policy_id",
-					Description: `(Optional) The ID of the firewall policy.`,
-				},
-				resource.Attribute{
 					Name:        "name",
 					Description: `(Optional) The name of the firewall policy.`,
 				},
 				resource.Attribute{
+					Name:        "description",
+					Description: `(Optional) Human-readable description of the policy.`,
+				},
+				resource.Attribute{
+					Name:        "policy_id",
+					Description: `(Optional) The ID of the firewall policy.`,
+				},
+				resource.Attribute{
 					Name:        "tenant_id",
-					Description: `(Optional) The owner of the firewall policy. ## Attributes Reference The following attributes are exported:`,
+					Description: `(Optional) - This argument conflicts and is interchangeable with ` + "`" + `project_id` + "`" + `. The owner of the firewall policy.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `(Optional) - This argument conflicts and is interchangeable with ` + "`" + `tenant_id` + "`" + `. The owner of the firewall policy.`,
+				},
+				resource.Attribute{
+					Name:        "shared",
+					Description: `(Optional) Whether this policy is shared across all projects.`,
+				},
+				resource.Attribute{
+					Name:        "audited",
+					Description: `(Optional) Whether this policy has been audited. ## Attributes Reference The following attributes are exported:`,
 				},
 				resource.Attribute{
 					Name:        "region",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "policy_id",
+					Name:        "name",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "name",
+					Name:        "policy_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -1837,16 +2549,16 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "description",
-					Description: `The description of the firewall policy.`,
-				},
-				resource.Attribute{
-					Name:        "audited",
-					Description: `The audit status of the firewall policy.`,
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
 					Name:        "shared",
 					Description: `The sharing status of the firewall policy.`,
+				},
+				resource.Attribute{
+					Name:        "audited",
+					Description: `The audit status of the firewall policy.`,
 				},
 				resource.Attribute{
 					Name:        "rules",
@@ -1859,11 +2571,11 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "policy_id",
+					Name:        "name",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "name",
+					Name:        "policy_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -1871,16 +2583,16 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "description",
-					Description: `The description of the firewall policy.`,
-				},
-				resource.Attribute{
-					Name:        "audited",
-					Description: `The audit status of the firewall policy.`,
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
 					Name:        "shared",
 					Description: `The sharing status of the firewall policy.`,
+				},
+				resource.Attribute{
+					Name:        "audited",
+					Description: `The audit status of the firewall policy.`,
 				},
 				resource.Attribute{
 					Name:        "rules",
@@ -1890,11 +2602,223 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
+			Type:             "openstack_fw_rule_v2",
+			Category:         "FWaaS / Neutron",
+			ShortDescription: `Get information on an OpenStack Firewall Rule V2.`,
+			Description:      ``,
+			Keywords: []string{
+				"fwaas",
+				"neutron",
+				"fw",
+				"rule",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Neutron client. A Neutron client is needed to retrieve firewall policy ids. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
+				resource.Attribute{
+					Name:        "rule_id",
+					Description: `(Optional) The ID of the firewall rule.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Optional) The name of the firewall rule.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `(Optional) The description of the firewall rule.`,
+				},
+				resource.Attribute{
+					Name:        "tenant_id",
+					Description: `(Optional) - This argument conflicts and is interchangeable with ` + "`" + `project_id` + "`" + `. The owner of the firewall rule.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `(Optional) - This argument conflicts and is interchangeable with ` + "`" + `tenant_id` + "`" + `. The owner of the firewall rule.`,
+				},
+				resource.Attribute{
+					Name:        "protocol",
+					Description: `(Optional) The protocol type on which the firewall rule operates.`,
+				},
+				resource.Attribute{
+					Name:        "action",
+					Description: `(Optional) Action to be taken when the firewall rule matches.`,
+				},
+				resource.Attribute{
+					Name:        "ip_version",
+					Description: `(Optional) IP version, either 4 (default) or 6.`,
+				},
+				resource.Attribute{
+					Name:        "source_ip_address",
+					Description: `(Optional) The source IP address on which the firewall rule operates.`,
+				},
+				resource.Attribute{
+					Name:        "source_port",
+					Description: `(Optional) The source port on which the firewall rule operates.`,
+				},
+				resource.Attribute{
+					Name:        "destination_ip_address",
+					Description: `(Optional) The destination IP address on which the firewall rule operates.`,
+				},
+				resource.Attribute{
+					Name:        "destination_port",
+					Description: `(Optional) The destination port on which the firewall rule operates.`,
+				},
+				resource.Attribute{
+					Name:        "shared",
+					Description: `The sharing status of the firewall policy.`,
+				},
+				resource.Attribute{
+					Name:        "enabled",
+					Description: `Enabled status for the firewall rule. ## Attributes Reference The following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "rule_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tenant_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "protocol",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "action",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "ip_version",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "source_ip_address",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "source_port",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "destination_ip_address",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "destination_port",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "shared",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "enabled",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "firewall_policy_id",
+					Description: `The ID of the firewall policy the rule belongs to.`,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "rule_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tenant_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "protocol",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "action",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "ip_version",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "source_ip_address",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "source_port",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "destination_ip_address",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "destination_port",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "shared",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "enabled",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "firewall_policy_id",
+					Description: `The ID of the firewall policy the rule belongs to.`,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
 			Type:             "openstack_identity_auth_scope_v3",
-			Category:         "Data Sources",
+			Category:         "Identity / Keystone",
 			ShortDescription: `Get authentication information from the current authenticated scope.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"identity",
+				"keystone",
+				"auth",
+				"scope",
+				"v3",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "name",
@@ -1902,7 +2826,11 @@ var (
 				},
 				resource.Attribute{
 					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V3 Identity client. A Identity client is needed to retrieve tokens IDs. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the name given to the scope. In addition, the following attributes are exported:`,
+					Description: `(Optional) The region in which to obtain the V3 Identity client. A Identity client is needed to retrieve tokens IDs. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
+				resource.Attribute{
+					Name:        "set_token_id",
+					Description: `(Optional) A boolean argument that determines whether to export the current auth scope token ID. When set to ` + "`" + `true` + "`" + `, the ` + "`" + `token_id` + "`" + ` attribute will contain an unencrypted token that can be used for further API calls.`,
 				},
 				resource.Attribute{
 					Name:        "user_name",
@@ -1943,6 +2871,10 @@ var (
 				resource.Attribute{
 					Name:        "project_domain_id",
 					Description: `The domain ID of the project.`,
+				},
+				resource.Attribute{
+					Name:        "token_id",
+					Description: `The token ID of the scope.`,
 				},
 				resource.Attribute{
 					Name:        "roles",
@@ -2037,6 +2969,10 @@ var (
 				resource.Attribute{
 					Name:        "project_domain_id",
 					Description: `The domain ID of the project.`,
+				},
+				resource.Attribute{
+					Name:        "token_id",
+					Description: `The token ID of the scope.`,
 				},
 				resource.Attribute{
 					Name:        "roles",
@@ -2095,10 +3031,15 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_identity_endpoint_v3",
-			Category:         "Data Sources",
+			Category:         "Identity / Keystone",
 			ShortDescription: `Get information on an OpenStack Endpoint.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"identity",
+				"keystone",
+				"endpoint",
+				"v3",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -2199,10 +3140,15 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_identity_group_v3",
-			Category:         "Data Sources",
+			Category:         "Identity / Keystone",
 			ShortDescription: `Get information on an OpenStack Group.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"identity",
+				"keystone",
+				"group",
+				"v3",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "name",
@@ -2254,12 +3200,70 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
+			Type:             "openstack_identity_project_ids_v3",
+			Category:         "Identity / Keystone",
+			ShortDescription: `Provides a list of OpenStack Project IDs.`,
+			Description:      ``,
+			Keywords: []string{
+				"identity",
+				"keystone",
+				"project",
+				"ids",
+				"v3",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V3 Keystone client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Optional) The name of the project. Cannot be used simultaneously with ` + "`" + `name_regex` + "`" + `.`,
+				},
+				resource.Attribute{
+					Name:        "name_regex",
+					Description: `(Optional) The regular expression of the name of the project. Cannot be used simultaneously with ` + "`" + `name` + "`" + `. Unlike filtering by ` + "`" + `name` + "`" + ` the ` + "`" + `name_regex` + "`" + ` filtering does by client on the result of OpenStack search query.`,
+				},
+				resource.Attribute{
+					Name:        "domain_id",
+					Description: `(Optional) The domain projects belongs to.`,
+				},
+				resource.Attribute{
+					Name:        "enabled",
+					Description: `(Optional) Whether the project is enabled or disabled. Valid values are ` + "`" + `true` + "`" + ` and ` + "`" + `false` + "`" + `. Default is ` + "`" + `true` + "`" + `.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Optional) The name of the project.`,
+				},
+				resource.Attribute{
+					Name:        "parent_id",
+					Description: `(Optional) The parent of the project.`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `(Optional) Tags for the project. ## Attributes Reference ` + "`" + `ids` + "`" + ` is set to the list of Openstack Project IDs.`,
+				},
+			},
+			Attributes: []resource.Attribute{},
+		},
+		&resource.Resource{
+			Name:             "",
 			Type:             "openstack_identity_project_v3",
-			Category:         "Data Sources",
+			Category:         "Identity / Keystone",
 			ShortDescription: `Get information on an OpenStack Project.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"identity",
+				"keystone",
+				"project",
+				"v3",
+			},
 			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V3 Keystone client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
 				resource.Attribute{
 					Name:        "domain_id",
 					Description: `(Optional) The domain this project belongs to.`,
@@ -2282,7 +3286,15 @@ var (
 				},
 				resource.Attribute{
 					Name:        "tags",
-					Description: `(Optional) Tags for the project. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found project. In addition, the following attributes are exported:`,
+					Description: `(Optional) Tags for the project.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `(Optional) The id of the project. Conflicts with any of the above arguments. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found project. In addition, the following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
 					Name:        "description",
@@ -2313,12 +3325,16 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "region",
-					Description: `The region the project is located in.`,
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
 				},
 			},
 			Attributes: []resource.Attribute{
 				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "description",
 					Description: `The description of the project.`,
 				},
@@ -2347,30 +3363,39 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "region",
-					Description: `The region the project is located in.`,
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_identity_role_v3",
-			Category:         "Data Sources",
+			Category:         "Identity / Keystone",
 			ShortDescription: `Get information on an OpenStack Role.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"identity",
+				"keystone",
+				"role",
+				"v3",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V3 Keystone client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
+				resource.Attribute{
 					Name:        "name",
-					Description: `The name of the role.`,
+					Description: `(Required) The name of the role.`,
 				},
 				resource.Attribute{
 					Name:        "domain_id",
-					Description: `(Optional) The domain the role belongs to.`,
+					Description: `(Optional) The domain the role belongs to. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found role. In addition, the following attributes are exported:`,
 				},
 				resource.Attribute{
 					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V3 Keystone client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found role. In addition, the following attributes are exported:`,
+					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
 					Name:        "name",
@@ -2378,24 +3403,20 @@ var (
 				},
 				resource.Attribute{
 					Name:        "domain_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "region",
 					Description: `See Argument Reference above.`,
 				},
 			},
 			Attributes: []resource.Attribute{
 				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "name",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
 					Name:        "domain_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "region",
 					Description: `See Argument Reference above.`,
 				},
 			},
@@ -2403,10 +3424,15 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_identity_service_v3",
-			Category:         "Data Sources",
+			Category:         "Identity / Keystone",
 			ShortDescription: `Get information on an OpenStack Service.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"identity",
+				"keystone",
+				"service",
+				"v3",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -2471,11 +3497,20 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_identity_user_v3",
-			Category:         "Data Sources",
+			Category:         "Identity / Keystone",
 			ShortDescription: `Get information on an OpenStack User.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"identity",
+				"keystone",
+				"user",
+				"v3",
+			},
 			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V3 Keystone client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
 				resource.Attribute{
 					Name:        "default_project_id",
 					Description: `(Optional) The default project this user belongs to.`,
@@ -2509,6 +3544,10 @@ var (
 					Description: `(Optional) The unique ID of the user. ## Attributes Reference The following attributes are exported:`,
 				},
 				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "default_project_id",
 					Description: `See Argument Reference above.`,
 				},
@@ -2535,10 +3574,6 @@ var (
 				resource.Attribute{
 					Name:        "protocol_id",
 					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "region",
-					Description: `The region the user is located in.`,
 				},
 				resource.Attribute{
 					Name:        "unique_id",
@@ -2551,6 +3586,10 @@ var (
 			},
 			Attributes: []resource.Attribute{
 				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "default_project_id",
 					Description: `See Argument Reference above.`,
 				},
@@ -2577,10 +3616,6 @@ var (
 				resource.Attribute{
 					Name:        "protocol_id",
 					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "region",
-					Description: `The region the user is located in.`,
 				},
 				resource.Attribute{
 					Name:        "unique_id",
@@ -2595,10 +3630,16 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_images_image_ids_v2",
-			Category:         "Data Sources",
+			Category:         "Images / Glance",
 			ShortDescription: `Provides a list of Openstack Image IDs`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"images",
+				"glance",
+				"image",
+				"ids",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -2634,23 +3675,31 @@ var (
 				},
 				resource.Attribute{
 					Name:        "sort",
-					Description: `(Optional) Sorts the response by one or more attribute and sort direction combinations. You can also set multiple sort keys and directions. Default direction is ` + "`" + `desc` + "`" + `. Use the comma (,) character to separate multiple values. For example expression ` + "`" + `sort = "name:asc,status"` + "`" + ` sorts ascending by name and descending by status. ` + "`" + `sort` + "`" + ` cannot be used simultaneously with ` + "`" + `sort_key` + "`" + `. If both are present in a configuration then only ` + "`" + `sort` + "`" + ` will be used.`,
-				},
-				resource.Attribute{
-					Name:        "sort_direction",
-					Description: `(Optional) Order the results in either ` + "`" + `asc` + "`" + ` or ` + "`" + `desc` + "`" + `. Can be applied only with ` + "`" + `sort_key` + "`" + `. Defaults to ` + "`" + `asc` + "`" + ``,
-				},
-				resource.Attribute{
-					Name:        "sort_key",
-					Description: `(Optional) Sort images based on a certain key. Defaults to ` + "`" + `name` + "`" + `. ` + "`" + `sort_key` + "`" + ` cannot be used simultaneously with ` + "`" + `sort` + "`" + `. If both are present in a configuration then only ` + "`" + `sort` + "`" + ` will be used.`,
+					Description: `(Optional) Sorts the response by one or more attribute and sort direction combinations. You can also set multiple sort keys and directions. Default direction is ` + "`" + `desc` + "`" + `. Use the comma (,) character to separate multiple values. For example expression ` + "`" + `sort = "name:asc,status"` + "`" + ` sorts ascending by name and descending by status.`,
 				},
 				resource.Attribute{
 					Name:        "tag",
 					Description: `(Optional) Search for images with a specific tag.`,
 				},
 				resource.Attribute{
+					Name:        "tags",
+					Description: `(Optional) A list of tags required to be set on the image (all specified tags must be in the images tag list for it to be matched).`,
+				},
+				resource.Attribute{
 					Name:        "visibility",
-					Description: `(Optional) The visibility of the image. Must be one of "public", "private", "community", or "shared". Defaults to "private". ## Attributes Reference ` + "`" + `ids` + "`" + ` is set to the list of Openstack Image IDs.`,
+					Description: `(Optional) The visibility of the image. Must be one of "public", "private", "community", or "shared". Defaults to "private".`,
+				},
+				resource.Attribute{
+					Name:        "hidden",
+					Description: `(Optional) Whether or not the image is hidden from public list.`,
+				},
+				resource.Attribute{
+					Name:        "container_format",
+					Description: `(Optional) The container format of the image.`,
+				},
+				resource.Attribute{
+					Name:        "disk_format",
+					Description: `(Optional) The disk format of the image. ## Attributes Reference ` + "`" + `ids` + "`" + ` is set to the list of Openstack Image IDs.`,
 				},
 			},
 			Attributes: []resource.Attribute{},
@@ -2658,11 +3707,16 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_images_image_v2",
-			Category:         "Data Sources",
+			Category:         "Images / Glance",
 			ShortDescription: `Get information on an OpenStack Image.`,
 			Description:      ``,
 			Icon:             "image-gray.svg",
-			Keywords:         []string{},
+			Keywords: []string{
+				"images",
+				"glance",
+				"image",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -2674,7 +3728,11 @@ var (
 				},
 				resource.Attribute{
 					Name:        "name",
-					Description: `(Optional) The name of the image.`,
+					Description: `(Optional) The name of the image. Cannot be used simultaneously with ` + "`" + `name_regex` + "`" + `.`,
+				},
+				resource.Attribute{
+					Name:        "name_regex",
+					Description: `(Optional) The regular expressian of the name of the image. Cannot be used simultaneously with ` + "`" + `name` + "`" + `. Unlike filtering by ` + "`" + `name` + "`" + ` the ` + "`" + `name_regex` + "`" + ` filtering does by client on the result of OpenStack search query.`,
 				},
 				resource.Attribute{
 					Name:        "owner",
@@ -2693,16 +3751,16 @@ var (
 					Description: `(Optional) The maximum size (in bytes) of the image to return.`,
 				},
 				resource.Attribute{
-					Name:        "sort_direction",
-					Description: `(Optional) Order the results in either ` + "`" + `asc` + "`" + ` or ` + "`" + `desc` + "`" + `.`,
-				},
-				resource.Attribute{
-					Name:        "sort_key",
-					Description: `(Optional) Sort images based on a certain key. Defaults to ` + "`" + `name` + "`" + `.`,
+					Name:        "sort",
+					Description: `(Optional) Sorts the response by one or more attribute and sort direction combinations. You can also set multiple sort keys and directions. Default direction is ` + "`" + `desc` + "`" + `. Use the comma (,) character to separate multiple values. For example expression ` + "`" + `sort = "name:asc,status"` + "`" + ` sorts ascending by name and descending by status.`,
 				},
 				resource.Attribute{
 					Name:        "tag",
 					Description: `(Optional) Search for images with a specific tag.`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `(Optional) A list of tags required to be set on the image (all specified tags must be in the images tag list for it to be matched).`,
 				},
 				resource.Attribute{
 					Name:        "visibility",
@@ -2714,7 +3772,15 @@ var (
 				},
 				resource.Attribute{
 					Name:        "member_status",
-					Description: `(Optional) The status of the image. Must be one of "accepted", "pending", "rejected", or "all". ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found image. In addition, the following attributes are exported:`,
+					Description: `(Optional) The status of the image. Must be one of "accepted", "pending", "rejected", or "all".`,
+				},
+				resource.Attribute{
+					Name:        "container_format",
+					Description: `(Optional) The container format of the image.`,
+				},
+				resource.Attribute{
+					Name:        "disk_format",
+					Description: `(Optional) The disk format of the image. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found image. In addition, the following attributes are exported:`,
 				},
 				resource.Attribute{
 					Name:        "checksum",
@@ -2750,7 +3816,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "schema",
-					Description: `The path to the JSON-schema that represent the image or image`,
+					Description: `The path to the JSON-schema that represent the image`,
 				},
 				resource.Attribute{
 					Name:        "size_bytes",
@@ -2800,7 +3866,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "schema",
-					Description: `The path to the JSON-schema that represent the image or image`,
+					Description: `The path to the JSON-schema that represent the image`,
 				},
 				resource.Attribute{
 					Name:        "size_bytes",
@@ -2819,10 +3885,17 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_keymanager_container_v1",
-			Category:         "Data Sources",
+			Category:         "Key Manager / Barbican",
 			ShortDescription: `Get information on a V1 Barbican container resource within OpenStack.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"key",
+				"manager",
+				"barbican",
+				"keymanager",
+				"container",
+				"v1",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -2991,10 +4064,17 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_keymanager_secret_v1",
-			Category:         "Data Sources",
+			Category:         "Key Manager / Barbican",
 			ShortDescription: `Get information on a V1 Barbican secret resource within OpenStack.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"key",
+				"manager",
+				"barbican",
+				"keymanager",
+				"secret",
+				"v1",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -3250,11 +4330,948 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
+			Type:             "openstack_lb_flavor_v2",
+			Category:         "Load Balancing as a Service / Octavia",
+			ShortDescription: `Get information on an OpenStack Load Balancer Flavor.`,
+			Description:      ``,
+			Keywords: []string{
+				"load",
+				"balancing",
+				"as",
+				"a",
+				"service",
+				"octavia",
+				"lb",
+				"flavor",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Load Balancer client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_id",
+					Description: `(Optional) The ID of the flavor. Exactly one of ` + "`" + `name` + "`" + `, ` + "`" + `flavor_id` + "`" + ` is required to be set.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Optional) The name of the flavor. Exactly one of ` + "`" + `name` + "`" + `, ` + "`" + `flavor_id` + "`" + ` is required to be set. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found flavor. In addition, the following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `The name of the flavor.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `The description of the flavor.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_id",
+					Description: `The ID of the flavor.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_profile_id",
+					Description: `The ID of the flavor profile.`,
+				},
+				resource.Attribute{
+					Name:        "enabled",
+					Description: `Is the flavor enabled.`,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "name",
+					Description: `The name of the flavor.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `The description of the flavor.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_id",
+					Description: `The ID of the flavor.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_profile_id",
+					Description: `The ID of the flavor profile.`,
+				},
+				resource.Attribute{
+					Name:        "enabled",
+					Description: `Is the flavor enabled.`,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_lb_flavorprofile_v2",
+			Category:         "Load Balancing as a Service / Octavia",
+			ShortDescription: `Get information on an OpenStack Load Balancer Flavorprofile.`,
+			Description:      ``,
+			Keywords: []string{
+				"load",
+				"balancing",
+				"as",
+				"a",
+				"service",
+				"octavia",
+				"lb",
+				"flavorprofile",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Load Balancer client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
+				resource.Attribute{
+					Name:        "flavorprofile_id",
+					Description: `(Optional) The ID of the flavorprofile. Conflicts with ` + "`" + `name` + "`" + ` and ` + "`" + `provider_name` + "`" + `.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Optional) The name of the flavorprofile. Conflicts with ` + "`" + `flavorprofile_id` + "`" + `.`,
+				},
+				resource.Attribute{
+					Name:        "provider_name",
+					Description: `(Optional) The name of the provider that the flavorprofile uses. Conflicts with ` + "`" + `flavorprofile_id` + "`" + `. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found flavorprofile. In addition, the following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `The name of the flavorprofile.`,
+				},
+				resource.Attribute{
+					Name:        "provider_name",
+					Description: `The name of the provider that the flavorprofile uses.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_data",
+					Description: `Extra data of the flavorprofile depending on the provider.`,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "name",
+					Description: `The name of the flavorprofile.`,
+				},
+				resource.Attribute{
+					Name:        "provider_name",
+					Description: `The name of the provider that the flavorprofile uses.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_data",
+					Description: `Extra data of the flavorprofile depending on the provider.`,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_lb_listener_v2",
+			Category:         "Load Balancing as a Service / Octavia",
+			ShortDescription: `Get information on an OpenStack Load Balancer Listener.`,
+			Description:      ``,
+			Keywords: []string{
+				"load",
+				"balancing",
+				"as",
+				"a",
+				"service",
+				"octavia",
+				"lb",
+				"listener",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Load Balancer client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
+				resource.Attribute{
+					Name:        "listener_id",
+					Description: `(Optional) The ID of the listener. Exactly one of ` + "`" + `name` + "`" + `, ` + "`" + `listener_id` + "`" + ` is required to be set.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Optional) The name of the listener. Exactly one of ` + "`" + `name` + "`" + `, ` + "`" + `listener_id` + "`" + ` is required to be set.`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `(Optional) A set of tags applied to the loadbalancer's listener. The loadbalancer' listener will be returned if it has all of the specified tags.`,
+				},
+				resource.Attribute{
+					Name:        "loadbalancer_id",
+					Description: `(Optional) The ID of the load balancer associated with the requested listener.`,
+				},
+				resource.Attribute{
+					Name:        "protocol",
+					Description: `The protocol of the requested listener.`,
+				},
+				resource.Attribute{
+					Name:        "protocol_port",
+					Description: `The port on which the requested listener accepts client traffic. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found listener. In addition, the following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `The owner (project/tenant) ID of the listener.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `The name of the listener.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `The description of the listener.`,
+				},
+				resource.Attribute{
+					Name:        "protocol",
+					Description: `The protocol to loadbalance.`,
+				},
+				resource.Attribute{
+					Name:        "protocol_port",
+					Description: `The port on which to listen to client traffic that is associated with the Loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "default_pool_id",
+					Description: `The UUID of default pool.`,
+				},
+				resource.Attribute{
+					Name:        "default_pool",
+					Description: `The default pool with which the Listener is associated.`,
+				},
+				resource.Attribute{
+					Name:        "loadbalancers",
+					Description: `A list of load balancer IDs.`,
+				},
+				resource.Attribute{
+					Name:        "connection_limit",
+					Description: `The maximum number of connections allowed for the Loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "sni_container_refs",
+					Description: `The list of references to TLS secrets.`,
+				},
+				resource.Attribute{
+					Name:        "default_tls_container_ref",
+					Description: `A reference to a Barbican container of TLS secrets.`,
+				},
+				resource.Attribute{
+					Name:        "admin_state_up",
+					Description: `The administrative state of the Listener.`,
+				},
+				resource.Attribute{
+					Name:        "pools",
+					Description: `Pools are the pools which are part of this listener.`,
+				},
+				resource.Attribute{
+					Name:        "l7policies",
+					Description: `L7policies are the L7 policies which are part of this listener.`,
+				},
+				resource.Attribute{
+					Name:        "provisioning_status",
+					Description: `The provisioning status of the Listener.`,
+				},
+				resource.Attribute{
+					Name:        "timeout_client_data",
+					Description: `Frontend client inactivity timeout in milliseconds.`,
+				},
+				resource.Attribute{
+					Name:        "timeout_member_data",
+					Description: `Backend member inactivity timeout in milliseconds.`,
+				},
+				resource.Attribute{
+					Name:        "timeout_member_connect",
+					Description: `Backend member connection timeout in milliseconds.`,
+				},
+				resource.Attribute{
+					Name:        "timeout_tcp_inspect",
+					Description: `Time, in milliseconds, to wait for additional TCP packets for content inspection.`,
+				},
+				resource.Attribute{
+					Name:        "insert_headers",
+					Description: `A dictionary of optional headers to insert into the request before it is sent to the backend member.`,
+				},
+				resource.Attribute{
+					Name:        "allowed_cidrs",
+					Description: `A list of IPv4, IPv6 or mix of both CIDRs.`,
+				},
+				resource.Attribute{
+					Name:        "tls_ciphers",
+					Description: `List of ciphers in OpenSSL format (colon-separated).`,
+				},
+				resource.Attribute{
+					Name:        "tls_versions",
+					Description: `A list of TLS protocol versions.`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `Tags is a list of resource tags.`,
+				},
+				resource.Attribute{
+					Name:        "alpn_protocols",
+					Description: `A list of ALPN protocols.`,
+				},
+				resource.Attribute{
+					Name:        "client_authentication",
+					Description: `The TLS client authentication mode.`,
+				},
+				resource.Attribute{
+					Name:        "client_ca_tls_container_ref",
+					Description: `The ref of the key manager service secret containing a PEM format client CA certificate bundle for TERMINATED_HTTPS listeners.`,
+				},
+				resource.Attribute{
+					Name:        "client_crl_container_ref",
+					Description: `The URI of the key manager service secret containing a PEM format CA revocation list file for TERMINATED_HTTPS listeners.`,
+				},
+				resource.Attribute{
+					Name:        "hsts_include_subdomains",
+					Description: `Defines whether the includeSubDomains directive should be added to the Strict-Transport-Security HTTP response header.`,
+				},
+				resource.Attribute{
+					Name:        "hsts_max_age",
+					Description: `The value of the max_age directive for the Strict-Transport-Security HTTP response header.`,
+				},
+				resource.Attribute{
+					Name:        "hsts_preload",
+					Description: `Defines whether the preload directive should be added to the Strict-Transport-Security HTTP response header.`,
+				},
+				resource.Attribute{
+					Name:        "operating_status",
+					Description: `The operating status of the resource.`,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `The owner (project/tenant) ID of the listener.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `The name of the listener.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `The description of the listener.`,
+				},
+				resource.Attribute{
+					Name:        "protocol",
+					Description: `The protocol to loadbalance.`,
+				},
+				resource.Attribute{
+					Name:        "protocol_port",
+					Description: `The port on which to listen to client traffic that is associated with the Loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "default_pool_id",
+					Description: `The UUID of default pool.`,
+				},
+				resource.Attribute{
+					Name:        "default_pool",
+					Description: `The default pool with which the Listener is associated.`,
+				},
+				resource.Attribute{
+					Name:        "loadbalancers",
+					Description: `A list of load balancer IDs.`,
+				},
+				resource.Attribute{
+					Name:        "connection_limit",
+					Description: `The maximum number of connections allowed for the Loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "sni_container_refs",
+					Description: `The list of references to TLS secrets.`,
+				},
+				resource.Attribute{
+					Name:        "default_tls_container_ref",
+					Description: `A reference to a Barbican container of TLS secrets.`,
+				},
+				resource.Attribute{
+					Name:        "admin_state_up",
+					Description: `The administrative state of the Listener.`,
+				},
+				resource.Attribute{
+					Name:        "pools",
+					Description: `Pools are the pools which are part of this listener.`,
+				},
+				resource.Attribute{
+					Name:        "l7policies",
+					Description: `L7policies are the L7 policies which are part of this listener.`,
+				},
+				resource.Attribute{
+					Name:        "provisioning_status",
+					Description: `The provisioning status of the Listener.`,
+				},
+				resource.Attribute{
+					Name:        "timeout_client_data",
+					Description: `Frontend client inactivity timeout in milliseconds.`,
+				},
+				resource.Attribute{
+					Name:        "timeout_member_data",
+					Description: `Backend member inactivity timeout in milliseconds.`,
+				},
+				resource.Attribute{
+					Name:        "timeout_member_connect",
+					Description: `Backend member connection timeout in milliseconds.`,
+				},
+				resource.Attribute{
+					Name:        "timeout_tcp_inspect",
+					Description: `Time, in milliseconds, to wait for additional TCP packets for content inspection.`,
+				},
+				resource.Attribute{
+					Name:        "insert_headers",
+					Description: `A dictionary of optional headers to insert into the request before it is sent to the backend member.`,
+				},
+				resource.Attribute{
+					Name:        "allowed_cidrs",
+					Description: `A list of IPv4, IPv6 or mix of both CIDRs.`,
+				},
+				resource.Attribute{
+					Name:        "tls_ciphers",
+					Description: `List of ciphers in OpenSSL format (colon-separated).`,
+				},
+				resource.Attribute{
+					Name:        "tls_versions",
+					Description: `A list of TLS protocol versions.`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `Tags is a list of resource tags.`,
+				},
+				resource.Attribute{
+					Name:        "alpn_protocols",
+					Description: `A list of ALPN protocols.`,
+				},
+				resource.Attribute{
+					Name:        "client_authentication",
+					Description: `The TLS client authentication mode.`,
+				},
+				resource.Attribute{
+					Name:        "client_ca_tls_container_ref",
+					Description: `The ref of the key manager service secret containing a PEM format client CA certificate bundle for TERMINATED_HTTPS listeners.`,
+				},
+				resource.Attribute{
+					Name:        "client_crl_container_ref",
+					Description: `The URI of the key manager service secret containing a PEM format CA revocation list file for TERMINATED_HTTPS listeners.`,
+				},
+				resource.Attribute{
+					Name:        "hsts_include_subdomains",
+					Description: `Defines whether the includeSubDomains directive should be added to the Strict-Transport-Security HTTP response header.`,
+				},
+				resource.Attribute{
+					Name:        "hsts_max_age",
+					Description: `The value of the max_age directive for the Strict-Transport-Security HTTP response header.`,
+				},
+				resource.Attribute{
+					Name:        "hsts_preload",
+					Description: `Defines whether the preload directive should be added to the Strict-Transport-Security HTTP response header.`,
+				},
+				resource.Attribute{
+					Name:        "operating_status",
+					Description: `The operating status of the resource.`,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_lb_loadbalancer_v2",
+			Category:         "Load Balancing as a Service / Octavia",
+			ShortDescription: `Get information on an OpenStack Load Balancer.`,
+			Description:      ``,
+			Icon:             "lb-gray.svg",
+			Keywords: []string{
+				"load",
+				"balancing",
+				"as",
+				"a",
+				"service",
+				"octavia",
+				"lb",
+				"loadbalancer",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Load Balancer client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
+				resource.Attribute{
+					Name:        "loadbalancer_id",
+					Description: `(Optional) The ID of the loadbalancer. Exactly one of ` + "`" + `name` + "`" + `, ` + "`" + `loadbalancer_id` + "`" + ` is required to be set.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Optional) The name of the loadbalancer. Exactly one of ` + "`" + `name` + "`" + `, ` + "`" + `loadbalancer_id` + "`" + ` is required to be set.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `(Optional) The human-readable description for the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "vip_address",
+					Description: `(Optional) The IP address of the loadbalancer's virtual IP (VIP).`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `(Optional) A set of tags applied to the loadbalancer. The load balancer will be returned if it has all of the specified tags.`,
+				},
+				resource.Attribute{
+					Name:        "tags_any",
+					Description: `(Optional) A set of tags. The load balancer will be returned if it has at least one of the specified tags.`,
+				},
+				resource.Attribute{
+					Name:        "tags_not",
+					Description: `(Optional) A set of tags. The load balancer will be returned if it does not have all of the specified tags.`,
+				},
+				resource.Attribute{
+					Name:        "tags_not_any",
+					Description: `(Optional) A set of tags. The load balancer will be returned if it does not have any of the specified tags. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found loadbalancer. In addition, the following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `The name of the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `The description of the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "admin_state_up",
+					Description: `The administrative state of the loadbalancer (true/false).`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `The owner (project/tenant) ID of the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "provisioning_status",
+					Description: `The provisioning status of the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "operating_status",
+					Description: `The operating status of the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "vip_address",
+					Description: `The IP address of the loadbalancer’s virtual IP (VIP).`,
+				},
+				resource.Attribute{
+					Name:        "vip_port_id",
+					Description: `The port ID associated with the VIP.`,
+				},
+				resource.Attribute{
+					Name:        "vip_subnet_id",
+					Description: `The subnet ID associated with the VIP.`,
+				},
+				resource.Attribute{
+					Name:        "vip_network_id",
+					Description: `The network ID associated with the VIP.`,
+				},
+				resource.Attribute{
+					Name:        "vip_qos_policy_id",
+					Description: `The QoS policy ID associated with the VIP, if any.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_id",
+					Description: `The flavor ID used by the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "availability_zone",
+					Description: `The availability zone of the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "loadbalancer_provider",
+					Description: `The loadbalancer driver/provider used by Octavia (for example, ` + "`" + `amphora` + "`" + `).`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `A set of tags applied to the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "listeners",
+					Description: `A list of listener IDs (UUIDs) associated with the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "pools",
+					Description: `A list of pool IDs (UUIDs) associated with the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "additional_vips",
+					Description: `A list of additional VIP IP addresses associated with the loadbalancer.`,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "name",
+					Description: `The name of the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `The description of the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "admin_state_up",
+					Description: `The administrative state of the loadbalancer (true/false).`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `The owner (project/tenant) ID of the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "provisioning_status",
+					Description: `The provisioning status of the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "operating_status",
+					Description: `The operating status of the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "vip_address",
+					Description: `The IP address of the loadbalancer’s virtual IP (VIP).`,
+				},
+				resource.Attribute{
+					Name:        "vip_port_id",
+					Description: `The port ID associated with the VIP.`,
+				},
+				resource.Attribute{
+					Name:        "vip_subnet_id",
+					Description: `The subnet ID associated with the VIP.`,
+				},
+				resource.Attribute{
+					Name:        "vip_network_id",
+					Description: `The network ID associated with the VIP.`,
+				},
+				resource.Attribute{
+					Name:        "vip_qos_policy_id",
+					Description: `The QoS policy ID associated with the VIP, if any.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_id",
+					Description: `The flavor ID used by the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "availability_zone",
+					Description: `The availability zone of the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "loadbalancer_provider",
+					Description: `The loadbalancer driver/provider used by Octavia (for example, ` + "`" + `amphora` + "`" + `).`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `A set of tags applied to the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "listeners",
+					Description: `A list of listener IDs (UUIDs) associated with the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "pools",
+					Description: `A list of pool IDs (UUIDs) associated with the loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "additional_vips",
+					Description: `A list of additional VIP IP addresses associated with the loadbalancer.`,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_lb_pool_v2",
+			Category:         "Load Balancing as a Service / Octavia",
+			ShortDescription: `Get information on an OpenStack Load Balancer Pool.`,
+			Description:      ``,
+			Keywords: []string{
+				"load",
+				"balancing",
+				"as",
+				"a",
+				"service",
+				"octavia",
+				"lb",
+				"pool",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Load Balancer client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
+				resource.Attribute{
+					Name:        "pool_id",
+					Description: `(Optional) The ID of the pool. Exactly one of ` + "`" + `name` + "`" + `, ` + "`" + `pool_id` + "`" + ` is required to be set.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Optional) The name of the pool. Exactly one of ` + "`" + `name` + "`" + `, ` + "`" + `pool_id` + "`" + ` is required to be set.`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `(Optional) A set of tags applied to the loadbalancer's pool. The loadbalancer' pool will be returned if it has all of the specified tags.`,
+				},
+				resource.Attribute{
+					Name:        "loadbalancer_id",
+					Description: `(Optional) The ID of the load balancer associated with the requested pool.`,
+				},
+				resource.Attribute{
+					Name:        "protocol",
+					Description: `The protocol of the requested pool.`,
+				},
+				resource.Attribute{
+					Name:        "lb_method",
+					Description: `The load balancing algorithm to distribute traffic to the pool's members. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found pool. In addition, the following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `The owner (project/tenant) ID of the pool.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `The name of the pool.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `The description of the pool.`,
+				},
+				resource.Attribute{
+					Name:        "protocol",
+					Description: `The protocol to loadbalance.`,
+				},
+				resource.Attribute{
+					Name:        "lb_method",
+					Description: `The load-balancer algorithm, which is round-robin, least-connections, and so on.`,
+				},
+				resource.Attribute{
+					Name:        "listeners",
+					Description: `A list of listeners objects IDs.`,
+				},
+				resource.Attribute{
+					Name:        "members",
+					Description: `A list of member objects IDs.`,
+				},
+				resource.Attribute{
+					Name:        "healthmonitor_id",
+					Description: `The ID of associated health monitor.`,
+				},
+				resource.Attribute{
+					Name:        "admin_state_up",
+					Description: `The administrative state of the Pool, which is up (true) or down (false).`,
+				},
+				resource.Attribute{
+					Name:        "loadbalancers",
+					Description: `A list of load balancer objects IDs.`,
+				},
+				resource.Attribute{
+					Name:        "session_persistence",
+					Description: `Indicates whether connections in the same session will be processed by the same Pool member or not.`,
+				},
+				resource.Attribute{
+					Name:        "alpn_protocols",
+					Description: `A list of ALPN protocols.`,
+				},
+				resource.Attribute{
+					Name:        "ca_tls_container_ref",
+					Description: `The reference of the key manager service secret containing a PEM format CA certificate bundle for tls_enabled pools.`,
+				},
+				resource.Attribute{
+					Name:        "crl_container_ref",
+					Description: `The reference of the key manager service secret containing a PEM format CA revocation list file for tls_enabled pools.`,
+				},
+				resource.Attribute{
+					Name:        "tls_enabled",
+					Description: `When true connections to backend member servers will use TLS encryption.`,
+				},
+				resource.Attribute{
+					Name:        "tls_ciphers",
+					Description: `List of ciphers in OpenSSL format (colon-separated).`,
+				},
+				resource.Attribute{
+					Name:        "tls_container_ref",
+					Description: `The reference to the key manager service secret containing a PKCS12 format certificate/key bundle for tls_enabled pools for TLS client authentication to the member servers.`,
+				},
+				resource.Attribute{
+					Name:        "tls_versions",
+					Description: `A list of TLS protocol versions.`,
+				},
+				resource.Attribute{
+					Name:        "provisioning_status",
+					Description: `The provisioning status of the pool.`,
+				},
+				resource.Attribute{
+					Name:        "operating_status",
+					Description: `The operating status of the pool.`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `Tags is a list of resource tags.`,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `The owner (project/tenant) ID of the pool.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `The name of the pool.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `The description of the pool.`,
+				},
+				resource.Attribute{
+					Name:        "protocol",
+					Description: `The protocol to loadbalance.`,
+				},
+				resource.Attribute{
+					Name:        "lb_method",
+					Description: `The load-balancer algorithm, which is round-robin, least-connections, and so on.`,
+				},
+				resource.Attribute{
+					Name:        "listeners",
+					Description: `A list of listeners objects IDs.`,
+				},
+				resource.Attribute{
+					Name:        "members",
+					Description: `A list of member objects IDs.`,
+				},
+				resource.Attribute{
+					Name:        "healthmonitor_id",
+					Description: `The ID of associated health monitor.`,
+				},
+				resource.Attribute{
+					Name:        "admin_state_up",
+					Description: `The administrative state of the Pool, which is up (true) or down (false).`,
+				},
+				resource.Attribute{
+					Name:        "loadbalancers",
+					Description: `A list of load balancer objects IDs.`,
+				},
+				resource.Attribute{
+					Name:        "session_persistence",
+					Description: `Indicates whether connections in the same session will be processed by the same Pool member or not.`,
+				},
+				resource.Attribute{
+					Name:        "alpn_protocols",
+					Description: `A list of ALPN protocols.`,
+				},
+				resource.Attribute{
+					Name:        "ca_tls_container_ref",
+					Description: `The reference of the key manager service secret containing a PEM format CA certificate bundle for tls_enabled pools.`,
+				},
+				resource.Attribute{
+					Name:        "crl_container_ref",
+					Description: `The reference of the key manager service secret containing a PEM format CA revocation list file for tls_enabled pools.`,
+				},
+				resource.Attribute{
+					Name:        "tls_enabled",
+					Description: `When true connections to backend member servers will use TLS encryption.`,
+				},
+				resource.Attribute{
+					Name:        "tls_ciphers",
+					Description: `List of ciphers in OpenSSL format (colon-separated).`,
+				},
+				resource.Attribute{
+					Name:        "tls_container_ref",
+					Description: `The reference to the key manager service secret containing a PKCS12 format certificate/key bundle for tls_enabled pools for TLS client authentication to the member servers.`,
+				},
+				resource.Attribute{
+					Name:        "tls_versions",
+					Description: `A list of TLS protocol versions.`,
+				},
+				resource.Attribute{
+					Name:        "provisioning_status",
+					Description: `The provisioning status of the pool.`,
+				},
+				resource.Attribute{
+					Name:        "operating_status",
+					Description: `The operating status of the pool.`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `Tags is a list of resource tags.`,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_loadbalancer_flavor_v2",
+			Category:         "Deprecated",
+			ShortDescription: `Get information on an OpenStack Load Balancer Flavor.`,
+			Description:      ``,
+			Keywords: []string{
+				"deprecated",
+				"loadbalancer",
+				"flavor",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Load Balancer client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_id",
+					Description: `(Optional) The ID of the flavor. Exactly one of ` + "`" + `name` + "`" + `, ` + "`" + `flavor_id` + "`" + ` is required to be set.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Optional) The name of the flavor. Exactly one of ` + "`" + `name` + "`" + `, ` + "`" + `flavor_id` + "`" + ` is required to be set. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found flavor. In addition, the following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `The name of the flavor.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `The description of the flavor.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_id",
+					Description: `The ID of the flavor.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_profile_id",
+					Description: `The ID of the flavor profile.`,
+				},
+				resource.Attribute{
+					Name:        "enabled",
+					Description: `Is the flavor enabled.`,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "name",
+					Description: `The name of the flavor.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `The description of the flavor.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_id",
+					Description: `The ID of the flavor.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_profile_id",
+					Description: `The ID of the flavor profile.`,
+				},
+				resource.Attribute{
+					Name:        "enabled",
+					Description: `Is the flavor enabled.`,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
 			Type:             "openstack_networking_addressscope_v2",
-			Category:         "Data Sources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Get information on an OpenStack Address Scope.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"addressscope",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -3315,11 +5332,16 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_floatingip_v2",
-			Category:         "Data Sources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Get information on an OpenStack Floating IP.`,
 			Description:      ``,
 			Icon:             "floatingip-gray.svg",
-			Keywords:         []string{},
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"floatingip",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -3335,7 +5357,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "pool",
-					Description: `(Optional) The name of the pool from which the floating IP belongs to.`,
+					Description: `(Optional) The ID of the network from which the floating IP belongs to.`,
 				},
 				resource.Attribute{
 					Name:        "port_id",
@@ -3388,11 +5410,16 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_network_v2",
-			Category:         "Data Sources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Get information on an OpenStack Network.`,
 			Description:      ``,
 			Icon:             "network-gray.svg",
-			Keywords:         []string{},
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"network",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -3475,6 +5502,10 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "segments",
+					Description: `An array of one or more provider segment objects.`,
+				},
+				resource.Attribute{
 					Name:        "mtu",
 					Description: `See Argument Reference above.`,
 				},
@@ -3525,6 +5556,10 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "segments",
+					Description: `An array of one or more provider segment objects.`,
+				},
+				resource.Attribute{
 					Name:        "mtu",
 					Description: `See Argument Reference above.`,
 				},
@@ -3545,10 +5580,16 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_port_ids_v2",
-			Category:         "Data Sources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Provides a list of Openstack Port IDs.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"port",
+				"ids",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -3616,10 +5657,15 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_port_v2",
-			Category:         "Data Sources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Get information of an OpenStack Port.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"port",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -3912,10 +5958,18 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_qos_bandwidth_limit_rule_v2",
-			Category:         "Data Sources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Get information on an OpenStack QoS Bandwidth limit rule.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"qos",
+				"bandwidth",
+				"limit",
+				"rule",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -3984,10 +6038,18 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_qos_dscp_marking_rule_v2",
-			Category:         "Data Sources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Get information on an OpenStack QoS DSCP marking rule.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"qos",
+				"dscp",
+				"marking",
+				"rule",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -4032,10 +6094,18 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_qos_minimum_bandwidth_rule_v2",
-			Category:         "Data Sources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Get information on an OpenStack QoS minimum bandwidth rule.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"qos",
+				"minimum",
+				"bandwidth",
+				"rule",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -4080,10 +6150,16 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_qos_policy_v2",
-			Category:         "Data Sources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Get information on an OpenStack QoS Policy.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"qos",
+				"policy",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -4192,10 +6268,15 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_quota_v2",
-			Category:         "Data Sources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Get information on a NEtworking Quota of a project.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"quota",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -4300,11 +6381,16 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_router_v2",
-			Category:         "Data Sources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Get information on an OpenStack Floating IP.`,
 			Description:      ``,
 			Icon:             "router-gray.svg",
-			Keywords:         []string{},
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"router",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -4351,6 +6437,10 @@ var (
 					Description: `The network UUID of an external gateway for the router.`,
 				},
 				resource.Attribute{
+					Name:        "external_qos_policy_id",
+					Description: `The QoS policy UUID applied on the external gateway for the router.`,
+				},
+				resource.Attribute{
 					Name:        "availability_zone_hints",
 					Description: `The availability zone that is used to make router resources highly available.`,
 				},
@@ -4361,6 +6451,10 @@ var (
 				resource.Attribute{
 					Name:        "ip_address",
 					Description: `The IP address to set on the router.`,
+				},
+				resource.Attribute{
+					Name:        "routes",
+					Description: `The list of static routes set on the router.`,
 				},
 				resource.Attribute{
 					Name:        "all_tags",
@@ -4377,6 +6471,10 @@ var (
 					Description: `The network UUID of an external gateway for the router.`,
 				},
 				resource.Attribute{
+					Name:        "external_qos_policy_id",
+					Description: `The QoS policy UUID applied on the external gateway for the router.`,
+				},
+				resource.Attribute{
 					Name:        "availability_zone_hints",
 					Description: `The availability zone that is used to make router resources highly available.`,
 				},
@@ -4389,6 +6487,10 @@ var (
 					Description: `The IP address to set on the router.`,
 				},
 				resource.Attribute{
+					Name:        "routes",
+					Description: `The list of static routes set on the router.`,
+				},
+				resource.Attribute{
 					Name:        "all_tags",
 					Description: `The set of string tags applied on the router.`,
 				},
@@ -4397,10 +6499,15 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_secgroup_v2",
-			Category:         "Data Sources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Get information on an OpenStack Security Group.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"secgroup",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -4424,7 +6531,11 @@ var (
 				},
 				resource.Attribute{
 					Name:        "tenant_id",
-					Description: `(Optional) The owner of the security group. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found security group. In addition, the following attributes are exported:`,
+					Description: `(Optional) The owner of the security group.`,
+				},
+				resource.Attribute{
+					Name:        "stateful",
+					Description: `(Optional) Whether the security group is stateful or not. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found security group. In addition, the following attributes are exported:`,
 				},
 				resource.Attribute{
 					Name:        "name",
@@ -4436,6 +6547,10 @@ var (
 				},
 				resource.Attribute{
 					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "stateful",
 					Description: `See Argument Reference above.`,
 				},
 			},
@@ -4452,15 +6567,158 @@ var (
 					Name:        "region",
 					Description: `See Argument Reference above.`,
 				},
+				resource.Attribute{
+					Name:        "stateful",
+					Description: `See Argument Reference above.`,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_networking_segment_v2",
+			Category:         "Networking / Neutron",
+			ShortDescription: `Get information on an OpenStack Network Segment.`,
+			Description:      ``,
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"segment",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Neutron client. A Neutron client is needed to retrieve networks ids. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
+				resource.Attribute{
+					Name:        "segment_id",
+					Description: `(Optional) The ID of the network segment`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Optional) The name of the network segment.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `(Optional) Human-readable description of the network segment.`,
+				},
+				resource.Attribute{
+					Name:        "network_id",
+					Description: `(Optional) The ID of the network.`,
+				},
+				resource.Attribute{
+					Name:        "network_type",
+					Description: `(Optional) The type of the network, such as ` + "`" + `vlan` + "`" + `, ` + "`" + `vxlan` + "`" + `, ` + "`" + `flat` + "`" + `, ` + "`" + `gre` + "`" + `, ` + "`" + `geneve` + "`" + `, or ` + "`" + `local` + "`" + `.`,
+				},
+				resource.Attribute{
+					Name:        "physical_network",
+					Description: `(Optional) The name of the physical network.`,
+				},
+				resource.Attribute{
+					Name:        "segmentation_id",
+					Description: `(Optional) The segmentation ID of the network segment.`,
+				},
+				resource.Attribute{
+					Name:        "revision_sumber",
+					Description: `(Optional) The revision number of the network segment. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found network. In addition, the following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "segment_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "network_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "network_type",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "physical_network",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "segmentation_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "revision_number",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "created_at",
+					Description: `The date and time when the network segment was created.`,
+				},
+				resource.Attribute{
+					Name:        "updated_at",
+					Description: `The date and time when the network segment was last updated.`,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "segment_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "network_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "network_type",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "physical_network",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "segmentation_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "revision_number",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "created_at",
+					Description: `The date and time when the network segment was created.`,
+				},
+				resource.Attribute{
+					Name:        "updated_at",
+					Description: `The date and time when the network segment was last updated.`,
+				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_subnet_ids_v2",
-			Category:         "Data Sources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Provides a list of Openstack Subnet IDs.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"subnet",
+				"ids",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -4507,8 +6765,16 @@ var (
 					Description: `(Optional) The IPv6 Router Advertisement mode. Valid values are ` + "`" + `dhcpv6-stateful` + "`" + `, ` + "`" + `dhcpv6-stateless` + "`" + `, or ` + "`" + `slaac` + "`" + `.`,
 				},
 				resource.Attribute{
+					Name:        "segment_id",
+					Description: `(Optional) The ID of the segment the subnet belongs to. Available when neutron segment extension is enabled.`,
+				},
+				resource.Attribute{
 					Name:        "subnetpool_id",
 					Description: `(Optional) The ID of the subnetpool associated with the subnet.`,
+				},
+				resource.Attribute{
+					Name:        "dns_publish_fixed_ip",
+					Description: `(Optional) If the subnet publishes DNS records.`,
 				},
 				resource.Attribute{
 					Name:        "tags",
@@ -4528,11 +6794,16 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_subnet_v2",
-			Category:         "Data Sources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Get information on an OpenStack Subnet.`,
 			Description:      ``,
 			Icon:             "network-gray.svg",
-			Keywords:         []string{},
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"subnet",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -4583,8 +6854,16 @@ var (
 					Description: `(Optional) The IPv6 Router Advertisement mode. Valid values are ` + "`" + `dhcpv6-stateful` + "`" + `, ` + "`" + `dhcpv6-stateless` + "`" + `, or ` + "`" + `slaac` + "`" + `.`,
 				},
 				resource.Attribute{
+					Name:        "segment_id",
+					Description: `(Optional) The ID of the segment the subnet belongs to. Available when neutron segment extension is enabled.`,
+				},
+				resource.Attribute{
 					Name:        "subnetpool_id",
 					Description: `(Optional) The ID of the subnetpool associated with the subnet.`,
+				},
+				resource.Attribute{
+					Name:        "dns_publish_fixed_ip",
+					Description: `(Optional) If the subnet publishes DNS records.`,
 				},
 				resource.Attribute{
 					Name:        "tags",
@@ -4601,6 +6880,10 @@ var (
 				resource.Attribute{
 					Name:        "dns_nameservers",
 					Description: `DNS Nameservers of the subnet.`,
+				},
+				resource.Attribute{
+					Name:        "service_types",
+					Description: `Service types of the subnet.`,
 				},
 				resource.Attribute{
 					Name:        "host_routes",
@@ -4629,6 +6912,10 @@ var (
 					Description: `DNS Nameservers of the subnet.`,
 				},
 				resource.Attribute{
+					Name:        "service_types",
+					Description: `Service types of the subnet.`,
+				},
+				resource.Attribute{
 					Name:        "host_routes",
 					Description: `Host Routes of the subnet.`,
 				},
@@ -4645,10 +6932,15 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_subnetpool_v2",
-			Category:         "Data Sources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Get information on an OpenStack Subnetpool.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"subnetpool",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -4841,10 +7133,15 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_trunk_v2",
-			Category:         "Data Sources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Get information of an OpenStack Trunk.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"trunk",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -4929,10 +7226,18 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_sharedfilesystem_availability_zones_v2",
-			Category:         "Data Sources",
+			Category:         "Shared Filesystem / Manila",
 			ShortDescription: `Get a list of Shared File System availability zones from OpenStack`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"shared",
+				"filesystem",
+				"manila",
+				"sharedfilesystem",
+				"availability",
+				"zones",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -4961,11 +7266,22 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_sharedfilesystem_share_v2",
-			Category:         "Data Sources",
+			Category:         "Shared Filesystem / Manila",
 			ShortDescription: `Get information on an Shared File System share.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"shared",
+				"filesystem",
+				"manila",
+				"sharedfilesystem",
+				"share",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Shared File System client. A Shared File System client is needed to read a share. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used.`,
+				},
 				resource.Attribute{
 					Name:        "name",
 					Description: `(Optional) The name of the share.`,
@@ -5003,6 +7319,10 @@ var (
 					Description: `(Optional) The level of visibility for the share. length. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found share. In addition, the following attributes are exported:`,
 				},
 				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "name",
 					Description: `See Argument Reference above.`,
 				},
@@ -5037,10 +7357,6 @@ var (
 				resource.Attribute{
 					Name:        "is_public",
 					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "region",
-					Description: `The region in which to obtain the V2 Shared File System client.`,
 				},
 				resource.Attribute{
 					Name:        "availability_zone",
@@ -5061,6 +7377,10 @@ var (
 			},
 			Attributes: []resource.Attribute{
 				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "name",
 					Description: `See Argument Reference above.`,
 				},
@@ -5095,10 +7415,6 @@ var (
 				resource.Attribute{
 					Name:        "is_public",
 					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "region",
-					Description: `The region in which to obtain the V2 Shared File System client.`,
 				},
 				resource.Attribute{
 					Name:        "availability_zone",
@@ -5121,10 +7437,17 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_sharedfilesystem_sharenetwork_v2",
-			Category:         "Data Sources",
+			Category:         "Shared Filesystem / Manila",
 			ShortDescription: `Get information on an Shared File System share network.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"shared",
+				"filesystem",
+				"manila",
+				"sharedfilesystem",
+				"sharenetwork",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -5273,10 +7596,17 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_sharedfilesystem_snapshot_v2",
-			Category:         "Data Sources",
+			Category:         "Shared Filesystem / Manila",
 			ShortDescription: `Get information on an Shared File System snapshot.`,
 			Description:      ``,
-			Keywords:         []string{},
+			Keywords: []string{
+				"shared",
+				"filesystem",
+				"manila",
+				"sharedfilesystem",
+				"snapshot",
+				"v2",
+			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
@@ -5366,57 +7696,175 @@ var (
 				},
 			},
 		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_workflow_workflow_v2",
+			Category:         "Workflow / Mistral",
+			ShortDescription: `Get information on a workflow.`,
+			Description:      ``,
+			Keywords: []string{
+				"workflow",
+				"mistral",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Workflow client.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Optional) The name of the workflow.`,
+				},
+				resource.Attribute{
+					Name:        "namespace",
+					Description: `(Optional) The namespace of the workflow.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `(Optional) The id of the project to retrieve the workflow. Requires admin privileges. ## Attributes Reference ` + "`" + `id` + "`" + ` is set to the ID of the found workflow. In addition, the following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "namespace",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "input",
+					Description: `A set of input parameters required for workflow execution.`,
+				},
+				resource.Attribute{
+					Name:        "definition",
+					Description: `The workflow definition in Mistral v2 DSL.`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `A set of string tags for the workflow.`,
+				},
+				resource.Attribute{
+					Name:        "scope",
+					Description: `Scope (private or public).`,
+				},
+				resource.Attribute{
+					Name:        "created_at",
+					Description: `The date the workflow was created.`,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "namespace",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "input",
+					Description: `A set of input parameters required for workflow execution.`,
+				},
+				resource.Attribute{
+					Name:        "definition",
+					Description: `The workflow definition in Mistral v2 DSL.`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `A set of string tags for the workflow.`,
+				},
+				resource.Attribute{
+					Name:        "scope",
+					Description: `Scope (private or public).`,
+				},
+				resource.Attribute{
+					Name:        "created_at",
+					Description: `The date the workflow was created.`,
+				},
+			},
+		},
 	}
 
 	dataSourcesMap = map[string]int{
 
 		"openstack_blockstorage_availability_zones_v3":       0,
 		"openstack_blockstorage_quotaset_v3":                 1,
-		"openstack_blockstorage_snapshot_v2":                 2,
-		"openstack_blockstorage_snapshot_v3":                 3,
-		"openstack_blockstorage_volume_v2":                   4,
-		"openstack_blockstorage_volume_v3":                   5,
-		"openstack_compute_availability_zones_v2":            6,
-		"openstack_compute_flavor_v2":                        7,
-		"openstack_compute_keypair_v2":                       8,
-		"openstack_compute_limits_v2":                        9,
-		"openstack_compute_quotaset_v2":                      10,
-		"openstack_containerinfra_cluster_v1":                11,
-		"openstack_containerinfra_clustertemplate_v1":        12,
-		"openstack_containerinfra_nodegroup_v1":              13,
-		"openstack_dns_zone_v2":                              14,
-		"openstack_fw_policy_v1":                             15,
-		"openstack_identity_auth_scope_v3":                   16,
-		"openstack_identity_endpoint_v3":                     17,
-		"openstack_identity_group_v3":                        18,
-		"openstack_identity_project_v3":                      19,
-		"openstack_identity_role_v3":                         20,
-		"openstack_identity_service_v3":                      21,
-		"openstack_identity_user_v3":                         22,
-		"openstack_images_image_ids_v2":                      23,
-		"openstack_images_image_v2":                          24,
-		"openstack_keymanager_container_v1":                  25,
-		"openstack_keymanager_secret_v1":                     26,
-		"openstack_networking_addressscope_v2":               27,
-		"openstack_networking_floatingip_v2":                 28,
-		"openstack_networking_network_v2":                    29,
-		"openstack_networking_port_ids_v2":                   30,
-		"openstack_networking_port_v2":                       31,
-		"openstack_networking_qos_bandwidth_limit_rule_v2":   32,
-		"openstack_networking_qos_dscp_marking_rule_v2":      33,
-		"openstack_networking_qos_minimum_bandwidth_rule_v2": 34,
-		"openstack_networking_qos_policy_v2":                 35,
-		"openstack_networking_quota_v2":                      36,
-		"openstack_networking_router_v2":                     37,
-		"openstack_networking_secgroup_v2":                   38,
-		"openstack_networking_subnet_ids_v2":                 39,
-		"openstack_networking_subnet_v2":                     40,
-		"openstack_networking_subnetpool_v2":                 41,
-		"openstack_networking_trunk_v2":                      42,
-		"openstack_sharedfilesystem_availability_zones_v2":   43,
-		"openstack_sharedfilesystem_share_v2":                44,
-		"openstack_sharedfilesystem_sharenetwork_v2":         45,
-		"openstack_sharedfilesystem_snapshot_v2":             46,
+		"openstack_blockstorage_snapshot_v3":                 2,
+		"openstack_blockstorage_volume_v3":                   3,
+		"openstack_compute_aggregate_v2":                     4,
+		"openstack_compute_availability_zones_v2":            5,
+		"openstack_compute_flavor_v2":                        6,
+		"openstack_compute_hypervisor_v2":                    7,
+		"openstack_compute_instance_v2":                      8,
+		"openstack_compute_keypair_v2":                       9,
+		"openstack_compute_limits_v2":                        10,
+		"openstack_compute_quotaset_v2":                      11,
+		"openstack_compute_servergroup_v2":                   12,
+		"openstack_containerinfra_cluster_v1":                13,
+		"openstack_containerinfra_clustertemplate_v1":        14,
+		"openstack_containerinfra_nodegroup_v1":              15,
+		"openstack_dns_zone_share_v2":                        16,
+		"openstack_dns_zone_v2":                              17,
+		"openstack_fw_group_v2":                              18,
+		"openstack_fw_policy_v2":                             19,
+		"openstack_fw_rule_v2":                               20,
+		"openstack_identity_auth_scope_v3":                   21,
+		"openstack_identity_endpoint_v3":                     22,
+		"openstack_identity_group_v3":                        23,
+		"openstack_identity_project_ids_v3":                  24,
+		"openstack_identity_project_v3":                      25,
+		"openstack_identity_role_v3":                         26,
+		"openstack_identity_service_v3":                      27,
+		"openstack_identity_user_v3":                         28,
+		"openstack_images_image_ids_v2":                      29,
+		"openstack_images_image_v2":                          30,
+		"openstack_keymanager_container_v1":                  31,
+		"openstack_keymanager_secret_v1":                     32,
+		"openstack_lb_flavor_v2":                             33,
+		"openstack_lb_flavorprofile_v2":                      34,
+		"openstack_lb_listener_v2":                           35,
+		"openstack_lb_loadbalancer_v2":                       36,
+		"openstack_lb_pool_v2":                               37,
+		"openstack_loadbalancer_flavor_v2":                   38,
+		"openstack_networking_addressscope_v2":               39,
+		"openstack_networking_floatingip_v2":                 40,
+		"openstack_networking_network_v2":                    41,
+		"openstack_networking_port_ids_v2":                   42,
+		"openstack_networking_port_v2":                       43,
+		"openstack_networking_qos_bandwidth_limit_rule_v2":   44,
+		"openstack_networking_qos_dscp_marking_rule_v2":      45,
+		"openstack_networking_qos_minimum_bandwidth_rule_v2": 46,
+		"openstack_networking_qos_policy_v2":                 47,
+		"openstack_networking_quota_v2":                      48,
+		"openstack_networking_router_v2":                     49,
+		"openstack_networking_secgroup_v2":                   50,
+		"openstack_networking_segment_v2":                    51,
+		"openstack_networking_subnet_ids_v2":                 52,
+		"openstack_networking_subnet_v2":                     53,
+		"openstack_networking_subnetpool_v2":                 54,
+		"openstack_networking_trunk_v2":                      55,
+		"openstack_sharedfilesystem_availability_zones_v2":   56,
+		"openstack_sharedfilesystem_share_v2":                57,
+		"openstack_sharedfilesystem_sharenetwork_v2":         58,
+		"openstack_sharedfilesystem_snapshot_v2":             59,
+		"openstack_workflow_workflow_v2":                     60,
 	}
 )
 

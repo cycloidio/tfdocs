@@ -11,13 +11,472 @@ var (
 
 		&resource.Resource{
 			Name:             "",
+			Type:             "openstack_bgpvpn_network_associate_v2",
+			Category:         "BGP VPN / Neutron",
+			ShortDescription: `Manages a V2 BGP VPN network association resource within OpenStack.`,
+			Description:      ``,
+			Keywords: []string{
+				"bgp",
+				"vpn",
+				"neutron",
+				"bgpvpn",
+				"network",
+				"associate",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create a BGP VPN network association. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new BGP VPN network association.`,
+				},
+				resource.Attribute{
+					Name:        "bgpvpn_id",
+					Description: `(Required) The ID of the BGP VPN to which the network will be associated. Changing this creates a new BGP VPN network association`,
+				},
+				resource.Attribute{
+					Name:        "network_id",
+					Description: `(Required) The ID of the network to be associated with the BGP VPN. Changing this creates a new BGP VPN network association.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `(Optional) The ID of the project that owns the BGP VPN network association. Only administrative and users with ` + "`" + `advsvc` + "`" + ` role can specify a project ID other than their own. Changing this creates a new BGP VPN network association. ## Attributes Reference The following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "id",
+					Description: `The ID of the BGP VPN network association.`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "bgpvpn_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "network_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above. ## Import BGP VPN network associations can be imported using the BGP VPN ID and BGP VPN network association ID separated by a slash, e.g.: ` + "`" + `` + "`" + `` + "`" + `hcl $ terraform import openstack_bgpvpn_network_associate_v2.association_1 2145aaa9-edaa-44fb-9815-e47a96677a72/67bb952a-f9d1-4fc8-ae84-082253a879d4 ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "id",
+					Description: `The ID of the BGP VPN network association.`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "bgpvpn_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "network_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above. ## Import BGP VPN network associations can be imported using the BGP VPN ID and BGP VPN network association ID separated by a slash, e.g.: ` + "`" + `` + "`" + `` + "`" + `hcl $ terraform import openstack_bgpvpn_network_associate_v2.association_1 2145aaa9-edaa-44fb-9815-e47a96677a72/67bb952a-f9d1-4fc8-ae84-082253a879d4 ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_bgpvpn_port_associate_v2",
+			Category:         "BGP VPN / Neutron",
+			ShortDescription: `Manages a V2 BGP VPN port association resource within OpenStack.`,
+			Description:      ``,
+			Keywords: []string{
+				"bgp",
+				"vpn",
+				"neutron",
+				"bgpvpn",
+				"port",
+				"associate",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create a BGP VPN port association. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new BGP VPN port association.`,
+				},
+				resource.Attribute{
+					Name:        "bgpvpn_id",
+					Description: `(Required) The ID of the BGP VPN to which the port will be associated. Changing this creates a new BGP VPN port association.`,
+				},
+				resource.Attribute{
+					Name:        "port_id",
+					Description: `(Required) The ID of the port to be associated with the BGP VPN. Changing this creates a new BGP VPN port association.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `(Optional) The ID of the project that owns the port association. Only administrative and users with ` + "`" + `advsvc` + "`" + ` role can specify a project ID other than their own. Changing this creates a new BGP VPN port association.`,
+				},
+				resource.Attribute{
+					Name:        "advertise_fixed_ips",
+					Description: `(Optional) A boolean flag indicating whether fixed IPs should be advertised. Defaults to true.`,
+				},
+				resource.Attribute{
+					Name:        "routes",
+					Description: `(Optional) A list of dictionaries containing the following keys:`,
+				},
+				resource.Attribute{
+					Name:        "type",
+					Description: `(Required) Can be ` + "`" + `prefix` + "`" + ` or ` + "`" + `bgpvpn` + "`" + `. For the ` + "`" + `prefix` + "`" + ` type, the CIDR prefix (v4 or v6) must be specified in the ` + "`" + `prefix` + "`" + ` key. For the ` + "`" + `bgpvpn` + "`" + ` type, the BGP VPN ID must be specified in the ` + "`" + `bgpvpn_id` + "`" + ` key.`,
+				},
+				resource.Attribute{
+					Name:        "prefix",
+					Description: `(Optional) The CIDR prefix (v4 or v6) to be advertised. Required if ` + "`" + `type` + "`" + ` is ` + "`" + `prefix` + "`" + `. Conflicts with ` + "`" + `bgpvpn_id` + "`" + `.`,
+				},
+				resource.Attribute{
+					Name:        "bgpvpn_id",
+					Description: `(Optional) The ID of the BGP VPN to be advertised. Required if ` + "`" + `type` + "`" + ` is ` + "`" + `bgpvpn` + "`" + `. Conflicts with ` + "`" + `prefix` + "`" + `.`,
+				},
+				resource.Attribute{
+					Name:        "local_pref",
+					Description: `(Optional) The BGP LOCAL\_PREF value of the routes that will be advertised. ## Attributes Reference The following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "id",
+					Description: `The ID of the BGP VPN port association.`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "bgpvpn_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "port_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "advertise_fixed_ips",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "routes",
+					Description: `See Argument Reference above. ## Import BGP VPN port associations can be imported using the BGP VPN ID and BGP VPN port association ID separated by a slash, e.g.: ` + "`" + `` + "`" + `` + "`" + `hcl $ terraform import openstack_bgpvpn_port_associate_v2.association_1 5bb44ecf-f8fe-4d75-8fc5-313f96ee2696/8f8fc660-3f28-414e-896a-0c7c51162fcf ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "id",
+					Description: `The ID of the BGP VPN port association.`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "bgpvpn_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "port_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "advertise_fixed_ips",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "routes",
+					Description: `See Argument Reference above. ## Import BGP VPN port associations can be imported using the BGP VPN ID and BGP VPN port association ID separated by a slash, e.g.: ` + "`" + `` + "`" + `` + "`" + `hcl $ terraform import openstack_bgpvpn_port_associate_v2.association_1 5bb44ecf-f8fe-4d75-8fc5-313f96ee2696/8f8fc660-3f28-414e-896a-0c7c51162fcf ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_bgpvpn_router_associate_v2",
+			Category:         "BGP VPN / Neutron",
+			ShortDescription: `Manages a V2 BGP VPN router association resource within OpenStack.`,
+			Description:      ``,
+			Keywords: []string{
+				"bgp",
+				"vpn",
+				"neutron",
+				"bgpvpn",
+				"router",
+				"associate",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create a BGP VPN router association. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new BGP VPN router association.`,
+				},
+				resource.Attribute{
+					Name:        "bgpvpn_id",
+					Description: `(Required) The ID of the BGP VPN to which the router will be associated. Changing this creates a new BGP VPN router association.`,
+				},
+				resource.Attribute{
+					Name:        "router_id",
+					Description: `(Required) The ID of the router to be associated with the BGP VPN. Changing this creates a new BGP VPN router association.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `(Optional) The ID of the project that owns the BGP VPN router association. Only administrative and users with ` + "`" + `advsvc` + "`" + ` role can specify a project ID other than their own. Changing this creates a new BGP VPN router association.`,
+				},
+				resource.Attribute{
+					Name:        "advertise_extra_routes",
+					Description: `(Optional) A boolean flag indicating whether extra routes should be advertised. Defaults to true. ## Attributes Reference The following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "id",
+					Description: `The ID of the BGP VPN router association.`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "bgpvpn_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "router_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "advertise_extra_routes",
+					Description: `See Argument Reference above. ## Import BGP VPN router associations can be imported using the BGP VPN ID and BGP VPN router association ID separated by a slash, e.g.: ` + "`" + `` + "`" + `` + "`" + `hcl $ terraform import openstack_bgpvpn_router_associate_v2.association_1 e26d509e-fc2d-4fb5-8562-619911a9a6bc/3cc9df2d-80db-4536-8ba6-295d1d0f723f ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "id",
+					Description: `The ID of the BGP VPN router association.`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "bgpvpn_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "router_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "advertise_extra_routes",
+					Description: `See Argument Reference above. ## Import BGP VPN router associations can be imported using the BGP VPN ID and BGP VPN router association ID separated by a slash, e.g.: ` + "`" + `` + "`" + `` + "`" + `hcl $ terraform import openstack_bgpvpn_router_associate_v2.association_1 e26d509e-fc2d-4fb5-8562-619911a9a6bc/3cc9df2d-80db-4536-8ba6-295d1d0f723f ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_bgpvpn_v2",
+			Category:         "BGP VPN / Neutron",
+			ShortDescription: `Manages a V2 BGP VPN service resource within OpenStack.`,
+			Description:      ``,
+			Keywords: []string{
+				"bgp",
+				"vpn",
+				"neutron",
+				"bgpvpn",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create a BGP VPN service. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new BGP VPN.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Optional) The name of the BGP VPN. Changing this updates the name of the existing BGP VPN.`,
+				},
+				resource.Attribute{
+					Name:        "type",
+					Description: `(Optional) The type of the BGP VPN (either ` + "`" + `l2` + "`" + ` or ` + "`" + `l3` + "`" + `). Changing this creates a new BGP VPN. Defaults to ` + "`" + `l3` + "`" + `.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `(Optional) The ID of the project that owns the BGPVPN. Only administrative and users with ` + "`" + `advsvc` + "`" + ` role can specify a project ID other than their own. Changing this creates a new BGP VPN.`,
+				},
+				resource.Attribute{
+					Name:        "vni",
+					Description: `(Optional) The globally-assigned VXLAN VNI for the BGP VPN. Changing this creates a new BGP VPN.`,
+				},
+				resource.Attribute{
+					Name:        "local_pref",
+					Description: `(Optional) The default BGP LOCAL\_PREF of routes that will be advertised to the BGP VPN, unless overridden per-route.`,
+				},
+				resource.Attribute{
+					Name:        "route_distinguishers",
+					Description: `(Optional) A list of route distinguisher strings. If specified, one of these RDs will be used to advertise VPN routes.`,
+				},
+				resource.Attribute{
+					Name:        "route_targets",
+					Description: `(Optional) A list of Route Targets that will be both imported and used for export.`,
+				},
+				resource.Attribute{
+					Name:        "import_targets",
+					Description: `(Optional) A list of additional Route Targets that will be imported.`,
+				},
+				resource.Attribute{
+					Name:        "export_targets",
+					Description: `(Optional) A list of additional Route Targets that will be used for export. ## Attributes Reference The following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "id",
+					Description: `The ID of the BGP VPN.`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "type",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "vni",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "local_pref",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "route_distinguishers",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "route_targets",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "import_targets",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "export_targets",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "networks",
+					Description: `A list of network IDs that are associated with the BGP VPN.`,
+				},
+				resource.Attribute{
+					Name:        "routers",
+					Description: `A list of router IDs that are associated with the BGP VPN.`,
+				},
+				resource.Attribute{
+					Name:        "ports",
+					Description: `A list of port IDs that are associated with the BGP VPN.`,
+				},
+				resource.Attribute{
+					Name:        "shared",
+					Description: `Indicates whether the BGP VPN is shared across projects. ## Import BGP VPNs can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + `hcl $ terraform import openstack_bgpvpn_v2.bgpvpn_1 1eec2c66-6be2-4305-af3f-354c9b81f18c ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "id",
+					Description: `The ID of the BGP VPN.`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "type",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "vni",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "local_pref",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "route_distinguishers",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "route_targets",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "import_targets",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "export_targets",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "networks",
+					Description: `A list of network IDs that are associated with the BGP VPN.`,
+				},
+				resource.Attribute{
+					Name:        "routers",
+					Description: `A list of router IDs that are associated with the BGP VPN.`,
+				},
+				resource.Attribute{
+					Name:        "ports",
+					Description: `A list of port IDs that are associated with the BGP VPN.`,
+				},
+				resource.Attribute{
+					Name:        "shared",
+					Description: `Indicates whether the BGP VPN is shared across projects. ## Import BGP VPNs can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + `hcl $ terraform import openstack_bgpvpn_v2.bgpvpn_1 1eec2c66-6be2-4305-af3f-354c9b81f18c ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
 			Type:             "openstack_blockstorage_qos_association_v3",
-			Category:         "Block Storage Resources",
+			Category:         "Block Storage / Cinder",
 			ShortDescription: `Manages a V3 Qos association resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"block",
 				"storage",
+				"cinder",
 				"blockstorage",
 				"qos",
 				"association",
@@ -67,12 +526,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_blockstorage_qos_v3",
-			Category:         "Block Storage Resources",
+			Category:         "Block Storage / Cinder",
 			ShortDescription: `Manages a V3 Quality-Of-Servirce (qos) resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"block",
 				"storage",
+				"cinder",
 				"blockstorage",
 				"qos",
 				"v3",
@@ -132,151 +592,14 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
-			Type:             "openstack_blockstorage_quotaset_v2",
-			Category:         "Block Storage Resources",
-			ShortDescription: `Manages a V2 quotaset resource within OpenStack.`,
-			Description:      ``,
-			Keywords: []string{
-				"block",
-				"storage",
-				"blockstorage",
-				"quotaset",
-				"v2",
-			},
-			Arguments: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `(Optional) The region in which to create the volume. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new quotaset.`,
-				},
-				resource.Attribute{
-					Name:        "project_id",
-					Description: `(Required) ID of the project to manage quotas. Changing this creates a new quotaset.`,
-				},
-				resource.Attribute{
-					Name:        "volumes",
-					Description: `(Optional) Quota value for volumes. Changing this updates the existing quotaset.`,
-				},
-				resource.Attribute{
-					Name:        "snapshots",
-					Description: `(Optional) Quota value for snapshots. Changing this updates the existing quotaset.`,
-				},
-				resource.Attribute{
-					Name:        "gigabytes",
-					Description: `(Optional) Quota value for gigabytes. Changing this updates the existing quotaset.`,
-				},
-				resource.Attribute{
-					Name:        "per_volume_gigabytes",
-					Description: `(Optional) Quota value for gigabytes per volume . Changing this updates the existing quotaset.`,
-				},
-				resource.Attribute{
-					Name:        "backups",
-					Description: `(Optional) Quota value for backups. Changing this updates the existing quotaset.`,
-				},
-				resource.Attribute{
-					Name:        "backup_gigabytes",
-					Description: `(Optional) Quota value for backup gigabytes. Changing this updates the existing quotaset.`,
-				},
-				resource.Attribute{
-					Name:        "groups",
-					Description: `(Optional) Quota value for groups. Changing this updates the existing quotaset.`,
-				},
-				resource.Attribute{
-					Name:        "volume_type_quota",
-					Description: `(Optional) Key/Value pairs for setting quota for volumes types. Possible keys are ` + "`" + `snapshots_<volume_type_name>` + "`" + `, ` + "`" + `volumes_<volume_type_name>` + "`" + ` and ` + "`" + `gigabytes_<volume_type_name>` + "`" + `. ## Attributes Reference The following attributes are exported:`,
-				},
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "project_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "volumes",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "snapshots",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "gigabytes",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "per_volume_gigabytes",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "backups",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "backup_gigabytes",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "groups",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "volume_type_quota",
-					Description: `See Argument Reference above. ## Import Quotasets can be imported using the ` + "`" + `project_id/region` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_blockstorage_quotaset_v2.quotaset_1 2a0f2240-c5e6-41de-896d-e80d97428d6b/region_1 ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-			},
-			Attributes: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "project_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "volumes",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "snapshots",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "gigabytes",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "per_volume_gigabytes",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "backups",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "backup_gigabytes",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "groups",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "volume_type_quota",
-					Description: `See Argument Reference above. ## Import Quotasets can be imported using the ` + "`" + `project_id/region` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_blockstorage_quotaset_v2.quotaset_1 2a0f2240-c5e6-41de-896d-e80d97428d6b/region_1 ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-			},
-		},
-		&resource.Resource{
-			Name:             "",
 			Type:             "openstack_blockstorage_quotaset_v3",
-			Category:         "Block Storage Resources",
+			Category:         "Block Storage / Cinder",
 			ShortDescription: `Manages a V3 quotaset resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"block",
 				"storage",
+				"cinder",
 				"blockstorage",
 				"quotaset",
 				"v3",
@@ -408,104 +731,14 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
-			Type:             "openstack_blockstorage_volume_attach_v2",
-			Category:         "Block Storage Resources",
-			ShortDescription: `Creates an attachment connection to a Block Storage volume`,
-			Description:      ``,
-			Keywords: []string{
-				"block",
-				"storage",
-				"blockstorage",
-				"volume",
-				"attach",
-				"v2",
-			},
-			Arguments: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V2 Block Storage client. A Block Storage client is needed to create a volume attachment. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new volume attachment.`,
-				},
-				resource.Attribute{
-					Name:        "attach_mode",
-					Description: `(Optional) Specify whether to attach the volume as Read-Only (` + "`" + `ro` + "`" + `) or Read-Write (` + "`" + `rw` + "`" + `). Only values of ` + "`" + `ro` + "`" + ` and ` + "`" + `rw` + "`" + ` are accepted. If left unspecified, the Block Storage API will apply a default of ` + "`" + `rw` + "`" + `.`,
-				},
-				resource.Attribute{
-					Name:        "device",
-					Description: `(Optional) The device to tell the Block Storage service this volume will be attached as. This is purely for informational purposes. You can specify ` + "`" + `auto` + "`" + ` or a device such as ` + "`" + `/dev/vdc` + "`" + `.`,
-				},
-				resource.Attribute{
-					Name:        "host_name",
-					Description: `(Required) The host to attach the volume to.`,
-				},
-				resource.Attribute{
-					Name:        "initiator",
-					Description: `(Optional) The iSCSI initiator string to make the connection.`,
-				},
-				resource.Attribute{
-					Name:        "ip_address",
-					Description: `(Optional) The IP address of the ` + "`" + `host_name` + "`" + ` above.`,
-				},
-				resource.Attribute{
-					Name:        "multipath",
-					Description: `(Optional) Whether to connect to this volume via multipath.`,
-				},
-				resource.Attribute{
-					Name:        "os_type",
-					Description: `(Optional) The iSCSI initiator OS type.`,
-				},
-				resource.Attribute{
-					Name:        "platform",
-					Description: `(Optional) The iSCSI initiator platform.`,
-				},
-				resource.Attribute{
-					Name:        "volume_id",
-					Description: `(Required) The ID of the Volume to attach to an Instance.`,
-				},
-				resource.Attribute{
-					Name:        "wwpn",
-					Description: `(Optional) An array of wwpn strings. Used for Fibre Channel connections.`,
-				},
-				resource.Attribute{
-					Name:        "wwnn",
-					Description: `(Optional) A wwnn name. Used for Fibre Channel connections. ## Attributes Reference In addition to the above, the following attributes are exported:`,
-				},
-				resource.Attribute{
-					Name:        "data",
-					Description: `This is a map of key/value pairs that contain the connection information. You will want to pass this information to a provisioner script to finalize the connection. See below for more information.`,
-				},
-				resource.Attribute{
-					Name:        "driver_volume_type",
-					Description: `The storage driver that the volume is based on.`,
-				},
-				resource.Attribute{
-					Name:        "mount_point_base",
-					Description: `A mount point base name for shared storage. ## Volume Connection Data Upon creation of this resource, a ` + "`" + `data` + "`" + ` exported attribute will be available. This attribute is a set of key/value pairs that contains the information required to complete the block storage connection. As an example, creating an iSCSI-based volume will return the following: ` + "`" + `` + "`" + `` + "`" + ` data.access_mode = rw data.auth_method = CHAP data.auth_password = xUhbGKQ8QCwKmHQ2 data.auth_username = Sphn5X4EoyFUUMYVYSA4 data.target_iqn = iqn.2010-10.org.openstack:volume-2d87ed25-c312-4f42-be1d-3b36b014561d data.target_portal = 192.168.255.10:3260 data.volume_id = 2d87ed25-c312-4f42-be1d-3b36b014561d ` + "`" + `` + "`" + `` + "`" + ` This information can then be fed into a provisioner or a template shell script, where the final result would look something like: ` + "`" + `` + "`" + `` + "`" + ` iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --interface default --op new iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --op update -n node.session.auth.authmethod -v ${self.data.auth_method} iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --op update -n node.session.auth.username -v ${self.data.auth_username} iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --op update -n node.session.auth.password -v ${self.data.auth_password} iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --login iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --op update -n node.startup -v automatic iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --rescan ` + "`" + `` + "`" + `` + "`" + ` The contents of ` + "`" + `data` + "`" + ` will vary from each Block Storage service. You must have a good understanding of how the service is configured and how to make the appropriate final connection. However, if used correctly, this has the flexibility to be able to attach OpenStack Block Storage volumes to non-OpenStack resources. ## Import It is not possible to import this resource.`,
-				},
-			},
-			Attributes: []resource.Attribute{
-				resource.Attribute{
-					Name:        "data",
-					Description: `This is a map of key/value pairs that contain the connection information. You will want to pass this information to a provisioner script to finalize the connection. See below for more information.`,
-				},
-				resource.Attribute{
-					Name:        "driver_volume_type",
-					Description: `The storage driver that the volume is based on.`,
-				},
-				resource.Attribute{
-					Name:        "mount_point_base",
-					Description: `A mount point base name for shared storage. ## Volume Connection Data Upon creation of this resource, a ` + "`" + `data` + "`" + ` exported attribute will be available. This attribute is a set of key/value pairs that contains the information required to complete the block storage connection. As an example, creating an iSCSI-based volume will return the following: ` + "`" + `` + "`" + `` + "`" + ` data.access_mode = rw data.auth_method = CHAP data.auth_password = xUhbGKQ8QCwKmHQ2 data.auth_username = Sphn5X4EoyFUUMYVYSA4 data.target_iqn = iqn.2010-10.org.openstack:volume-2d87ed25-c312-4f42-be1d-3b36b014561d data.target_portal = 192.168.255.10:3260 data.volume_id = 2d87ed25-c312-4f42-be1d-3b36b014561d ` + "`" + `` + "`" + `` + "`" + ` This information can then be fed into a provisioner or a template shell script, where the final result would look something like: ` + "`" + `` + "`" + `` + "`" + ` iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --interface default --op new iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --op update -n node.session.auth.authmethod -v ${self.data.auth_method} iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --op update -n node.session.auth.username -v ${self.data.auth_username} iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --op update -n node.session.auth.password -v ${self.data.auth_password} iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --login iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --op update -n node.startup -v automatic iscsiadm -m node -T ${self.data.target_iqn} -p ${self.data.target_portal} --rescan ` + "`" + `` + "`" + `` + "`" + ` The contents of ` + "`" + `data` + "`" + ` will vary from each Block Storage service. You must have a good understanding of how the service is configured and how to make the appropriate final connection. However, if used correctly, this has the flexibility to be able to attach OpenStack Block Storage volumes to non-OpenStack resources. ## Import It is not possible to import this resource.`,
-				},
-			},
-		},
-		&resource.Resource{
-			Name:             "",
 			Type:             "openstack_blockstorage_volume_attach_v3",
-			Category:         "Block Storage Resources",
+			Category:         "Block Storage / Cinder",
 			ShortDescription: `Creates an attachment connection to a Block Storage volume`,
 			Description:      ``,
 			Keywords: []string{
 				"block",
 				"storage",
+				"cinder",
 				"blockstorage",
 				"volume",
 				"attach",
@@ -591,12 +824,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_blockstorage_volume_type_access_v3",
-			Category:         "Block Storage Resources",
+			Category:         "Block Storage / Cinder",
 			ShortDescription: `Manages a V3 volume type access resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"block",
 				"storage",
+				"cinder",
 				"blockstorage",
 				"volume",
 				"type",
@@ -647,12 +881,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_blockstorage_volume_type_v3",
-			Category:         "Block Storage Resources",
+			Category:         "Block Storage / Cinder",
 			ShortDescription: `Manages a V3 volume type resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"block",
 				"storage",
+				"cinder",
 				"blockstorage",
 				"volume",
 				"type",
@@ -725,337 +960,14 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
-			Type:             "openstack_blockstorage_volume_v1",
-			Category:         "Block Storage Resources",
-			ShortDescription: `Manages a V1 volume resource within OpenStack.`,
-			Description:      ``,
-			Keywords: []string{
-				"block",
-				"storage",
-				"blockstorage",
-				"volume",
-				"v1",
-			},
-			Arguments: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `(Optional) The region in which to create the volume. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new volume.`,
-				},
-				resource.Attribute{
-					Name:        "size",
-					Description: `(Required) The size of the volume to create (in gigabytes). Changing this creates a new volume.`,
-				},
-				resource.Attribute{
-					Name:        "name",
-					Description: `(Optional) A unique name for the volume. Changing this updates the volume's name.`,
-				},
-				resource.Attribute{
-					Name:        "description",
-					Description: `(Optional) A description of the volume. Changing this updates the volume's description.`,
-				},
-				resource.Attribute{
-					Name:        "availability_zone",
-					Description: `(Optional) The availability zone for the volume. Changing this creates a new volume.`,
-				},
-				resource.Attribute{
-					Name:        "image_id",
-					Description: `(Optional) The image ID from which to create the volume. Changing this creates a new volume.`,
-				},
-				resource.Attribute{
-					Name:        "snapshot_id",
-					Description: `(Optional) The snapshot ID from which to create the volume. Changing this creates a new volume.`,
-				},
-				resource.Attribute{
-					Name:        "source_vol_id",
-					Description: `(Optional) The volume ID from which to create the volume. Changing this creates a new volume.`,
-				},
-				resource.Attribute{
-					Name:        "metadata",
-					Description: `(Optional) Metadata key/value pairs to associate with the volume. Changing this updates the existing volume metadata.`,
-				},
-				resource.Attribute{
-					Name:        "volume_type",
-					Description: `(Optional) The type of volume to create. Changing this creates a new volume. ## Attributes Reference The following attributes are exported:`,
-				},
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "size",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "name",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "description",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "availability_zone",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "image_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "source_vol_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "snapshot_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "metadata",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "volume_type",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "attachment",
-					Description: `If a volume is attached to an instance, this attribute will display the Attachment ID, Instance ID, and the Device as the Instance sees it. ## Import Volumes can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_blockstorage_volume_v1.volume_1 ea257959-eeb1-4c10-8d33-26f0409a755d ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-			},
-			Attributes: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "size",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "name",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "description",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "availability_zone",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "image_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "source_vol_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "snapshot_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "metadata",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "volume_type",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "attachment",
-					Description: `If a volume is attached to an instance, this attribute will display the Attachment ID, Instance ID, and the Device as the Instance sees it. ## Import Volumes can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_blockstorage_volume_v1.volume_1 ea257959-eeb1-4c10-8d33-26f0409a755d ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-			},
-		},
-		&resource.Resource{
-			Name:             "",
-			Type:             "openstack_blockstorage_volume_v2",
-			Category:         "Block Storage Resources",
-			ShortDescription: `Manages a V2 volume resource within OpenStack.`,
-			Description:      ``,
-			Keywords: []string{
-				"block",
-				"storage",
-				"blockstorage",
-				"volume",
-				"v2",
-			},
-			Arguments: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `(Optional) The region in which to create the volume. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new volume.`,
-				},
-				resource.Attribute{
-					Name:        "size",
-					Description: `(Required) The size of the volume to create (in gigabytes). Changing this creates a new volume.`,
-				},
-				resource.Attribute{
-					Name:        "availability_zone",
-					Description: `(Optional) The availability zone for the volume. Changing this creates a new volume.`,
-				},
-				resource.Attribute{
-					Name:        "consistency_group_id",
-					Description: `(Optional) The consistency group to place the volume in.`,
-				},
-				resource.Attribute{
-					Name:        "description",
-					Description: `(Optional) A description of the volume. Changing this updates the volume's description.`,
-				},
-				resource.Attribute{
-					Name:        "image_id",
-					Description: `(Optional) The image ID from which to create the volume. Changing this creates a new volume.`,
-				},
-				resource.Attribute{
-					Name:        "metadata",
-					Description: `(Optional) Metadata key/value pairs to associate with the volume. Changing this updates the existing volume metadata.`,
-				},
-				resource.Attribute{
-					Name:        "name",
-					Description: `(Optional) A unique name for the volume. Changing this updates the volume's name.`,
-				},
-				resource.Attribute{
-					Name:        "snapshot_id",
-					Description: `(Optional) The snapshot ID from which to create the volume. Changing this creates a new volume.`,
-				},
-				resource.Attribute{
-					Name:        "source_replica",
-					Description: `(Optional) The volume ID to replicate with.`,
-				},
-				resource.Attribute{
-					Name:        "source_vol_id",
-					Description: `(Optional) The volume ID from which to create the volume. Changing this creates a new volume.`,
-				},
-				resource.Attribute{
-					Name:        "volume_type",
-					Description: `(Optional) The type of volume to create. Changing this creates a new volume.`,
-				},
-				resource.Attribute{
-					Name:        "scheduler_hints",
-					Description: `(Optional) Provide the Cinder scheduler with hints on where to instantiate a volume in the OpenStack cloud. The available hints are described below. The ` + "`" + `scheduler_hints` + "`" + ` block supports:`,
-				},
-				resource.Attribute{
-					Name:        "different_host",
-					Description: `(Optional) The volume should be scheduled on a different host from the set of volumes specified in the list provided.`,
-				},
-				resource.Attribute{
-					Name:        "same_host",
-					Description: `(Optional) A list of volume UUIDs. The volume should be scheduled on the same host as another volume specified in the list provided.`,
-				},
-				resource.Attribute{
-					Name:        "local_to_instance",
-					Description: `(Optional) An instance UUID. The volume should be scheduled on the same host as the instance.`,
-				},
-				resource.Attribute{
-					Name:        "query",
-					Description: `(Optional) A conditional query that a back-end must pass in order to host a volume. The query must use the ` + "`" + `JsonFilter` + "`" + ` syntax which is described [here](https://docs.openstack.org/cinder/latest/configuration/block-storage/scheduler-filters.html#jsonfilter). At this time, only simple queries are supported. Compound queries using ` + "`" + `and` + "`" + `, ` + "`" + `or` + "`" + `, or ` + "`" + `not` + "`" + ` are not supported. An example of a simple query is: ` + "`" + `` + "`" + `` + "`" + ` [“=”, “$backend_id”, “rbd:vol@ceph#cloud”] ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-				resource.Attribute{
-					Name:        "additional_properties",
-					Description: `(Optional) Arbitrary key/value pairs of additional properties to pass to the scheduler. ## Attributes Reference The following attributes are exported:`,
-				},
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "size",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "name",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "description",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "availability_zone",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "image_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "source_vol_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "snapshot_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "metadata",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "volume_type",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "attachment",
-					Description: `If a volume is attached to an instance, this attribute will display the Attachment ID, Instance ID, and the Device as the Instance sees it. ## Import Volumes can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_blockstorage_volume_v2.volume_1 ea257959-eeb1-4c10-8d33-26f0409a755d ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-			},
-			Attributes: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "size",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "name",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "description",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "availability_zone",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "image_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "source_vol_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "snapshot_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "metadata",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "volume_type",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "attachment",
-					Description: `If a volume is attached to an instance, this attribute will display the Attachment ID, Instance ID, and the Device as the Instance sees it. ## Import Volumes can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_blockstorage_volume_v2.volume_1 ea257959-eeb1-4c10-8d33-26f0409a755d ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-			},
-		},
-		&resource.Resource{
-			Name:             "",
 			Type:             "openstack_blockstorage_volume_v3",
-			Category:         "Block Storage Resources",
+			Category:         "Block Storage / Cinder",
 			ShortDescription: `Manages a V3 volume resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"block",
 				"storage",
+				"cinder",
 				"blockstorage",
 				"volume",
 				"v3",
@@ -1086,10 +998,6 @@ var (
 					Description: `(Optional) A description of the volume. Changing this updates the volume's description.`,
 				},
 				resource.Attribute{
-					Name:        "image_id",
-					Description: `(Optional) The image ID from which to create the volume. Changing this creates a new volume.`,
-				},
-				resource.Attribute{
 					Name:        "metadata",
 					Description: `(Optional) Metadata key/value pairs to associate with the volume. Changing this updates the existing volume metadata.`,
 				},
@@ -1098,24 +1006,32 @@ var (
 					Description: `(Optional) A unique name for the volume. Changing this updates the volume's name.`,
 				},
 				resource.Attribute{
-					Name:        "snapshot_id",
-					Description: `(Optional) The snapshot ID from which to create the volume. Changing this creates a new volume.`,
-				},
-				resource.Attribute{
 					Name:        "source_replica",
 					Description: `(Optional) The volume ID to replicate with.`,
 				},
 				resource.Attribute{
+					Name:        "snapshot_id",
+					Description: `(Optional) The snapshot ID from which to create the volume. Conflicts with ` + "`" + `source_vol_id` + "`" + `, ` + "`" + `image_id` + "`" + `, ` + "`" + `backup_id` + "`" + `. Changing this creates a new volume.`,
+				},
+				resource.Attribute{
 					Name:        "source_vol_id",
-					Description: `(Optional) The volume ID from which to create the volume. Changing this creates a new volume.`,
+					Description: `(Optional) The volume ID from which to create the volume. Conflicts with ` + "`" + `snapshot_id` + "`" + `, ` + "`" + `image_id` + "`" + `, ` + "`" + `backup_id` + "`" + `. Changing this creates a new volume.`,
+				},
+				resource.Attribute{
+					Name:        "image_id",
+					Description: `(Optional) The image ID from which to create the volume. Conflicts with ` + "`" + `snapshot_id` + "`" + `, ` + "`" + `source_vol_id` + "`" + `, ` + "`" + `backup_id` + "`" + `. Changing this creates a new volume.`,
+				},
+				resource.Attribute{
+					Name:        "backup_id",
+					Description: `(Optional) The backup ID from which to create the volume. Conflicts with ` + "`" + `snapshot_id` + "`" + `, ` + "`" + `source_vol_id` + "`" + `, ` + "`" + `image_id` + "`" + `. Changing this creates a new volume. Requires microversion >= 3.47.`,
 				},
 				resource.Attribute{
 					Name:        "volume_type",
-					Description: `(Optional) The type of volume to create. Changing this creates a new volume.`,
+					Description: `(Optional) The type of volume to create or update. Changing this will attempt an in-place retype operation; migration depends on ` + "`" + `volume_retype_policy` + "`" + `.`,
 				},
 				resource.Attribute{
-					Name:        "multiattach",
-					Description: `(Optional) Allow the volume to be attached to more than one Compute instance.`,
+					Name:        "volume_retype_policy",
+					Description: `(Optional) Migration policy when changing ` + "`" + `volume_type` + "`" + `. ` + "`" + `"never"` + "`" + ``,
 				},
 				resource.Attribute{
 					Name:        "scheduler_hints",
@@ -1174,6 +1090,10 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "backup_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "metadata",
 					Description: `See Argument Reference above.`,
 				},
@@ -1183,11 +1103,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "attachment",
-					Description: `If a volume is attached to an instance, this attribute will display the Attachment ID, Instance ID, and the Device as the Instance sees it.`,
-				},
-				resource.Attribute{
-					Name:        "multiattach",
-					Description: `See Argument Reference above. ## Import Volumes can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_blockstorage_volume_v3.volume_1 ea257959-eeb1-4c10-8d33-26f0409a755d ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `If a volume is attached to an instance, this attribute will display the Attachment ID, Instance ID, and the Device as the Instance sees it. ## Import Volumes can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_blockstorage_volume_v3.volume_1 ea257959-eeb1-4c10-8d33-26f0409a755d ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -1224,6 +1140,10 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "backup_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "metadata",
 					Description: `See Argument Reference above.`,
 				},
@@ -1233,22 +1153,34 @@ var (
 				},
 				resource.Attribute{
 					Name:        "attachment",
-					Description: `If a volume is attached to an instance, this attribute will display the Attachment ID, Instance ID, and the Device as the Instance sees it.`,
-				},
-				resource.Attribute{
-					Name:        "multiattach",
-					Description: `See Argument Reference above. ## Import Volumes can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_blockstorage_volume_v3.volume_1 ea257959-eeb1-4c10-8d33-26f0409a755d ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `If a volume is attached to an instance, this attribute will display the Attachment ID, Instance ID, and the Device as the Instance sees it. ## Import Volumes can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_blockstorage_volume_v3.volume_1 ea257959-eeb1-4c10-8d33-26f0409a755d ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
+			Type:             "openstack_compute_aggregate_v2",
+			Category:         "Compute / Nova",
+			ShortDescription: `Manages a Host Aggregate within Openstack Nova`,
+			Description:      ``,
+			Keywords: []string{
+				"compute",
+				"nova",
+				"aggregate",
+				"v2",
+			},
+			Arguments:  []resource.Attribute{},
+			Attributes: []resource.Attribute{},
+		},
+		&resource.Resource{
+			Name:             "",
 			Type:             "openstack_compute_flavor_access_v2",
-			Category:         "Compute Resources",
+			Category:         "Compute / Nova",
 			ShortDescription: `Manages a project access for flavor V2 resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"compute",
+				"nova",
 				"flavor",
 				"access",
 				"v2",
@@ -1276,7 +1208,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "tenant_id",
-					Description: `See Argument Reference above. ## Import This resource can be imported by specifying all two arguments, separated by a forward slash: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_compute_flavor_access_v2.access_1 <flavor_id>/<tenant_id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument Reference above. ## Import This resource can be imported by specifying all two arguments, separated by a forward slash: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_compute_flavor_access_v2.access_1 flavor_id/tenant_id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -1290,19 +1222,20 @@ var (
 				},
 				resource.Attribute{
 					Name:        "tenant_id",
-					Description: `See Argument Reference above. ## Import This resource can be imported by specifying all two arguments, separated by a forward slash: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_compute_flavor_access_v2.access_1 <flavor_id>/<tenant_id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument Reference above. ## Import This resource can be imported by specifying all two arguments, separated by a forward slash: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_compute_flavor_access_v2.access_1 flavor_id/tenant_id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_compute_flavor_v2",
-			Category:         "Compute Resources",
+			Category:         "Compute / Nova",
 			ShortDescription: `Manages a V2 flavor resource within OpenStack.`,
 			Description:      ``,
 			Icon:             "flavor-gray.svg",
 			Keywords: []string{
 				"compute",
+				"nova",
 				"flavor",
 				"v2",
 			},
@@ -1314,6 +1247,10 @@ var (
 				resource.Attribute{
 					Name:        "name",
 					Description: `(Required) A unique name for the flavor. Changing this creates a new flavor.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `(Optional) The description of the flavor. Changing this updates the description of the flavor. Requires microversion >= 2.55.`,
 				},
 				resource.Attribute{
 					Name:        "ram",
@@ -1360,6 +1297,10 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "description",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "ram",
 					Description: `See Argument Reference above.`,
 				},
@@ -1402,6 +1343,10 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "description",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "ram",
 					Description: `See Argument Reference above.`,
 				},
@@ -1437,148 +1382,14 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
-			Type:             "openstack_compute_floatingip_associate_v2",
-			Category:         "Compute Resources",
-			ShortDescription: `Associate a floating IP to an instance`,
-			Description:      ``,
-			Icon:             "floatingip-gray.svg",
-			Keywords: []string{
-				"compute",
-				"floatingip",
-				"associate",
-				"v2",
-			},
-			Arguments: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V2 Compute client. Keypairs are associated with accounts, but a Compute client is needed to create one. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new floatingip_associate.`,
-				},
-				resource.Attribute{
-					Name:        "floating_ip",
-					Description: `(Required) The floating IP to associate.`,
-				},
-				resource.Attribute{
-					Name:        "instance_id",
-					Description: `(Required) The instance to associte the floating IP with.`,
-				},
-				resource.Attribute{
-					Name:        "fixed_ip",
-					Description: `(Optional) The specific IP address to direct traffic to.`,
-				},
-				resource.Attribute{
-					Name:        "wait_until_associated",
-					Description: `(Optional) In cases where the OpenStack environment does not automatically wait until the association has finished, set this option to have Terraform poll the instance until the floating IP has been associated. Defaults to false. ## Attributes Reference The following attributes are exported:`,
-				},
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "floating_ip",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "instance_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "fixed_ip",
-					Description: `See Argument Reference above. ## Import This resource can be imported by specifying all three arguments, separated by a forward slash: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_compute_floatingip_associate_v2.fip_1 <floating_ip>/<instance_id>/<fixed_ip> ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-			},
-			Attributes: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "floating_ip",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "instance_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "fixed_ip",
-					Description: `See Argument Reference above. ## Import This resource can be imported by specifying all three arguments, separated by a forward slash: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_compute_floatingip_associate_v2.fip_1 <floating_ip>/<instance_id>/<fixed_ip> ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-			},
-		},
-		&resource.Resource{
-			Name:             "",
-			Type:             "openstack_compute_floatingip_v2",
-			Category:         "Compute Resources",
-			ShortDescription: `Manages a V2 floating IP resource within OpenStack Nova (compute).`,
-			Description:      ``,
-			Icon:             "floatingip-gray.svg",
-			Keywords: []string{
-				"compute",
-				"floatingip",
-				"v2",
-			},
-			Arguments: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V2 Compute client. A Compute client is needed to create a floating IP that can be used with a compute instance. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new floating IP (which may or may not have a different address).`,
-				},
-				resource.Attribute{
-					Name:        "pool",
-					Description: `(Required) The name of the pool from which to obtain the floating IP. Changing this creates a new floating IP. ## Attributes Reference The following attributes are exported:`,
-				},
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "pool",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "address",
-					Description: `The actual floating IP address itself.`,
-				},
-				resource.Attribute{
-					Name:        "fixed_ip",
-					Description: `The fixed IP address corresponding to the floating IP.`,
-				},
-				resource.Attribute{
-					Name:        "instance_id",
-					Description: `UUID of the compute instance associated with the floating IP. ## Import Floating IPs can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_compute_floatingip_v2.floatip_1 89c60255-9bd6-460c-822a-e2b959ede9d2 ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-			},
-			Attributes: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "pool",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "address",
-					Description: `The actual floating IP address itself.`,
-				},
-				resource.Attribute{
-					Name:        "fixed_ip",
-					Description: `The fixed IP address corresponding to the floating IP.`,
-				},
-				resource.Attribute{
-					Name:        "instance_id",
-					Description: `UUID of the compute instance associated with the floating IP. ## Import Floating IPs can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_compute_floatingip_v2.floatip_1 89c60255-9bd6-460c-822a-e2b959ede9d2 ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-			},
-		},
-		&resource.Resource{
-			Name:             "",
 			Type:             "openstack_compute_instance_v2",
-			Category:         "Compute Resources",
+			Category:         "Compute / Nova",
 			ShortDescription: `Manages a V2 VM instance resource within OpenStack.`,
 			Description:      ``,
 			Icon:             "server-gray.svg",
 			Keywords: []string{
 				"compute",
+				"nova",
 				"instance",
 				"v2",
 			},
@@ -1657,7 +1468,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "personality",
-					Description: `(Optional) Customize the personality of an instance by defining one or more files and their contents. The personality structure is described below. Changing this rebuilds the existing server.`,
+					Description: `(Optional) Customize the personality of an instance by defining one or more files and their contents. The personality structure is described below. Conflicts with ` + "`" + `hypervisor_hostname` + "`" + `. Changing this rebuilds the existing server.`,
 				},
 				resource.Attribute{
 					Name:        "stop_before_destroy",
@@ -1669,7 +1480,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "power_state",
-					Description: `(Optional) Provide the VM state. Only 'active' and 'shutoff' are supported values.`,
+					Description: `(Optional) Provide the VM state. Only 'active', 'shutoff', 'paused' and 'shelved_offloaded' are supported values.`,
 				},
 				resource.Attribute{
 					Name:        "tags",
@@ -1677,7 +1488,11 @@ var (
 				},
 				resource.Attribute{
 					Name:        "vendor_options",
-					Description: `(Optional) Map of additional vendor-specific options. Supported options are described below. The ` + "`" + `network` + "`" + ` block supports:`,
+					Description: `(Optional) Map of additional vendor-specific options. Supported options are described below.`,
+				},
+				resource.Attribute{
+					Name:        "hypervisor_hostname",
+					Description: `(Optional) Specifies the exact hypervisor hostname on which to create the instance. When provided, this parameter is included in the request to Nova, directing the scheduler to launch the instance on the specified host. Note: This option requires administrative privileges and a Nova microversion of 2.74 or later. Conflicts with ` + "`" + `personality` + "`" + `. Changing this value forces a new instance to be created. The ` + "`" + `network` + "`" + ` block supports:`,
 				},
 				resource.Attribute{
 					Name:        "uuid",
@@ -1737,11 +1552,15 @@ var (
 				},
 				resource.Attribute{
 					Name:        "disk_bus",
-					Description: `(Optional) The low-level disk bus that will be used. Most common thing is to leave this empty. Changing this creates a new server. The ` + "`" + `scheduler_hints` + "`" + ` block supports:`,
+					Description: `(Optional) The low-level disk bus that will be used. Most common thing is to leave this empty. Changing this creates a new server.`,
+				},
+				resource.Attribute{
+					Name:        "multiattach",
+					Description: `(Optional) Enable the attachment of multiattach-capable volumes. The ` + "`" + `scheduler_hints` + "`" + ` block supports:`,
 				},
 				resource.Attribute{
 					Name:        "group",
-					Description: `(Optional) A UUID of a Server Group. The instance will be placed into that group.`,
+					Description: `(Optional) A UUID of a Server Group. The instance will be placed into that group. See [reference](https://registry.terraform.io/providers/terraform-provider-openstack/openstack/latest/docs/resources/compute_servergroup_v2) for details on managing servergroup resources`,
 				},
 				resource.Attribute{
 					Name:        "different_host",
@@ -1861,7 +1680,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "updated",
-					Description: `The time when the instance was last updated. ## Notes ### Multiple Ephemeral Disks It's possible to specify multiple ` + "`" + `block_device` + "`" + ` entries to create an instance with multiple ephemeral (local) disks. In order to create multiple ephemeral disks, the sum of the total amount of ephemeral space must be less than or equal to what the chosen flavor supports. The following example shows how to create an instance with multiple ephemeral disks: ` + "`" + `` + "`" + `` + "`" + `hcl resource "openstack_compute_instance_v2" "foo" { name = "terraform-test" security_groups = ["default"] block_device { boot_index = 0 delete_on_termination = true destination_type = "local" source_type = "image" uuid = "<image uuid>" } block_device { boot_index = -1 delete_on_termination = true destination_type = "local" source_type = "blank" volume_size = 1 } block_device { boot_index = -1 delete_on_termination = true destination_type = "local" source_type = "blank" volume_size = 1 } } ` + "`" + `` + "`" + `` + "`" + ` ### Instances and Security Groups When referencing a security group resource in an instance resource, always use the _name_ of the security group. If you specify the ID of the security group, Terraform will remove and reapply the security group upon each call. This is because the OpenStack Compute API returns the names of the associated security groups and not their IDs. Note the following example: ` + "`" + `` + "`" + `` + "`" + `hcl resource "openstack_networking_secgroup_v2" "sg_1" { name = "sg_1" } resource "openstack_compute_instance_v2" "foo" { name = "terraform-test" security_groups = ["${openstack_networking_secgroup_v2.sg_1.name}"] } ` + "`" + `` + "`" + `` + "`" + ` ### Instances and Ports Neutron Ports are a great feature and provide a lot of functionality. However, there are some notes to be aware of when mixing Instances and Ports:`,
+					Description: `The time when the instance was last updated. ## Notes ### Multiple Ephemeral Disks It's possible to specify multiple ` + "`" + `block_device` + "`" + ` entries to create an instance with multiple ephemeral (local) disks. In order to create multiple ephemeral disks, the sum of the total amount of ephemeral space must be less than or equal to what the chosen flavor supports. The following example shows how to create an instance with multiple ephemeral disks: ` + "`" + `` + "`" + `` + "`" + `hcl resource "openstack_compute_instance_v2" "foo" { name = "terraform-test" security_groups = ["default"] block_device { boot_index = 0 delete_on_termination = true destination_type = "local" source_type = "image" uuid = "<image uuid>" } block_device { boot_index = -1 delete_on_termination = true destination_type = "local" source_type = "blank" volume_size = 1 } block_device { boot_index = -1 delete_on_termination = true destination_type = "local" source_type = "blank" volume_size = 1 } } ` + "`" + `` + "`" + `` + "`" + ` ### Instances and Security Groups When referencing a security group resource in an instance resource, always use the _name_ of the security group. If you specify the ID of the security group, Terraform will remove and reapply the security group upon each call. This is because the OpenStack Compute API returns the names of the associated security groups and not their IDs. Note the following example: ` + "`" + `` + "`" + `` + "`" + `hcl resource "openstack_networking_secgroup_v2" "sg_1" { name = "sg_1" } resource "openstack_compute_instance_v2" "foo" { name = "terraform-test" security_groups = [openstack_networking_secgroup_v2.sg_1.name] } ` + "`" + `` + "`" + `` + "`" + ` ### Instances and Ports Neutron Ports are a great feature and provide a lot of functionality. However, there are some notes to be aware of when mixing Instances and Ports:`,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -1939,18 +1758,19 @@ var (
 				},
 				resource.Attribute{
 					Name:        "updated",
-					Description: `The time when the instance was last updated. ## Notes ### Multiple Ephemeral Disks It's possible to specify multiple ` + "`" + `block_device` + "`" + ` entries to create an instance with multiple ephemeral (local) disks. In order to create multiple ephemeral disks, the sum of the total amount of ephemeral space must be less than or equal to what the chosen flavor supports. The following example shows how to create an instance with multiple ephemeral disks: ` + "`" + `` + "`" + `` + "`" + `hcl resource "openstack_compute_instance_v2" "foo" { name = "terraform-test" security_groups = ["default"] block_device { boot_index = 0 delete_on_termination = true destination_type = "local" source_type = "image" uuid = "<image uuid>" } block_device { boot_index = -1 delete_on_termination = true destination_type = "local" source_type = "blank" volume_size = 1 } block_device { boot_index = -1 delete_on_termination = true destination_type = "local" source_type = "blank" volume_size = 1 } } ` + "`" + `` + "`" + `` + "`" + ` ### Instances and Security Groups When referencing a security group resource in an instance resource, always use the _name_ of the security group. If you specify the ID of the security group, Terraform will remove and reapply the security group upon each call. This is because the OpenStack Compute API returns the names of the associated security groups and not their IDs. Note the following example: ` + "`" + `` + "`" + `` + "`" + `hcl resource "openstack_networking_secgroup_v2" "sg_1" { name = "sg_1" } resource "openstack_compute_instance_v2" "foo" { name = "terraform-test" security_groups = ["${openstack_networking_secgroup_v2.sg_1.name}"] } ` + "`" + `` + "`" + `` + "`" + ` ### Instances and Ports Neutron Ports are a great feature and provide a lot of functionality. However, there are some notes to be aware of when mixing Instances and Ports:`,
+					Description: `The time when the instance was last updated. ## Notes ### Multiple Ephemeral Disks It's possible to specify multiple ` + "`" + `block_device` + "`" + ` entries to create an instance with multiple ephemeral (local) disks. In order to create multiple ephemeral disks, the sum of the total amount of ephemeral space must be less than or equal to what the chosen flavor supports. The following example shows how to create an instance with multiple ephemeral disks: ` + "`" + `` + "`" + `` + "`" + `hcl resource "openstack_compute_instance_v2" "foo" { name = "terraform-test" security_groups = ["default"] block_device { boot_index = 0 delete_on_termination = true destination_type = "local" source_type = "image" uuid = "<image uuid>" } block_device { boot_index = -1 delete_on_termination = true destination_type = "local" source_type = "blank" volume_size = 1 } block_device { boot_index = -1 delete_on_termination = true destination_type = "local" source_type = "blank" volume_size = 1 } } ` + "`" + `` + "`" + `` + "`" + ` ### Instances and Security Groups When referencing a security group resource in an instance resource, always use the _name_ of the security group. If you specify the ID of the security group, Terraform will remove and reapply the security group upon each call. This is because the OpenStack Compute API returns the names of the associated security groups and not their IDs. Note the following example: ` + "`" + `` + "`" + `` + "`" + `hcl resource "openstack_networking_secgroup_v2" "sg_1" { name = "sg_1" } resource "openstack_compute_instance_v2" "foo" { name = "terraform-test" security_groups = [openstack_networking_secgroup_v2.sg_1.name] } ` + "`" + `` + "`" + `` + "`" + ` ### Instances and Ports Neutron Ports are a great feature and provide a lot of functionality. However, there are some notes to be aware of when mixing Instances and Ports:`,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_compute_interface_attach_v2",
-			Category:         "Compute Resources",
+			Category:         "Compute / Nova",
 			ShortDescription: `Attaches a Network Interface to an Instance.`,
 			Description:      ``,
 			Keywords: []string{
 				"compute",
+				"nova",
 				"interface",
 				"attach",
 				"v2",
@@ -2015,12 +1835,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_compute_keypair_v2",
-			Category:         "Compute Resources",
+			Category:         "Compute / Nova",
 			ShortDescription: `Manages a V2 keypair resource within OpenStack.`,
 			Description:      ``,
 			Icon:             "keypair-gray.svg",
 			Keywords: []string{
 				"compute",
+				"nova",
 				"keypair",
 				"v2",
 			},
@@ -2092,11 +1913,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_compute_quotaset_v2",
-			Category:         "Compute Resources",
+			Category:         "Compute / Nova",
 			ShortDescription: `Manages a V2 compute quotaset resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"compute",
+				"nova",
 				"quotaset",
 				"v2",
 			},
@@ -2299,102 +2121,14 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
-			Type:             "openstack_compute_secgroup_v2",
-			Category:         "Compute Resources",
-			ShortDescription: `Manages a V2 security group resource within OpenStack.`,
-			Description:      ``,
-			Icon:             "securitygroup-gray.svg",
-			Keywords: []string{
-				"compute",
-				"secgroup",
-				"v2",
-			},
-			Arguments: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V2 Compute client. A Compute client is needed to create a security group. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new security group.`,
-				},
-				resource.Attribute{
-					Name:        "name",
-					Description: `(Required) A unique name for the security group. Changing this updates the ` + "`" + `name` + "`" + ` of an existing security group.`,
-				},
-				resource.Attribute{
-					Name:        "description",
-					Description: `(Required) A description for the security group. Changing this updates the ` + "`" + `description` + "`" + ` of an existing security group.`,
-				},
-				resource.Attribute{
-					Name:        "rule",
-					Description: `(Optional) A rule describing how the security group operates. The rule object structure is documented below. Changing this updates the security group rules. As shown in the example above, multiple rule blocks may be used. The ` + "`" + `rule` + "`" + ` block supports:`,
-				},
-				resource.Attribute{
-					Name:        "from_port",
-					Description: `(Required) An integer representing the lower bound of the port range to open. Changing this creates a new security group rule.`,
-				},
-				resource.Attribute{
-					Name:        "to_port",
-					Description: `(Required) An integer representing the upper bound of the port range to open. Changing this creates a new security group rule.`,
-				},
-				resource.Attribute{
-					Name:        "ip_protocol",
-					Description: `(Required) The protocol type that will be allowed. Changing this creates a new security group rule.`,
-				},
-				resource.Attribute{
-					Name:        "cidr",
-					Description: `(Optional) Required if ` + "`" + `from_group_id` + "`" + ` or ` + "`" + `self` + "`" + ` is empty. The IP range that will be the source of network traffic to the security group. Use 0.0.0.0/0 to allow all IP addresses. Changing this creates a new security group rule. Cannot be combined with ` + "`" + `from_group_id` + "`" + ` or ` + "`" + `self` + "`" + `.`,
-				},
-				resource.Attribute{
-					Name:        "from_group_id",
-					Description: `(Optional) Required if ` + "`" + `cidr` + "`" + ` or ` + "`" + `self` + "`" + ` is empty. The ID of a group from which to forward traffic to the parent group. Changing this creates a new security group rule. Cannot be combined with ` + "`" + `cidr` + "`" + ` or ` + "`" + `self` + "`" + `.`,
-				},
-				resource.Attribute{
-					Name:        "self",
-					Description: `(Optional) Required if ` + "`" + `cidr` + "`" + ` and ` + "`" + `from_group_id` + "`" + ` is empty. If true, the security group itself will be added as a source to this ingress rule. Cannot be combined with ` + "`" + `cidr` + "`" + ` or ` + "`" + `from_group_id` + "`" + `. ## Attributes Reference The following attributes are exported:`,
-				},
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "name",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "description",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "rule",
-					Description: `See Argument Reference above. ## Notes ### ICMP Rules When using ICMP as the ` + "`" + `ip_protocol` + "`" + `, the ` + "`" + `from_port` + "`" + ` sets the ICMP _type_ and the ` + "`" + `to_port` + "`" + ` sets the ICMP _code_. To allow all ICMP types, set each value to ` + "`" + `-1` + "`" + `, like so: ` + "`" + `` + "`" + `` + "`" + `hcl rule { from_port = -1 to_port = -1 ip_protocol = "icmp" cidr = "0.0.0.0/0" } ` + "`" + `` + "`" + `` + "`" + ` A list of ICMP types and codes can be found [here](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages). ### Referencing Security Groups When referencing a security group in a configuration (for example, a configuration creates a new security group and then needs to apply it to an instance being created in the same configuration), it is currently recommended to reference the security group by name and not by ID, like this: ` + "`" + `` + "`" + `` + "`" + `hcl resource "openstack_compute_instance_v2" "test-server" { name = "tf-test" image_id = "ad091b52-742f-469e-8f3c-fd81cadf0743" flavor_id = "3" key_pair = "my_key_pair_name" security_groups = ["${openstack_compute_secgroup_v2.secgroup_1.name}"] } ` + "`" + `` + "`" + `` + "`" + ` ## Import Security Groups can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_compute_secgroup_v2.my_secgroup 1bc30ee9-9d5b-4c30-bdd5-7f1e663f5edf ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-			},
-			Attributes: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "name",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "description",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "rule",
-					Description: `See Argument Reference above. ## Notes ### ICMP Rules When using ICMP as the ` + "`" + `ip_protocol` + "`" + `, the ` + "`" + `from_port` + "`" + ` sets the ICMP _type_ and the ` + "`" + `to_port` + "`" + ` sets the ICMP _code_. To allow all ICMP types, set each value to ` + "`" + `-1` + "`" + `, like so: ` + "`" + `` + "`" + `` + "`" + `hcl rule { from_port = -1 to_port = -1 ip_protocol = "icmp" cidr = "0.0.0.0/0" } ` + "`" + `` + "`" + `` + "`" + ` A list of ICMP types and codes can be found [here](https://en.wikipedia.org/wiki/Internet_Control_Message_Protocol#Control_messages). ### Referencing Security Groups When referencing a security group in a configuration (for example, a configuration creates a new security group and then needs to apply it to an instance being created in the same configuration), it is currently recommended to reference the security group by name and not by ID, like this: ` + "`" + `` + "`" + `` + "`" + `hcl resource "openstack_compute_instance_v2" "test-server" { name = "tf-test" image_id = "ad091b52-742f-469e-8f3c-fd81cadf0743" flavor_id = "3" key_pair = "my_key_pair_name" security_groups = ["${openstack_compute_secgroup_v2.secgroup_1.name}"] } ` + "`" + `` + "`" + `` + "`" + ` ## Import Security Groups can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_compute_secgroup_v2.my_secgroup 1bc30ee9-9d5b-4c30-bdd5-7f1e663f5edf ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-			},
-		},
-		&resource.Resource{
-			Name:             "",
 			Type:             "openstack_compute_servergroup_v2",
-			Category:         "Compute Resources",
+			Category:         "Compute / Nova",
 			ShortDescription: `Manages a V2 Server Group resource within OpenStack.`,
 			Description:      ``,
 			Icon:             "stack-gray.svg",
 			Keywords: []string{
 				"compute",
+				"nova",
 				"servergroup",
 				"v2",
 			},
@@ -2409,11 +2143,15 @@ var (
 				},
 				resource.Attribute{
 					Name:        "policies",
-					Description: `(Required) The set of policies for the server group. All policies are mutually exclusive. See the Policies section for more information. Changing this creates a new server group.`,
+					Description: `(Optional) A list of exactly one policy name to associate with the server group. See the Policies section for more information. Changing this creates a new server group.`,
 				},
 				resource.Attribute{
 					Name:        "value_specs",
-					Description: `(Optional) Map of additional options. ## Policies`,
+					Description: `(Optional) Map of additional options.`,
+				},
+				resource.Attribute{
+					Name:        "rules",
+					Description: `(Optional) The rules which are applied to specified ` + "`" + `policy` + "`" + `. Currently, only the ` + "`" + `max_server_per_host` + "`" + ` rule is supported for the ` + "`" + `anti-affinity` + "`" + ` policy. ## Policies`,
 				},
 				resource.Attribute{
 					Name:        "affinity",
@@ -2445,7 +2183,11 @@ var (
 				},
 				resource.Attribute{
 					Name:        "members",
-					Description: `The instances that are part of this server group. ## Import Server Groups can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_compute_servergroup_v2.test-sg 1bc30ee9-9d5b-4c30-bdd5-7f1e663f5edf ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `The instances that are part of this server group.`,
+				},
+				resource.Attribute{
+					Name:        "rules",
+					Description: `See Argument Reference above. ## Import Server Groups can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_compute_servergroup_v2.test-sg 1bc30ee9-9d5b-4c30-bdd5-7f1e663f5edf ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -2463,19 +2205,24 @@ var (
 				},
 				resource.Attribute{
 					Name:        "members",
-					Description: `The instances that are part of this server group. ## Import Server Groups can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_compute_servergroup_v2.test-sg 1bc30ee9-9d5b-4c30-bdd5-7f1e663f5edf ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `The instances that are part of this server group.`,
+				},
+				resource.Attribute{
+					Name:        "rules",
+					Description: `See Argument Reference above. ## Import Server Groups can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_compute_servergroup_v2.test-sg 1bc30ee9-9d5b-4c30-bdd5-7f1e663f5edf ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_compute_volume_attach_v2",
-			Category:         "Compute Resources",
+			Category:         "Compute / Nova",
 			ShortDescription: `Attaches a Block Storage Volume to an Instance.`,
 			Description:      ``,
 			Icon:             "volume-gray.svg",
 			Keywords: []string{
 				"compute",
+				"nova",
 				"volume",
 				"attach",
 				"v2",
@@ -2500,6 +2247,10 @@ var (
 				resource.Attribute{
 					Name:        "multiattach",
 					Description: `(Optional) Enable attachment of multiattach-capable volumes.`,
+				},
+				resource.Attribute{
+					Name:        "tag",
+					Description: `(Optional) Add a device role tag that is applied to the volume when attaching it to the VM. Changing this creates a new volume attachment with the new tag. Requires microversion >= 2.49.`,
 				},
 				resource.Attribute{
 					Name:        "vendor_options",
@@ -2556,12 +2307,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_containerinfra_cluster_v1",
-			Category:         "Container Infra Resources",
+			Category:         "Container Infra / Magnum",
 			ShortDescription: `Manages a V1 Magnum cluster resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"container",
 				"infra",
+				"magnum",
 				"containerinfra",
 				"cluster",
 				"v1",
@@ -2572,12 +2324,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_containerinfra_clustertemplate_v1",
-			Category:         "Container Infra Resources",
+			Category:         "Container Infra / Magnum",
 			ShortDescription: `Manages a V1 Magnum cluster template resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"container",
 				"infra",
+				"magnum",
 				"containerinfra",
 				"clustertemplate",
 				"v1",
@@ -2588,12 +2341,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_containerinfra_nodegroup_v1",
-			Category:         "Container Infra Resources",
+			Category:         "Container Infra / Magnum",
 			ShortDescription: `Manages a V1 Magnum node group resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"container",
 				"infra",
+				"magnum",
 				"containerinfra",
 				"nodegroup",
 				"v1",
@@ -2604,12 +2358,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_db_configuration_v1",
-			Category:         "Database Resources",
+			Category:         "Databases / Trove",
 			ShortDescription: `Manages a V1 DB configuration resource within OpenStack.`,
 			Description:      ``,
 			Icon:             "db-gray.svg",
 			Keywords: []string{
-				"database",
+				"databases",
+				"trove",
 				"db",
 				"configuration",
 				"v1",
@@ -2649,7 +2404,11 @@ var (
 				},
 				resource.Attribute{
 					Name:        "value",
-					Description: `(Optional) Configuration parameter value. Changing this creates a new resource. ## Attributes Reference The following attributes are exported:`,
+					Description: `(Optional) Configuration parameter value. Changing this creates a new resource.`,
+				},
+				resource.Attribute{
+					Name:        "string_type",
+					Description: `(Optional) Whether or not to store configuration parameter value as string. Changing this creates a new resource. See the below note for more information. ## Attributes Reference The following attributes are exported:`,
 				},
 				resource.Attribute{
 					Name:        "region",
@@ -2678,6 +2437,10 @@ var (
 				resource.Attribute{
 					Name:        "configuration/value",
 					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "configuration/string_type",
+					Description: `See Argument Reference above. ## Types of configuration parameter values Openstack API requires to store some database configuration parameter's values as strings, even if they contain numbers. To force store their values as strings set ` + "`" + `string_type` + "`" + ` to ` + "`" + `true` + "`" + `. Otherwise Terraform will try to store them as number what can cause error from Openstack API like below: ` + "`" + `` + "`" + `` + "`" + ` "The value provided for the configuration parameter log_min_duration_statement is not of type string." ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -2709,21 +2472,31 @@ var (
 					Name:        "configuration/value",
 					Description: `See Argument Reference above.`,
 				},
+				resource.Attribute{
+					Name:        "configuration/string_type",
+					Description: `See Argument Reference above. ## Types of configuration parameter values Openstack API requires to store some database configuration parameter's values as strings, even if they contain numbers. To force store their values as strings set ` + "`" + `string_type` + "`" + ` to ` + "`" + `true` + "`" + `. Otherwise Terraform will try to store them as number what can cause error from Openstack API like below: ` + "`" + `` + "`" + `` + "`" + ` "The value provided for the configuration parameter log_min_duration_statement is not of type string." ` + "`" + `` + "`" + `` + "`" + ``,
+				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_db_database_v1",
-			Category:         "Database Resources",
+			Category:         "Databases / Trove",
 			ShortDescription: `Manages a V1 database resource within OpenStack.`,
 			Description:      ``,
 			Icon:             "db-gray.svg",
 			Keywords: []string{
-				"database",
+				"databases",
+				"trove",
 				"db",
+				"database",
 				"v1",
 			},
 			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to create the database. Changing this creates a new database.`,
+				},
 				resource.Attribute{
 					Name:        "name",
 					Description: `(Required) A unique name for the resource.`,
@@ -2734,7 +2507,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "region",
-					Description: `Openstack region resource is created in.`,
+					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
 					Name:        "name",
@@ -2748,7 +2521,7 @@ var (
 			Attributes: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
-					Description: `Openstack region resource is created in.`,
+					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
 					Name:        "name",
@@ -2763,12 +2536,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_db_instance_v1",
-			Category:         "Database Resources",
+			Category:         "Databases / Trove",
 			ShortDescription: `Manages a V1 DB instance resource within OpenStack.`,
 			Description:      ``,
 			Icon:             "db-gray.svg",
 			Keywords: []string{
-				"database",
+				"databases",
+				"trove",
 				"db",
 				"instance",
 				"v1",
@@ -2776,7 +2550,7 @@ var (
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
-					Description: `(Required) The region in which to create the db instance. Changing this creates a new instance.`,
+					Description: `(Optional) The region in which to create the db instance. Changing this creates a new instance.`,
 				},
 				resource.Attribute{
 					Name:        "name",
@@ -2793,6 +2567,10 @@ var (
 				resource.Attribute{
 					Name:        "size",
 					Description: `(Required) Specifies the volume size in GB. Changing this creates new instance.`,
+				},
+				resource.Attribute{
+					Name:        "volume_type",
+					Description: `(Optional) Specifies the volume type to use. If you want to specify a volume type, you must also specify a volume size. Changing this creates new instance.`,
 				},
 				resource.Attribute{
 					Name:        "datastore",
@@ -2875,6 +2653,10 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "volume_type",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "flavor_id",
 					Description: `See Argument Reference above.`,
 				},
@@ -2953,6 +2735,10 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "volume_type",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "flavor_id",
 					Description: `See Argument Reference above.`,
 				},
@@ -3021,23 +2807,28 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_db_user_v1",
-			Category:         "Database Resources",
+			Category:         "Databases / Trove",
 			ShortDescription: `Manages a V1 database user resource within OpenStack.`,
 			Description:      ``,
 			Icon:             "db-gray.svg",
 			Keywords: []string{
-				"database",
+				"databases",
+				"trove",
 				"db",
 				"user",
 				"v1",
 			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to create the db user. Changing this creates a new user.`,
+				},
+				resource.Attribute{
 					Name:        "name",
 					Description: `(Required) A unique name for the resource.`,
 				},
 				resource.Attribute{
-					Name:        "instance",
+					Name:        "instance_id",
 					Description: `(Required) The ID for the database instance.`,
 				},
 				resource.Attribute{
@@ -3050,14 +2841,14 @@ var (
 				},
 				resource.Attribute{
 					Name:        "region",
-					Description: `Openstack region resource is created in.`,
+					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
 					Name:        "name",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "instance",
+					Name:        "instance_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -3072,14 +2863,14 @@ var (
 			Attributes: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
-					Description: `Openstack region resource is created in.`,
+					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
 					Name:        "name",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "instance",
+					Name:        "instance_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -3094,12 +2885,114 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
+			Type:             "openstack_dns_quota_v2",
+			Category:         "DNS / Designate",
+			ShortDescription: `Manages DNS quota in OpenStack DNS Service.`,
+			Description:      ``,
+			Keywords: []string{
+				"dns",
+				"designate",
+				"quota",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 DNS client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new DNS quota.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `(Required) ID of the project to manage quota. Changing this creates new quota.`,
+				},
+				resource.Attribute{
+					Name:        "api_export_size",
+					Description: `(Optional) The maximum number of zones that can be exported via the API.`,
+				},
+				resource.Attribute{
+					Name:        "recordset_records",
+					Description: `(Optional) The maximum number of records in a recordset.`,
+				},
+				resource.Attribute{
+					Name:        "zone_records",
+					Description: `(Optional) The maximum number of records in a zone.`,
+				},
+				resource.Attribute{
+					Name:        "zone_recordsets",
+					Description: `(Optional) The maximum number of recordsets in a zone.`,
+				},
+				resource.Attribute{
+					Name:        "zones",
+					Description: `(Optional) The maximum number of zones that can be created. ## Attributes Reference The following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "api_export_size",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "recordset_records",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "zone_records",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "zone_recordsets",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "zones",
+					Description: `See Argument Reference above. ## Import Quotas can be imported using the ` + "`" + `project_id/region_name` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_dns_quota_v2.quota_1 2a0f2240-c5e6-41de-896d-e80d97428d6b/region_1 ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "api_export_size",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "recordset_records",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "zone_records",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "zone_recordsets",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "zones",
+					Description: `See Argument Reference above. ## Import Quotas can be imported using the ` + "`" + `project_id/region_name` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_dns_quota_v2.quota_1 2a0f2240-c5e6-41de-896d-e80d97428d6b/region_1 ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
 			Type:             "openstack_dns_recordset_v2",
-			Category:         "DNS Resources",
+			Category:         "DNS / Designate",
 			ShortDescription: `Manages a DNS record set in the OpenStack DNS Service`,
 			Description:      ``,
 			Keywords: []string{
 				"dns",
+				"designate",
 				"recordset",
 				"v2",
 			},
@@ -3134,7 +3027,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "records",
-					Description: `(Optional) An array of DNS records. _Note:_ if an IPv6 address contains brackets (` + "`" + `[ ]` + "`" + `), the brackets will be stripped and the modified address will be recorded in the state.`,
+					Description: `(Required) An array of DNS records.`,
 				},
 				resource.Attribute{
 					Name:        "value_specs",
@@ -3174,7 +3067,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "value_specs",
-					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the zone ID and recordset ID, separated by a forward slash. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_dns_recordset_v2.recordset_1 <zone_id>/<recordset_id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the zone ID and recordset ID with an optional project ID as a prefix: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_dns_recordset_v2.recordset_1 project_id/zone_id/recordset_id $ terraform import openstack_dns_recordset_v2.recordset_1 zone_id/recordset_id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -3208,18 +3101,19 @@ var (
 				},
 				resource.Attribute{
 					Name:        "value_specs",
-					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the zone ID and recordset ID, separated by a forward slash. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_dns_recordset_v2.recordset_1 <zone_id>/<recordset_id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the zone ID and recordset ID with an optional project ID as a prefix: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_dns_recordset_v2.recordset_1 project_id/zone_id/recordset_id $ terraform import openstack_dns_recordset_v2.recordset_1 zone_id/recordset_id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_dns_transfer_accept_v2",
-			Category:         "DNS Resources",
+			Category:         "DNS / Designate",
 			ShortDescription: `Manages a DNS zone Transfer accept in the OpenStack DNS Service`,
 			Description:      ``,
 			Keywords: []string{
 				"dns",
+				"designate",
 				"transfer",
 				"accept",
 				"v2",
@@ -3227,7 +3121,7 @@ var (
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V2 Compute client. Keypairs are associated with accounts, but a Compute client is needed to create one. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new DNS zone.`,
+					Description: `(Optional) The region in which to obtain the V2 DNS client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new DNS zone zone transfer accept.`,
 				},
 				resource.Attribute{
 					Name:        "zone_transfer_request_id",
@@ -3259,7 +3153,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "value_specs",
-					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the transferAccept ID: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_dns_transfer_accept_v2.accept_1 <accept_id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the transferAccept ID: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_dns_transfer_accept_v2.accept_1 accept_id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -3277,18 +3171,19 @@ var (
 				},
 				resource.Attribute{
 					Name:        "value_specs",
-					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the transferAccept ID: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_dns_transfer_accept_v2.accept_1 <accept_id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the transferAccept ID: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_dns_transfer_accept_v2.accept_1 accept_id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_dns_transfer_request_v2",
-			Category:         "DNS Resources",
+			Category:         "DNS / Designate",
 			ShortDescription: `Manages a DNS zone Transfer request in the OpenStack DNS Service`,
 			Description:      ``,
 			Keywords: []string{
 				"dns",
+				"designate",
 				"transfer",
 				"request",
 				"v2",
@@ -3296,7 +3191,7 @@ var (
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V2 Compute client. Keypairs are associated with accounts, but a Compute client is needed to create one. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new DNS zone.`,
+					Description: `(Optional) The region in which to obtain the V2 DNS client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new DNS zone zone transfer accept.`,
 				},
 				resource.Attribute{
 					Name:        "zone_id",
@@ -3336,7 +3231,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "value_specs",
-					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the transferRequest ID: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_dns_transfer_request_v2.request_1 <request_id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the transferRequest ID: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_dns_transfer_request_v2.request_1 request_id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -3358,25 +3253,92 @@ var (
 				},
 				resource.Attribute{
 					Name:        "value_specs",
-					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the transferRequest ID: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_dns_transfer_request_v2.request_1 <request_id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the transferRequest ID: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_dns_transfer_request_v2.request_1 request_id ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_dns_zone_share_v2",
+			Category:         "DNS / Designate",
+			ShortDescription: `Manages the sharing of a DNS zone in the OpenStack DNS Service.`,
+			Description:      ``,
+			Keywords: []string{
+				"dns",
+				"designate",
+				"zone",
+				"share",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 DNS client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new DNS zone share.`,
+				},
+				resource.Attribute{
+					Name:        "zone_id",
+					Description: `(Required) The ID of the DNS zone to be shared.`,
+				},
+				resource.Attribute{
+					Name:        "target_project_id",
+					Description: `(Required) The ID of the target project with which the DNS zone will be shared.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `(Optional) The ID of the project DNS zone is created for, sets ` + "`" + `X-Auth-Sudo-Tenant-ID` + "`" + ` header (requires an assigned user role in target project). ## Attributes Reference The following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "zone_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "target_project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above. ## Import DNS zone share can be imported by specifying the zone ID with share ID and optional project ID: ` + "`" + `` + "`" + `` + "`" + `bash $ terraform import openstack_dns_zone_share_v2.share_1 60cbdc69-64f9-49ee-b294-352e71e22827/0e1dae51-aee2-4b44-962f-885bb69f3a5c $ terraform import openstack_dns_zone_share_v2.share_1 60cbdc69-64f9-49ee-b294-352e71e22827/0e1dae51-aee2-4b44-962f-885bb69f3a5c/eb92139f6c054a878852ac9e8cbe612a ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "zone_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "target_project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above. ## Import DNS zone share can be imported by specifying the zone ID with share ID and optional project ID: ` + "`" + `` + "`" + `` + "`" + `bash $ terraform import openstack_dns_zone_share_v2.share_1 60cbdc69-64f9-49ee-b294-352e71e22827/0e1dae51-aee2-4b44-962f-885bb69f3a5c $ terraform import openstack_dns_zone_share_v2.share_1 60cbdc69-64f9-49ee-b294-352e71e22827/0e1dae51-aee2-4b44-962f-885bb69f3a5c/eb92139f6c054a878852ac9e8cbe612a ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_dns_zone_v2",
-			Category:         "DNS Resources",
+			Category:         "DNS / Designate",
 			ShortDescription: `Manages a DNS zone in the OpenStack DNS Service`,
 			Description:      ``,
 			Keywords: []string{
 				"dns",
+				"designate",
 				"zone",
 				"v2",
 			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V2 Compute client. Keypairs are associated with accounts, but a Compute client is needed to create one. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new DNS zone.`,
+					Description: `(Optional) The region in which to obtain the V2 DNS client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new DNS zone.`,
 				},
 				resource.Attribute{
 					Name:        "name",
@@ -3384,7 +3346,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "project_id",
-					Description: `(Optional) The ID of the project DNS zone is created for, sets ` + "`" + `X-Auth-Sudo-Tenant-ID` + "`" + ` header (requires an assigned user role in target project)`,
+					Description: `(Optional) The ID of the project DNS zone is created for, sets ` + "`" + `X-Auth-Sudo-Tenant-ID` + "`" + ` header (requires an assigned user role in target project).`,
 				},
 				resource.Attribute{
 					Name:        "email",
@@ -3456,7 +3418,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "value_specs",
-					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the zone ID with optional project ID: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_dns_zone_v2.zone_1 <zone_id> $ terraform import openstack_dns_zone_v2.zone_1 <zone_id>:<project_id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the zone ID with optional project ID: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_dns_zone_v2.zone_1 zone_id $ terraform import openstack_dns_zone_v2.zone_1 zone_id/project_id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -3498,68 +3460,69 @@ var (
 				},
 				resource.Attribute{
 					Name:        "value_specs",
-					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the zone ID with optional project ID: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_dns_zone_v2.zone_1 <zone_id> $ terraform import openstack_dns_zone_v2.zone_1 <zone_id>:<project_id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the zone ID with optional project ID: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_dns_zone_v2.zone_1 zone_id $ terraform import openstack_dns_zone_v2.zone_1 zone_id/project_id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
-			Type:             "openstack_fw_firewall_v1",
-			Category:         "Firewall Resources",
-			ShortDescription: `Manages a v1 firewall resource within OpenStack.`,
+			Type:             "openstack_fw_group_v2",
+			Category:         "FWaaS / Neutron",
+			ShortDescription: `Manages a v2 firewall group resource within OpenStack.`,
 			Description:      ``,
-			Icon:             "firewall-gray.svg",
 			Keywords: []string{
-				"firewall",
+				"fwaas",
+				"neutron",
 				"fw",
-				"v1",
+				"group",
+				"v2",
 			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
-					Description: `(Optional) The region in which to obtain the v1 networking client. A networking client is needed to create a firewall. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new firewall.`,
-				},
-				resource.Attribute{
-					Name:        "policy_id",
-					Description: `(Required) The policy resource id for the firewall. Changing this updates the ` + "`" + `policy_id` + "`" + ` of an existing firewall.`,
+					Description: `(Optional) The region in which to obtain the v2 networking client. A networking client is needed to create a firewall group. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new firewall group.`,
 				},
 				resource.Attribute{
 					Name:        "name",
-					Description: `(Optional) A name for the firewall. Changing this updates the ` + "`" + `name` + "`" + ` of an existing firewall.`,
+					Description: `(Optional) A name for the firewall group. Changing this updates the ` + "`" + `name` + "`" + ` of an existing firewall.`,
 				},
 				resource.Attribute{
 					Name:        "description",
-					Description: `(Required) A description for the firewall. Changing this updates the ` + "`" + `description` + "`" + ` of an existing firewall.`,
-				},
-				resource.Attribute{
-					Name:        "admin_state_up",
-					Description: `(Optional) Administrative up/down status for the firewall (must be "true" or "false" if provided - defaults to "true"). Changing this updates the ` + "`" + `admin_state_up` + "`" + ` of an existing firewall.`,
+					Description: `(Optional) A description for the firewall group. Changing this updates the ` + "`" + `description` + "`" + ` of an existing firewall group.`,
 				},
 				resource.Attribute{
 					Name:        "tenant_id",
-					Description: `(Optional) The owner of the floating IP. Required if admin wants to create a firewall for another tenant. Changing this creates a new firewall.`,
+					Description: `(Optional) - This argument conflicts and is interchangeable with ` + "`" + `project_id` + "`" + `. The owner of the firewall group. Required if admin wants to create a firewall group for another tenant. Changing this creates a new firewall group.`,
 				},
 				resource.Attribute{
-					Name:        "associated_routers",
-					Description: `(Optional) Router(s) to associate this firewall instance with. Must be a list of strings. Changing this updates the associated routers of an existing firewall. Conflicts with ` + "`" + `no_routers` + "`" + `.`,
+					Name:        "project_id",
+					Description: `(Optional) - This argument conflicts and is interchangeable with ` + "`" + `tenant_id` + "`" + `. The owner of the firewall group. Required if admin wants to create a firewall group for another project. Changing this creates a new firewall group.`,
 				},
 				resource.Attribute{
-					Name:        "no_routers",
-					Description: `(Optional) Should this firewall not be associated with any routers (must be "true" or "false" if provide - defaults to "false"). Conflicts with ` + "`" + `associated_routers` + "`" + `.`,
+					Name:        "ingress_firewall_policy_id",
+					Description: `(Optional) The ingress firewall policy resource id for the firewall group. Changing this updates the ` + "`" + `ingress_firewall_policy_id` + "`" + ` of an existing firewall group.`,
 				},
 				resource.Attribute{
-					Name:        "value_specs",
-					Description: `(Optional) Map of additional options. ## Attributes Reference The following attributes are exported:`,
+					Name:        "egress_firewall_policy_id",
+					Description: `(Optional) The egress firewall policy resource id for the firewall group. Changing this updates the ` + "`" + `egress_firewall_policy_id` + "`" + ` of an existing firewall group.`,
+				},
+				resource.Attribute{
+					Name:        "admin_state_up",
+					Description: `(Optional) Administrative up/down status for the firewall group (must be "true" or "false" if provided - defaults to "true"). Changing this updates the ` + "`" + `admin_state_up` + "`" + ` of an existing firewall group.`,
+				},
+				resource.Attribute{
+					Name:        "ports",
+					Description: `(Optional) Port(s) to associate this firewall group with. Must be a list of strings. Changing this updates the associated ports of an existing firewall group.`,
+				},
+				resource.Attribute{
+					Name:        "shared",
+					Description: `(Optional) Sharing status of the firewall group (must be "true" or "false" if provided). If this is "true" the firewall group is visible to, and can be used in, firewalls in other tenants. Changing this updates the ` + "`" + `shared` + "`" + ` status of an existing firewall group. Only administrative users can specify if the firewall group should be shared. ## Attributes Reference The following attributes are exported:`,
 				},
 				resource.Attribute{
 					Name:        "region",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "policy_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
 					Name:        "name",
 					Description: `See Argument Reference above.`,
 				},
@@ -3568,20 +3531,36 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "admin_state_up",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
 					Name:        "tenant_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "associated_routers",
+					Name:        "project_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "no_routers",
-					Description: `See Argument Reference above. ## Import Firewalls can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_fw_firewall_v1.firewall_1 c9e39fb2-ce20-46c8-a964-25f3898c7a97 ` + "`" + `` + "`" + `` + "`" + ``,
+					Name:        "ingress_firewall_policy_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "egress_firewall_policy_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "admin_state_up",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "ports",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "shared",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "status",
+					Description: `The status of the firewall group. ## Import Firewall groups can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_fw_group_v2.group_1 c9e39fb2-ce20-46c8-a964-25f3898c7a97 ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -3590,10 +3569,6 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "policy_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
 					Name:        "name",
 					Description: `See Argument Reference above.`,
 				},
@@ -3602,40 +3577,56 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "admin_state_up",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
 					Name:        "tenant_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "associated_routers",
+					Name:        "project_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "no_routers",
-					Description: `See Argument Reference above. ## Import Firewalls can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_fw_firewall_v1.firewall_1 c9e39fb2-ce20-46c8-a964-25f3898c7a97 ` + "`" + `` + "`" + `` + "`" + ``,
+					Name:        "ingress_firewall_policy_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "egress_firewall_policy_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "admin_state_up",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "ports",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "shared",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "status",
+					Description: `The status of the firewall group. ## Import Firewall groups can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_fw_group_v2.group_1 c9e39fb2-ce20-46c8-a964-25f3898c7a97 ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
-			Type:             "openstack_fw_policy_v1",
-			Category:         "Firewall Resources",
-			ShortDescription: `Manages a v1 firewall policy resource within OpenStack.`,
+			Type:             "openstack_fw_policy_v2",
+			Category:         "FWaaS / Neutron",
+			ShortDescription: `Manages a v2 firewall policy resource within OpenStack.`,
 			Description:      ``,
-			Icon:             "firewall-gray.svg",
 			Keywords: []string{
-				"firewall",
+				"fwaas",
+				"neutron",
 				"fw",
 				"policy",
-				"v1",
+				"v2",
 			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
-					Description: `(Optional) The region in which to obtain the v1 networking client. A networking client is needed to create a firewall policy. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new firewall policy.`,
+					Description: `(Optional) The region in which to obtain the v2 networking client. A networking client is needed to create a firewall policy. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new firewall policy.`,
 				},
 				resource.Attribute{
 					Name:        "name",
@@ -3644,6 +3635,14 @@ var (
 				resource.Attribute{
 					Name:        "description",
 					Description: `(Optional) A description for the firewall policy. Changing this updates the ` + "`" + `description` + "`" + ` of an existing firewall policy.`,
+				},
+				resource.Attribute{
+					Name:        "tenant_id",
+					Description: `(Optional) - This argument conflicts and is interchangeable with ` + "`" + `project_id` + "`" + `. The owner of the firewall policy. Required if admin wants to create a firewall policy for another tenant. Changing this creates a new firewall policy.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `(Optional) - This argument conflicts and is interchangeable with ` + "`" + `tenant_id` + "`" + `. The owner of the firewall policy. Required if admin wants to create a firewall policy for another project. Changing this creates a new firewall policy.`,
 				},
 				resource.Attribute{
 					Name:        "rules",
@@ -3655,11 +3654,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "shared",
-					Description: `(Optional) Sharing status of the firewall policy (must be "true" or "false" if provided). If this is "true" the policy is visible to, and can be used in, firewalls in other tenants. Changing this updates the ` + "`" + `shared` + "`" + ` status of an existing firewall policy. Only administrative users can specify if the policy should be shared.`,
-				},
-				resource.Attribute{
-					Name:        "value_specs",
-					Description: `(Optional) Map of additional options. ## Attributes Reference The following attributes are exported:`,
+					Description: `(Optional) Sharing status of the firewall policy (must be "true" or "false" if provided). If this is "true" the policy is visible to, and can be used in, firewalls in other tenants. Changing this updates the ` + "`" + `shared` + "`" + ` status of an existing firewall policy. Only administrative users can specify if the policy should be shared. ## Attributes Reference The following attributes are exported:`,
 				},
 				resource.Attribute{
 					Name:        "region",
@@ -3670,7 +3665,19 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "tenant_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "description",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "rules",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -3679,7 +3686,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "shared",
-					Description: `See Argument Reference above. ## Import Firewall Policies can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_fw_policy_v1.policy_1 07f422e6-c596-474b-8b94-fe2c12506ce0 ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument Reference above. ## Import Firewall Policies can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_fw_policy_v2.policy_1 07f422e6-c596-474b-8b94-fe2c12506ce0 ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -3692,7 +3699,19 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "tenant_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "description",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "rules",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -3701,27 +3720,27 @@ var (
 				},
 				resource.Attribute{
 					Name:        "shared",
-					Description: `See Argument Reference above. ## Import Firewall Policies can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_fw_policy_v1.policy_1 07f422e6-c596-474b-8b94-fe2c12506ce0 ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument Reference above. ## Import Firewall Policies can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_fw_policy_v2.policy_1 07f422e6-c596-474b-8b94-fe2c12506ce0 ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
-			Type:             "openstack_fw_rule_v1",
-			Category:         "Firewall Resources",
-			ShortDescription: `Manages a v1 firewall rule resource within OpenStack.`,
+			Type:             "openstack_fw_rule_v2",
+			Category:         "FWaaS / Neutron",
+			ShortDescription: `Manages a v2 firewall rule resource within OpenStack.`,
 			Description:      ``,
-			Icon:             "firewall-gray.svg",
 			Keywords: []string{
-				"firewall",
+				"fwaas",
+				"neutron",
 				"fw",
 				"rule",
-				"v1",
+				"v2",
 			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
-					Description: `(Optional) The region in which to obtain the v1 Compute client. A Compute client is needed to create a firewall rule. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new firewall rule.`,
+					Description: `(Optional) The region in which to obtain the v2 networking client. A networking client is needed to create a firewall rule. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new firewall rule.`,
 				},
 				resource.Attribute{
 					Name:        "name",
@@ -3732,16 +3751,24 @@ var (
 					Description: `(Optional) A description for the firewall rule. Changing this updates the ` + "`" + `description` + "`" + ` of an existing firewall rule.`,
 				},
 				resource.Attribute{
+					Name:        "tenant_id",
+					Description: `(Optional) - This argument conflicts and is interchangeable with ` + "`" + `project_id` + "`" + `. The owner of the firewall rule. Required if admin wants to create a firewall rule for another tenant. Changing this creates a new firewall rule.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `(Optional) - This argument conflicts and is interchangeable with ` + "`" + `tenant_id` + "`" + `. The owner of the firewall rule. Required if admin wants to create a firewall rule for another project. Changing this creates a new firewall rule.`,
+				},
+				resource.Attribute{
 					Name:        "protocol",
-					Description: `(Required) The protocol type on which the firewall rule operates. Valid values are: ` + "`" + `tcp` + "`" + `, ` + "`" + `udp` + "`" + `, ` + "`" + `icmp` + "`" + `, and ` + "`" + `any` + "`" + `. Changing this updates the ` + "`" + `protocol` + "`" + ` of an existing firewall rule.`,
+					Description: `(Optional; Required if ` + "`" + `source_port` + "`" + ` or ` + "`" + `destination_port` + "`" + ` is not empty) The protocol type on which the firewall rule operates. Valid values are: ` + "`" + `tcp` + "`" + `, ` + "`" + `udp` + "`" + `, ` + "`" + `icmp` + "`" + `, and ` + "`" + `any` + "`" + `. Changing this updates the ` + "`" + `protocol` + "`" + ` of an existing firewall rule. Default is ` + "`" + `any` + "`" + `.`,
 				},
 				resource.Attribute{
 					Name:        "action",
-					Description: `(Required) Action to be taken ( must be "allow" or "deny") when the firewall rule matches. Changing this updates the ` + "`" + `action` + "`" + ` of an existing firewall rule.`,
+					Description: `(Optional) Action to be taken (must be "allow", "deny" or "reject") when the firewall rule matches. Changing this updates the ` + "`" + `action` + "`" + ` of an existing firewall rule. Default is ` + "`" + `deny` + "`" + `.`,
 				},
 				resource.Attribute{
 					Name:        "ip_version",
-					Description: `(Optional) IP version, either 4 (default) or 6. Changing this updates the ` + "`" + `ip_version` + "`" + ` of an existing firewall rule.`,
+					Description: `(Optional) IP version, either 4 or 6. Changing this updates the ` + "`" + `ip_version` + "`" + ` of an existing firewall rule. Default is ` + "`" + `4` + "`" + `.`,
 				},
 				resource.Attribute{
 					Name:        "source_ip_address",
@@ -3753,23 +3780,19 @@ var (
 				},
 				resource.Attribute{
 					Name:        "source_port",
-					Description: `(Optional) The source port on which the firewall rule operates. Changing this updates the ` + "`" + `source_port` + "`" + ` of an existing firewall rule.`,
+					Description: `(Optional) The source port on which the firewall rule operates. Changing this updates the ` + "`" + `source_port` + "`" + ` of an existing firewall rule. Require not ` + "`" + `any` + "`" + ` or empty protocol.`,
 				},
 				resource.Attribute{
 					Name:        "destination_port",
-					Description: `(Optional) The destination port on which the firewall rule operates. Changing this updates the ` + "`" + `destination_port` + "`" + ` of an existing firewall rule.`,
+					Description: `(Optional) The destination port on which the firewall rule operates. Changing this updates the ` + "`" + `destination_port` + "`" + ` of an existing firewall rule. Require not ` + "`" + `any` + "`" + ` or empty protocol.`,
+				},
+				resource.Attribute{
+					Name:        "shared",
+					Description: `(Optional) Sharing status of the firewall rule (must be "true" or "false" if provided). If this is "true" the policy is visible to, and can be used in, firewalls in other tenants. Changing this updates the ` + "`" + `shared` + "`" + ` status of an existing firewall policy. On`,
 				},
 				resource.Attribute{
 					Name:        "enabled",
-					Description: `(Optional) Enabled status for the firewall rule (must be "true" or "false" if provided - defaults to "true"). Changing this updates the ` + "`" + `enabled` + "`" + ` status of an existing firewall rule.`,
-				},
-				resource.Attribute{
-					Name:        "tenant_id",
-					Description: `(Optional) The owner of the firewall rule. Required if admin wants to create a firewall rule for another tenant. Changing this creates a new firewall rule.`,
-				},
-				resource.Attribute{
-					Name:        "value_specs",
-					Description: `(Optional) Map of additional options. ## Attributes Reference The following attributes are exported:`,
+					Description: `(Optional) Enabled status for the firewall rule (must be "true" or "false" if provided - defaults to "true"). Changing this updates the ` + "`" + `enabled` + "`" + ` status of an existing firewall rule. ## Attributes Reference The following attributes are exported:`,
 				},
 				resource.Attribute{
 					Name:        "region",
@@ -3781,6 +3804,14 @@ var (
 				},
 				resource.Attribute{
 					Name:        "description",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tenant_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -3812,12 +3843,12 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "enabled",
+					Name:        "shared",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "tenant_id",
-					Description: `See Argument Reference above. ## Import Firewall Rules can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_fw_rule_v1.rule_1 8dbc0c28-e49c-463f-b712-5c5d1bbac327 ` + "`" + `` + "`" + `` + "`" + ``,
+					Name:        "enabled",
+					Description: `See Argument Reference above. ## Import Firewall Rules can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_fw_rule_v2.rule_1 8dbc0c28-e49c-463f-b712-5c5d1bbac327 ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -3834,6 +3865,14 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "tenant_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "protocol",
 					Description: `See Argument Reference above.`,
 				},
@@ -3862,23 +3901,24 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "enabled",
+					Name:        "shared",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "tenant_id",
-					Description: `See Argument Reference above. ## Import Firewall Rules can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_fw_rule_v1.rule_1 8dbc0c28-e49c-463f-b712-5c5d1bbac327 ` + "`" + `` + "`" + `` + "`" + ``,
+					Name:        "enabled",
+					Description: `See Argument Reference above. ## Import Firewall Rules can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_fw_rule_v2.rule_1 8dbc0c28-e49c-463f-b712-5c5d1bbac327 ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_identity_application_credential_v3",
-			Category:         "Identity Resources",
+			Category:         "Identity / Keystone",
 			ShortDescription: `Manages a V3 Application Credential resource within OpenStack Keystone.`,
 			Description:      ``,
 			Keywords: []string{
 				"identity",
+				"keystone",
 				"application",
 				"credential",
 				"v3",
@@ -4011,11 +4051,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_identity_ec2_credential_v3",
-			Category:         "Identity Resources",
+			Category:         "Identity / Keystone",
 			ShortDescription: `Manages a V3 EC2 Credential resource within OpenStack Keystone.`,
 			Description:      ``,
 			Keywords: []string{
 				"identity",
+				"keystone",
 				"ec2",
 				"credential",
 				"v3",
@@ -4051,11 +4092,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_identity_endpoint_v3",
-			Category:         "Identity Resources",
+			Category:         "Identity / Keystone",
 			ShortDescription: `Manages a V3 Endpoint resource within OpenStack Keystone.`,
 			Description:      ``,
 			Keywords: []string{
 				"identity",
+				"keystone",
 				"endpoint",
 				"v3",
 			},
@@ -4155,11 +4197,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_identity_group_v3",
-			Category:         "Identity Resources",
+			Category:         "Identity / Keystone",
 			ShortDescription: `Manages a V3 group resource within OpenStack Keystone.`,
 			Description:      ``,
 			Keywords: []string{
 				"identity",
+				"keystone",
 				"group",
 				"v3",
 			},
@@ -4218,12 +4261,213 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
+			Type:             "openstack_identity_inherit_role_assignment_v3",
+			Category:         "Identity / Keystone",
+			ShortDescription: `Manages a V3 Inherit Role assignment within OpenStack Keystone.`,
+			Description:      ``,
+			Keywords: []string{
+				"identity",
+				"keystone",
+				"inherit",
+				"role",
+				"assignment",
+				"v3",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V3 Keystone client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new inherit role assignment.`,
+				},
+				resource.Attribute{
+					Name:        "domain_id",
+					Description: `(Optional; Required if ` + "`" + `project_id` + "`" + ` is empty) The domain to assign the role in.`,
+				},
+				resource.Attribute{
+					Name:        "group_id",
+					Description: `(Optional; Required if ` + "`" + `user_id` + "`" + ` is empty) The group to assign the role to.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `(Optional; Required if ` + "`" + `domain_id` + "`" + ` is empty) The project to assign the role in. The project should be able to containt child projects.`,
+				},
+				resource.Attribute{
+					Name:        "user_id",
+					Description: `(Optional; Required if ` + "`" + `group_id` + "`" + ` is empty) The user to assign the role to.`,
+				},
+				resource.Attribute{
+					Name:        "role_id",
+					Description: `(Required) The role to assign. ## Attributes Reference The following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "domain_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "group_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "user_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "role_id",
+					Description: `See Argument Reference above. ## Import Inherit role assignments can be imported using a constructed id. The id should have the form of ` + "`" + `domainID/projectID/groupID/userID/roleID` + "`" + `. When something is not used then leave blank. For example this will import the inherit role assignment for: projectID: 014395cd-89fc-4c9b-96b7-13d1ee79dad2, userID: 4142e64b-1b35-44a0-9b1e-5affc7af1106, roleID: ea257959-eeb1-4c10-8d33-26f0409a755d ( domainID and groupID are left blank) ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_identity_inherit_role_assignment_v3.role_assignment_1 /014395cd-89fc-4c9b-96b7-13d1ee79dad2//4142e64b-1b35-44a0-9b1e-5affc7af1106/ea257959-eeb1-4c10-8d33-26f0409a755d ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "domain_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "group_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "user_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "role_id",
+					Description: `See Argument Reference above. ## Import Inherit role assignments can be imported using a constructed id. The id should have the form of ` + "`" + `domainID/projectID/groupID/userID/roleID` + "`" + `. When something is not used then leave blank. For example this will import the inherit role assignment for: projectID: 014395cd-89fc-4c9b-96b7-13d1ee79dad2, userID: 4142e64b-1b35-44a0-9b1e-5affc7af1106, roleID: ea257959-eeb1-4c10-8d33-26f0409a755d ( domainID and groupID are left blank) ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_identity_inherit_role_assignment_v3.role_assignment_1 /014395cd-89fc-4c9b-96b7-13d1ee79dad2//4142e64b-1b35-44a0-9b1e-5affc7af1106/ea257959-eeb1-4c10-8d33-26f0409a755d ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_identity_limit_v3",
+			Category:         "Identity / Keystone",
+			ShortDescription: `Manages a V3 Limit resource within OpenStack Keystone.`,
+			Description:      ``,
+			Keywords: []string{
+				"identity",
+				"keystone",
+				"limit",
+				"v3",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V3 Keystone client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new Limit.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `(Optional) The project the limit applies to. Changing this creates a new Limit.`,
+				},
+				resource.Attribute{
+					Name:        "domain_id",
+					Description: `(Optional) The domain the limit applies to. Changing this creates a new Limit.`,
+				},
+				resource.Attribute{
+					Name:        "service_id",
+					Description: `(Required) The service the limit applies to. Changing this creates a new Limit.`,
+				},
+				resource.Attribute{
+					Name:        "resource_name",
+					Description: `(Required) The resource that the limit applies to. Changing this creates a new Limit.`,
+				},
+				resource.Attribute{
+					Name:        "resource_limit",
+					Description: `(Required) Integer for the actual limit.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `(Optional) Description of the limit. ## Attributes Reference The following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "id",
+					Description: `The id of the limit`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "domain_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "service_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "resource_name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "resource_limit",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `See Argument Reference above. ## Import Limits can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_identity_limit_v3.limit_1 89c60255-9bd6-460c-822a-e2b959ede9d2 ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "id",
+					Description: `The id of the limit`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "domain_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "service_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "resource_name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "resource_limit",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `See Argument Reference above. ## Import Limits can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_identity_limit_v3.limit_1 89c60255-9bd6-460c-822a-e2b959ede9d2 ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
 			Type:             "openstack_identity_project_v3",
-			Category:         "Identity Resources",
+			Category:         "Identity / Keystone",
 			ShortDescription: `Manages a V3 Project resource within OpenStack Keystone.`,
 			Description:      ``,
 			Keywords: []string{
 				"identity",
+				"keystone",
 				"project",
 				"v3",
 			},
@@ -4330,17 +4574,108 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
+			Type:             "openstack_identity_registered_limit_v3",
+			Category:         "Identity / Keystone",
+			ShortDescription: `Manages a V3 Registered Limit resource within OpenStack Keystone.`,
+			Description:      ``,
+			Keywords: []string{
+				"identity",
+				"keystone",
+				"registered",
+				"limit",
+				"v3",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V3 Keystone client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new registered limit.`,
+				},
+				resource.Attribute{
+					Name:        "service_id",
+					Description: `(Required) The service the limit applies to. On updates, either service_id, resource_name or region_id must be different than existing value otherwise it will raise 409.`,
+				},
+				resource.Attribute{
+					Name:        "resource_name",
+					Description: `(Required) The resource that the limit applies to. On updates, either service_id, resource_name or region_id must be different than existing value otherwise it will raise 409.`,
+				},
+				resource.Attribute{
+					Name:        "default_limit",
+					Description: `(Required) Integer for the actual limit.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `(Optional) Description of the limit ## Attributes Reference The following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "id",
+					Description: `The id of the limit`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "service_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "resource_name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "default_limit",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `See Argument Reference above. ## Import Registered Limits can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_identity_registered_limit_v3.limit_1 89c60255-9bd6-460c-822a-e2b959ede9d2 ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "id",
+					Description: `The id of the limit`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "service_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "resource_name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "default_limit",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `See Argument Reference above. ## Import Registered Limits can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_identity_registered_limit_v3.limit_1 89c60255-9bd6-460c-822a-e2b959ede9d2 ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
 			Type:             "openstack_identity_role_assignment_v3",
-			Category:         "Identity Resources",
+			Category:         "Identity / Keystone",
 			ShortDescription: `Manages a V3 Role assignment within OpenStack Keystone.`,
 			Description:      ``,
 			Keywords: []string{
 				"identity",
+				"keystone",
 				"role",
 				"assignment",
 				"v3",
 			},
 			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V3 Keystone client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new role assignment.`,
+				},
 				resource.Attribute{
 					Name:        "domain_id",
 					Description: `(Optional; Required if ` + "`" + `project_id` + "`" + ` is empty) The domain to assign the role in.`,
@@ -4362,6 +4697,10 @@ var (
 					Description: `(Required) The role to assign. ## Attributes Reference The following attributes are exported:`,
 				},
 				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "domain_id",
 					Description: `See Argument Reference above.`,
 				},
@@ -4379,11 +4718,15 @@ var (
 				},
 				resource.Attribute{
 					Name:        "role_id",
-					Description: `See Argument Reference above.`,
+					Description: `See Argument Reference above. ## Import Role assignments can be imported using a constructed id. The id should have the form of ` + "`" + `domainID/projectID/groupID/userID/roleID` + "`" + `. When something is not used then leave blank. For example this will import the role assignment for: projectID: 014395cd-89fc-4c9b-96b7-13d1ee79dad2, userID: 4142e64b-1b35-44a0-9b1e-5affc7af1106, roleID: ea257959-eeb1-4c10-8d33-26f0409a755d ( domainID and groupID are left blank) ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_identity_role_assignment_v3.role_assignment_1 /014395cd-89fc-4c9b-96b7-13d1ee79dad2//4142e64b-1b35-44a0-9b1e-5affc7af1106/ea257959-eeb1-4c10-8d33-26f0409a755d ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
 				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "domain_id",
 					Description: `See Argument Reference above.`,
 				},
@@ -4401,18 +4744,19 @@ var (
 				},
 				resource.Attribute{
 					Name:        "role_id",
-					Description: `See Argument Reference above.`,
+					Description: `See Argument Reference above. ## Import Role assignments can be imported using a constructed id. The id should have the form of ` + "`" + `domainID/projectID/groupID/userID/roleID` + "`" + `. When something is not used then leave blank. For example this will import the role assignment for: projectID: 014395cd-89fc-4c9b-96b7-13d1ee79dad2, userID: 4142e64b-1b35-44a0-9b1e-5affc7af1106, roleID: ea257959-eeb1-4c10-8d33-26f0409a755d ( domainID and groupID are left blank) ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_identity_role_assignment_v3.role_assignment_1 /014395cd-89fc-4c9b-96b7-13d1ee79dad2//4142e64b-1b35-44a0-9b1e-5affc7af1106/ea257959-eeb1-4c10-8d33-26f0409a755d ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_identity_role_v3",
-			Category:         "Identity Resources",
+			Category:         "Identity / Keystone",
 			ShortDescription: `Manages a V3 Role resource within OpenStack Keystone.`,
 			Description:      ``,
 			Keywords: []string{
 				"identity",
+				"keystone",
 				"role",
 				"v3",
 			},
@@ -4460,11 +4804,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_identity_service_v3",
-			Category:         "Identity Resources",
+			Category:         "Identity / Keystone",
 			ShortDescription: `Manages a V3 Service resource within OpenStack Keystone.`,
 			Description:      ``,
 			Keywords: []string{
 				"identity",
+				"keystone",
 				"service",
 				"v3",
 			},
@@ -4536,11 +4881,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_identity_user_membership_v3",
-			Category:         "Identity Resources",
+			Category:         "Identity / Keystone",
 			ShortDescription: `Manages a user membership to group V3 resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"identity",
+				"keystone",
 				"user",
 				"membership",
 				"v3",
@@ -4568,7 +4914,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "group_id",
-					Description: `See Argument Reference above. ## Import This resource can be imported by specifying all two arguments, separated by a forward slash: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_identity_user_membership_v3.user_membership_1 <user_id>/<group_id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument Reference above. ## Import This resource can be imported by specifying all two arguments, separated by a forward slash: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_identity_user_membership_v3.user_membership_1 user_id/group_id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -4582,18 +4928,19 @@ var (
 				},
 				resource.Attribute{
 					Name:        "group_id",
-					Description: `See Argument Reference above. ## Import This resource can be imported by specifying all two arguments, separated by a forward slash: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_identity_user_membership_v3.user_membership_1 <user_id>/<group_id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument Reference above. ## Import This resource can be imported by specifying all two arguments, separated by a forward slash: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_identity_user_membership_v3.user_membership_1 user_id/group_id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_identity_user_v3",
-			Category:         "Identity Resources",
+			Category:         "Identity / Keystone",
 			ShortDescription: `Manages a V3 User resource within OpenStack Keystone.`,
 			Description:      ``,
 			Keywords: []string{
 				"identity",
+				"keystone",
 				"user",
 				"v3",
 			},
@@ -4669,12 +5016,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_images_image_access_accept_v2",
-			Category:         "Images Resources",
+			Category:         "Images / Glance",
 			ShortDescription: `Manages a V2 Image membership proposal resource within OpenStack Glance.`,
 			Description:      ``,
 			Icon:             "image-gray.svg",
 			Keywords: []string{
 				"images",
+				"glance",
 				"image",
 				"access",
 				"accept",
@@ -4728,12 +5076,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_images_image_access_v2",
-			Category:         "Images Resources",
+			Category:         "Images / Glance",
 			ShortDescription: `Manages a V2 Image member resource within OpenStack Glance.`,
 			Description:      ``,
 			Icon:             "image-gray.svg",
 			Keywords: []string{
 				"images",
+				"glance",
 				"image",
 				"access",
 				"v2",
@@ -4786,23 +5135,24 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_images_image_v2",
-			Category:         "Images Resources",
+			Category:         "Images / Glance",
 			ShortDescription: `Manages a V2 Image resource within OpenStack Glance.`,
 			Description:      ``,
 			Icon:             "image-gray.svg",
 			Keywords: []string{
 				"images",
+				"glance",
 				"image",
 				"v2",
 			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "container_format",
-					Description: `(Required) The container format. Must be one of "ami", "ari", "aki", "bare", "ovf".`,
+					Description: `(Required) The container format. Must be one of "bare", "ovf", "aki", "ari", "ami", "ova", "docker", "compressed".`,
 				},
 				resource.Attribute{
 					Name:        "disk_format",
-					Description: `(Required) The disk format. Must be one of "ami", "ari", "aki", "vhd", "vmdk", "raw", "qcow2", "vdi", "iso".`,
+					Description: `(Required) The disk format. Must be one of "raw", "vhd", "vhdx", "vmdk", "vdi", "iso", "ploop", "qcow2", "aki", "ari", "ami"`,
 				},
 				resource.Attribute{
 					Name:        "local_file_path",
@@ -4870,7 +5220,11 @@ var (
 				},
 				resource.Attribute{
 					Name:        "web_download",
-					Description: `(Optional) If true, the "web-download" import method will be used to let Openstack download the image directly from the remote source. Conflicts with ` + "`" + `local_file_path` + "`" + `. Defaults to false. ## Attributes Reference The following attributes are exported:`,
+					Description: `(Optional) If true, the "web-download" import method will be used to let Openstack download the image directly from the remote source. Conflicts with ` + "`" + `local_file_path` + "`" + `. Defaults to false.`,
+				},
+				resource.Attribute{
+					Name:        "decompress",
+					Description: `(Optional) If true, this provider will decompress downloaded image before uploading it to OpenStack. Decompression algorithm is chosen by checking "Content-Type" or ` + "`" + `Content-Disposition` + "`" + ` header to detect the filename extension. Supported algorithms are: gzip, bzip2, xz and zst. Defaults to false. Changing this creates a new Image. ## Attributes Reference The following attributes are exported:`,
 				},
 				resource.Attribute{
 					Name:        "checksum",
@@ -4951,10 +5305,6 @@ var (
 				resource.Attribute{
 					Name:        "updated_at",
 					Description: `The date the image was last updated.`,
-				},
-				resource.Attribute{
-					Name:        "update_at",
-					Description: `(`,
 				},
 				resource.Attribute{
 					Name:        "visibility",
@@ -5043,10 +5393,6 @@ var (
 					Description: `The date the image was last updated.`,
 				},
 				resource.Attribute{
-					Name:        "update_at",
-					Description: `(`,
-				},
-				resource.Attribute{
 					Name:        "visibility",
 					Description: `See Argument Reference above. ## Notes ### Properties This resource supports the ability to add properties to a resource during creation as well as add, update, and delete properties during an update of this resource. Newer versions of OpenStack are adding some read-only properties to each image. These properties start with the prefix ` + "`" + `os_` + "`" + `. If these properties are detected, this resource will automatically reconcile these with the user-provided properties. In addition, the ` + "`" + `direct_url` + "`" + ` and ` + "`" + `stores` + "`" + ` properties are also automatically reconciled if the Image Service set it. ## Import Images can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_images_image_v2.rancheros 89c60255-9bd6-460c-822a-e2b959ede9d2 ` + "`" + `` + "`" + `` + "`" + ``,
 				},
@@ -5055,12 +5401,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_keymanager_container_v1",
-			Category:         "Key Manager Resources",
+			Category:         "Key Manager / Barbican",
 			ShortDescription: `Manages a V1 Barbican container resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"key",
 				"manager",
+				"barbican",
 				"keymanager",
 				"container",
 				"v1",
@@ -5221,12 +5568,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_keymanager_order_v1",
-			Category:         "Key Manager Resources",
+			Category:         "Key Manager / Barbican",
 			ShortDescription: `Manages a V1 Barbican order resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"key",
 				"manager",
+				"barbican",
 				"keymanager",
 				"order",
 				"v1",
@@ -5371,12 +5719,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_keymanager_secret_v1",
-			Category:         "Key Manager Resources",
+			Category:         "Key Manager / Barbican",
 			ShortDescription: `Manages a V1 Barbican secret resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"key",
 				"manager",
+				"barbican",
 				"keymanager",
 				"secret",
 				"v1",
@@ -5596,13 +5945,177 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
+			Type:             "openstack_lb_flavor_v2",
+			Category:         "Load Balancing as a Service / Octavia",
+			ShortDescription: `Manages a V2 flavor resource within OpenStack.`,
+			Description:      ``,
+			Keywords: []string{
+				"load",
+				"balancing",
+				"as",
+				"a",
+				"service",
+				"octavia",
+				"lb",
+				"flavor",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create an LB member. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new LB flavor.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Required) Name of the flavor. Changing this updates the existing flavor.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_profile_id",
+					Description: `(Required) The flavor_profile_id that the flavor will use. Changing this creates a new flavor.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `(Optional) The description of the flavor. Changing this updates the existing flavor.`,
+				},
+				resource.Attribute{
+					Name:        "enabled",
+					Description: `(Optional) Whether the flavor is enabled or not. Defaults to ` + "`" + `true` + "`" + `. Changing this updates the existing flavor. ## Attributes Reference The following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "id",
+					Description: `The id of the flavor.`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_profile_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "enabled",
+					Description: `See Argument Reference above. ## Import flavors can be imported using their ` + "`" + `id` + "`" + `. Example: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_flavor_v2.flavor_1 2a0f2240-c5e6-41de-896d-e80d97428d6b ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "id",
+					Description: `The id of the flavor.`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_profile_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "enabled",
+					Description: `See Argument Reference above. ## Import flavors can be imported using their ` + "`" + `id` + "`" + `. Example: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_flavor_v2.flavor_1 2a0f2240-c5e6-41de-896d-e80d97428d6b ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_lb_flavorprofile_v2",
+			Category:         "Load Balancing as a Service / Octavia",
+			ShortDescription: `Manages a V2 flavorprofile resource within OpenStack.`,
+			Description:      ``,
+			Keywords: []string{
+				"load",
+				"balancing",
+				"as",
+				"a",
+				"service",
+				"octavia",
+				"lb",
+				"flavorprofile",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create an LB member. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new LB flavorprofile.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Required) Name of the flavorprofile. Changing this updates the existing flavorprofile.`,
+				},
+				resource.Attribute{
+					Name:        "provider_name",
+					Description: `(Required) The provider_name that the flavor_profile will use. Changing this updates the existing flavorprofile.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_data",
+					Description: `(Required) String that passes the flavor_data for the flavorprofile. The data that are allowed depend on the ` + "`" + `provider_name` + "`" + ` that is passed. [jsonencode](https://developer.hashicorp.com/terraform/language/functions/jsonencode) can be used for readability as shown in the example [above](#using-jsonencode). Changing this updates the existing flavorprofile. ## Attributes Reference The following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "provider_name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_data",
+					Description: `See Argument Reference above. ## Import flavorprofiles can be imported using their ` + "`" + `id` + "`" + `. Example: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_flavorprofile_v2.flavorprofile_1 2a0f2240-c5e6-41de-896d-e80d97428d6b ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "provider_name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "flavor_data",
+					Description: `See Argument Reference above. ## Import flavorprofiles can be imported using their ` + "`" + `id` + "`" + `. Example: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_flavorprofile_v2.flavorprofile_1 2a0f2240-c5e6-41de-896d-e80d97428d6b ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
 			Type:             "openstack_lb_l7policy_v2",
-			Category:         "Load Balancer Resources",
+			Category:         "Load Balancing as a Service / Octavia",
 			ShortDescription: `Manages a V2 L7 Policy resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"load",
-				"balancer",
+				"balancing",
+				"as",
+				"a",
+				"service",
+				"octavia",
 				"lb",
 				"l7policy",
 				"v2",
@@ -5610,7 +6123,7 @@ var (
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create an . If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new L7 Policy.`,
+					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create an L7 policy. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new L7 Policy.`,
 				},
 				resource.Attribute{
 					Name:        "tenant_id",
@@ -5643,6 +6156,14 @@ var (
 				resource.Attribute{
 					Name:        "redirect_url",
 					Description: `(Optional) Requests matching this policy will be redirected to this URL. Only valid if action is REDIRECT\_TO\_URL.`,
+				},
+				resource.Attribute{
+					Name:        "redirect_prefix",
+					Description: `(Optional) Requests matching this policy will be redirected to this Prefix URL. Only valid if action is REDIRECT\_PREFIX.`,
+				},
+				resource.Attribute{
+					Name:        "redirect_http_code",
+					Description: `(Optional) Integer. Requests matching this policy will be redirected to the specified URL or Prefix URL with the HTTP response code. Valid if action is REDIRECT\_TO\_URL or REDIRECT\_PREFIX. Valid options are: 301, 302, 303, 307, or 308. Default is 302. New in octavia version 2.9`,
 				},
 				resource.Attribute{
 					Name:        "admin_state_up",
@@ -5686,6 +6207,14 @@ var (
 				},
 				resource.Attribute{
 					Name:        "redirect_url",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "redirect_prefix",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "redirect_http_code",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -5735,6 +6264,14 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "redirect_prefix",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "redirect_http_code",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "admin_state_up",
 					Description: `See Argument Reference above. ## Import Load Balancer L7 Policy can be imported using the L7 Policy ID, e.g.: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_l7policy_v2.l7policy_1 8a7a79c2-cf17-4e65-b2ae-ddc8bfcf6c74 ` + "`" + `` + "`" + `` + "`" + ``,
 				},
@@ -5743,12 +6280,16 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_lb_l7rule_v2",
-			Category:         "Load Balancer Resources",
+			Category:         "Load Balancing as a Service / Octavia",
 			ShortDescription: `Manages a V2 l7rule resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"load",
-				"balancer",
+				"balancing",
+				"as",
+				"a",
+				"service",
+				"octavia",
 				"lb",
 				"l7rule",
 				"v2",
@@ -5756,7 +6297,7 @@ var (
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create an . If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new L7 Rule.`,
+					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create an L7 rule. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new L7 Rule.`,
 				},
 				resource.Attribute{
 					Name:        "tenant_id",
@@ -5768,7 +6309,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "type",
-					Description: `(Required) The L7 Rule type - can either be COOKIE, FILE\_TYPE, HEADER, HOST\_NAME or PATH.`,
+					Description: `(Required) The L7 Rule type - can either be COOKIE, FILE\_TYPE, HEADER, HOST\_NAME, PATH, SSL\_CONN\_HAS\_CERT, SSL\_VERIFY\_RESULT or SSL\_DN\_FIELD.`,
 				},
 				resource.Attribute{
 					Name:        "compare_type",
@@ -5889,12 +6430,16 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_lb_listener_v2",
-			Category:         "Load Balancer Resources",
+			Category:         "Load Balancing as a Service / Octavia",
 			ShortDescription: `Manages a V2 listener resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"load",
-				"balancer",
+				"balancing",
+				"as",
+				"a",
+				"service",
+				"octavia",
 				"lb",
 				"listener",
 				"v2",
@@ -5902,15 +6447,15 @@ var (
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create an . If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new Listener.`,
+					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create a listener. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new Listener.`,
 				},
 				resource.Attribute{
 					Name:        "protocol",
-					Description: `(Required) The protocol - can either be TCP, HTTP, HTTPS, TERMINATED_HTTPS, UDP (supported only in Octavia) or SCTP (supported only in`,
+					Description: `(Required) The protocol can be either ` + "`" + `TCP` + "`" + `, ` + "`" + `HTTP` + "`" + `, ` + "`" + `HTTPS` + "`" + `, ` + "`" + `TERMINATED_HTTPS` + "`" + `, ` + "`" + `UDP` + "`" + `, ` + "`" + `SCTP` + "`" + ` (supported only in`,
 				},
 				resource.Attribute{
 					Name:        "protocol_port",
-					Description: `(Required) The port on which to listen for client traffic. Changing this creates a new Listener.`,
+					Description: `(Required) The port on which to listen for client traffic.`,
 				},
 				resource.Attribute{
 					Name:        "tenant_id",
@@ -5954,11 +6499,11 @@ var (
 				},
 				resource.Attribute{
 					Name:        "default_tls_container_ref",
-					Description: `(Optional) A reference to a Barbican Secrets container which stores TLS information. This is required if the protocol is ` + "`" + `TERMINATED_HTTPS` + "`" + `. See [here](https://wiki.openstack.org/wiki/Network/LBaaS/docs/how-to-create-tls-loadbalancer) for more information.`,
+					Description: `(Optional) A reference to a Barbican Secrets container which stores TLS information. This is required if the protocol is ` + "`" + `TERMINATED_HTTPS` + "`" + `. See [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer) for more information.`,
 				},
 				resource.Attribute{
 					Name:        "sni_container_refs",
-					Description: `(Optional) A list of references to Barbican Secrets containers which store SNI information. See [here](https://wiki.openstack.org/wiki/Network/LBaaS/docs/how-to-create-tls-loadbalancer) for more information.`,
+					Description: `(Optional) A list of references to Barbican Secrets containers which store SNI information. See [here](https://docs.openstack.org/octavia/latest/user/guides/basic-cookbook.html#deploy-a-tls-terminated-https-load-balancer) for more information.`,
 				},
 				resource.Attribute{
 					Name:        "admin_state_up",
@@ -5970,7 +6515,47 @@ var (
 				},
 				resource.Attribute{
 					Name:        "allowed_cidrs",
-					Description: `(Optional) A list of CIDR blocks that are permitted to connect to this listener, denying all other source addresses. If not present, defaults to allow all. ## Attributes Reference The following attributes are exported:`,
+					Description: `(Optional) A list of CIDR blocks that are permitted to connect to this listener, denying all other source addresses. If not present, defaults to allow all.`,
+				},
+				resource.Attribute{
+					Name:        "alpn_protocols",
+					Description: `(Optional) A list of ALPN protocols. Available protocols: ` + "`" + `http/1.0` + "`" + `, ` + "`" + `http/1.1` + "`" + `, ` + "`" + `h2` + "`" + `. Supported only in`,
+				},
+				resource.Attribute{
+					Name:        "client_authentication",
+					Description: `(Optional) The TLS client authentication mode. Available options: ` + "`" + `NONE` + "`" + `, ` + "`" + `OPTIONAL` + "`" + ` or ` + "`" + `MANDATORY` + "`" + `. Requires ` + "`" + `TERMINATED_HTTPS` + "`" + ` listener protocol and the ` + "`" + `client_ca_tls_container_ref` + "`" + `. Supported only in`,
+				},
+				resource.Attribute{
+					Name:        "client_ca_tls_container_ref",
+					Description: `(Optional) The ref of the key manager service secret containing a PEM format client CA certificate bundle for ` + "`" + `TERMINATED_HTTPS` + "`" + ` listeners. Required if ` + "`" + `client_authentication` + "`" + ` is ` + "`" + `OPTIONAL` + "`" + ` or ` + "`" + `MANDATORY` + "`" + `. Supported only in`,
+				},
+				resource.Attribute{
+					Name:        "client_crl_container_ref",
+					Description: `(Optional) The URI of the key manager service secret containing a PEM format CA revocation list file for ` + "`" + `TERMINATED_HTTPS` + "`" + ` listeners. Supported only in`,
+				},
+				resource.Attribute{
+					Name:        "hsts_include_subdomains",
+					Description: `(Optional) Defines whether the`,
+				},
+				resource.Attribute{
+					Name:        "hsts_max_age",
+					Description: `(Optional) The value of the`,
+				},
+				resource.Attribute{
+					Name:        "hsts_preload",
+					Description: `(Optional) Defines whether the`,
+				},
+				resource.Attribute{
+					Name:        "tls_ciphers",
+					Description: `(Optional) List of ciphers in OpenSSL format (colon-separated). See https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information. Supported only in`,
+				},
+				resource.Attribute{
+					Name:        "tls_versions",
+					Description: `(Optional) A list of TLS protocol versions. Available versions: ` + "`" + `TLSv1` + "`" + `, ` + "`" + `TLSv1.1` + "`" + `, ` + "`" + `TLSv1.2` + "`" + `, ` + "`" + `TLSv1.3` + "`" + `. Supported only in`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `(Optional) A list of simple strings assigned to the pool. Available for Octavia`,
 				},
 				resource.Attribute{
 					Name:        "id",
@@ -5989,11 +6574,15 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "loadbalancer_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "name",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "default_port_id",
+					Name:        "default_pool_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -6038,6 +6627,46 @@ var (
 				},
 				resource.Attribute{
 					Name:        "allowed_cidrs",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "alpn_protocols",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "client_authentication",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "client_ca_tls_container_ref",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "client_crl_container_ref",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "hsts_include_subdomains",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "hsts_max_age",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "hsts_preload",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tls_ciphers",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tls_versions",
+					Description: `See Argument Reference above`,
+				},
+				resource.Attribute{
+					Name:        "tags",
 					Description: `See Argument Reference above. ## Import Load Balancer Listener can be imported using the Listener ID, e.g.: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_listener_v2.listener_1 b67ce64e-8b26-405d-afeb-4a078901f15a ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
@@ -6059,11 +6688,15 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "loadbalancer_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "name",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "default_port_id",
+					Name:        "default_pool_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -6108,6 +6741,46 @@ var (
 				},
 				resource.Attribute{
 					Name:        "allowed_cidrs",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "alpn_protocols",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "client_authentication",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "client_ca_tls_container_ref",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "client_crl_container_ref",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "hsts_include_subdomains",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "hsts_max_age",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "hsts_preload",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tls_ciphers",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tls_versions",
+					Description: `See Argument Reference above`,
+				},
+				resource.Attribute{
+					Name:        "tags",
 					Description: `See Argument Reference above. ## Import Load Balancer Listener can be imported using the Listener ID, e.g.: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_listener_v2.listener_1 b67ce64e-8b26-405d-afeb-4a078901f15a ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
@@ -6115,13 +6788,17 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_lb_loadbalancer_v2",
-			Category:         "Load Balancer Resources",
+			Category:         "Load Balancing as a Service / Octavia",
 			ShortDescription: `Manages a V2 loadbalancer resource within OpenStack.`,
 			Description:      ``,
 			Icon:             "lb-gray.svg",
 			Keywords: []string{
 				"load",
-				"balancer",
+				"balancing",
+				"as",
+				"a",
+				"service",
+				"octavia",
 				"lb",
 				"loadbalancer",
 				"v2",
@@ -6133,15 +6810,15 @@ var (
 				},
 				resource.Attribute{
 					Name:        "vip_subnet_id",
-					Description: `(Optional) The subnet on which to allocate the Loadbalancer's address. A tenant can only create Loadbalancers on networks authorized by policy (e.g. networks that belong to them or networks that are shared). Changing this creates a new loadbalancer. It is required to Neutron LBaaS but optional for Octavia.`,
+					Description: `(Optional) The subnet on which to allocate the Loadbalancer's address. A tenant can only create Loadbalancers on networks authorized by policy (e.g. networks that belong to them or networks that are shared). Changing this creates a new loadbalancer. Exactly one of ` + "`" + `vip_subnet_id` + "`" + `, ` + "`" + `vip_network_id` + "`" + ` or ` + "`" + `vip_port_id` + "`" + ` has to be defined.`,
 				},
 				resource.Attribute{
 					Name:        "vip_network_id",
-					Description: `(Optional) The network on which to allocate the Loadbalancer's address. A tenant can only create Loadbalancers on networks authorized by policy (e.g. networks that belong to them or networks that are shared). Changing this creates a new loadbalancer. It is available only for Octavia.`,
+					Description: `(Optional) The network on which to allocate the Loadbalancer's address. A tenant can only create Loadbalancers on networks authorized by policy (e.g. networks that belong to them or networks that are shared). Changing this creates a new loadbalancer. Exactly one of ` + "`" + `vip_subnet_id` + "`" + `, ` + "`" + `vip_network_id` + "`" + ` or ` + "`" + `vip_port_id` + "`" + ` has to be defined.`,
 				},
 				resource.Attribute{
 					Name:        "vip_port_id",
-					Description: `(Optional) The port UUID that the loadbalancer will use. Changing this creates a new loadbalancer. It is available only for Octavia.`,
+					Description: `(Optional) The port UUID that the loadbalancer will use. Changing this creates a new loadbalancer. Exactly one of ` + "`" + `vip_subnet_id` + "`" + `, ` + "`" + `vip_network_id` + "`" + ` or ` + "`" + `vip_port_id` + "`" + ` has to be defined.`,
 				},
 				resource.Attribute{
 					Name:        "name",
@@ -6158,6 +6835,10 @@ var (
 				resource.Attribute{
 					Name:        "vip_address",
 					Description: `(Optional) The ip address of the load balancer. Changing this creates a new loadbalancer.`,
+				},
+				resource.Attribute{
+					Name:        "vip_qos_policy_id",
+					Description: `(Optional) The ID of the QoS Policy which will be applied to the Virtual IP (VIP).`,
 				},
 				resource.Attribute{
 					Name:        "admin_state_up",
@@ -6196,6 +6877,10 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "vip_port_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "name",
 					Description: `See Argument Reference above.`,
 				},
@@ -6234,10 +6919,6 @@ var (
 				resource.Attribute{
 					Name:        "tags",
 					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "vip_port_id",
-					Description: `The Port ID of the Load Balancer IP. ## Import Load Balancer can be imported using the Load Balancer ID, e.g.: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_loadbalancer_v2.loadbalancer_1 19bcfdc7-c521-4a7e-9459-6750bd16df76 ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -6254,6 +6935,10 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "vip_port_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "name",
 					Description: `See Argument Reference above.`,
 				},
@@ -6293,111 +6978,21 @@ var (
 					Name:        "tags",
 					Description: `See Argument Reference above.`,
 				},
-				resource.Attribute{
-					Name:        "vip_port_id",
-					Description: `The Port ID of the Load Balancer IP. ## Import Load Balancer can be imported using the Load Balancer ID, e.g.: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_loadbalancer_v2.loadbalancer_1 19bcfdc7-c521-4a7e-9459-6750bd16df76 ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-			},
-		},
-		&resource.Resource{
-			Name:             "",
-			Type:             "openstack_lb_member_v1",
-			Category:         "Load Balancer Resources",
-			ShortDescription: `Manages a V1 load balancer member resource within OpenStack.`,
-			Description:      ``,
-			Keywords: []string{
-				"load",
-				"balancer",
-				"lb",
-				"member",
-				"v1",
-			},
-			Arguments: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create an LB member. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new LB member.`,
-				},
-				resource.Attribute{
-					Name:        "pool_id",
-					Description: `(Required) The ID of the LB pool. Changing this creates a new member.`,
-				},
-				resource.Attribute{
-					Name:        "address",
-					Description: `(Required) The IP address of the member. Changing this creates a new member.`,
-				},
-				resource.Attribute{
-					Name:        "port",
-					Description: `(Required) An integer representing the port on which the member is hosted. Changing this creates a new member.`,
-				},
-				resource.Attribute{
-					Name:        "admin_state_up",
-					Description: `(Optional) The administrative state of the member. Acceptable values are 'true' and 'false'. Changing this value updates the state of the existing member.`,
-				},
-				resource.Attribute{
-					Name:        "tenant_id",
-					Description: `(Optional) The owner of the member. Required if admin wants to create a member for another tenant. Changing this creates a new member. ## Attributes Reference The following attributes are exported:`,
-				},
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "pool_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "address",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "port",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "admin_state_up",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "weight",
-					Description: `The load balancing weight of the member. This is currently unable to be set through Terraform. ## Import Load Balancer Members can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_member_v1.member_1 a7498676-4fe4-4243-a864-2eaaf18c73df ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-			},
-			Attributes: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "pool_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "address",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "port",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "admin_state_up",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "weight",
-					Description: `The load balancing weight of the member. This is currently unable to be set through Terraform. ## Import Load Balancer Members can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_member_v1.member_1 a7498676-4fe4-4243-a864-2eaaf18c73df ` + "`" + `` + "`" + `` + "`" + ``,
-				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_lb_member_v2",
-			Category:         "Load Balancer Resources",
+			Category:         "Load Balancing as a Service / Octavia",
 			ShortDescription: `Manages a V2 member resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"load",
-				"balancer",
+				"balancing",
+				"as",
+				"a",
+				"service",
+				"octavia",
 				"lb",
 				"member",
 				"v2",
@@ -6449,7 +7044,11 @@ var (
 				},
 				resource.Attribute{
 					Name:        "backup",
-					Description: `(Optional) Boolean that indicates whether that member works as a backup or not. Available only for Octavia >= 2.1. ## Attributes Reference The following attributes are exported:`,
+					Description: `(Optional) Boolean that indicates whether that member works as a backup or not. Available only for Octavia >= 2.1.`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `(Optional) A list of simple strings assigned to the member. Available only for Octavia >= 2.5. ## Attributes Reference The following attributes are exported:`,
 				},
 				resource.Attribute{
 					Name:        "id",
@@ -6497,7 +7096,11 @@ var (
 				},
 				resource.Attribute{
 					Name:        "backup",
-					Description: `See Argument reference above. ## Import Load Balancer Pool Member can be imported using the Pool ID and Member ID separated by a slash, e.g.: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_member_v2.member_1 c22974d2-4c95-4bcb-9819-0afc5ed303d5/9563b79c-8460-47da-8a95-2711b746510f ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `See Argument Reference above. ## Import Load Balancer Pool Member can be imported using the Pool ID and Member ID separated by a slash, e.g.: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_member_v2.member_1 c22974d2-4c95-4bcb-9819-0afc5ed303d5/9563b79c-8460-47da-8a95-2711b746510f ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -6547,19 +7150,27 @@ var (
 				},
 				resource.Attribute{
 					Name:        "backup",
-					Description: `See Argument reference above. ## Import Load Balancer Pool Member can be imported using the Pool ID and Member ID separated by a slash, e.g.: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_member_v2.member_1 c22974d2-4c95-4bcb-9819-0afc5ed303d5/9563b79c-8460-47da-8a95-2711b746510f ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tags",
+					Description: `See Argument Reference above. ## Import Load Balancer Pool Member can be imported using the Pool ID and Member ID separated by a slash, e.g.: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_member_v2.member_1 c22974d2-4c95-4bcb-9819-0afc5ed303d5/9563b79c-8460-47da-8a95-2711b746510f ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_lb_members_v2",
-			Category:         "Load Balancer Resources",
+			Category:         "Load Balancing as a Service / Octavia",
 			ShortDescription: `Manages a V2 members resource within OpenStack (batch members update).`,
 			Description:      ``,
 			Keywords: []string{
 				"load",
-				"balancer",
+				"balancing",
+				"as",
+				"a",
+				"service",
+				"octavia",
 				"lb",
 				"members",
 				"v2",
@@ -6643,153 +7254,18 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
-			Type:             "openstack_lb_monitor_v1",
-			Category:         "Load Balancer Resources",
-			ShortDescription: `Manages a V1 load balancer monitor resource within OpenStack.`,
-			Description:      ``,
-			Icon:             "lb-gray.svg",
-			Keywords: []string{
-				"load",
-				"balancer",
-				"lb",
-				"monitor",
-				"v1",
-			},
-			Arguments: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create an LB monitor. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new LB monitor.`,
-				},
-				resource.Attribute{
-					Name:        "type",
-					Description: `(Required) The type of probe, which is PING, TCP, HTTP, or HTTPS, that is sent by the monitor to verify the member state. Changing this creates a new monitor.`,
-				},
-				resource.Attribute{
-					Name:        "delay",
-					Description: `(Required) The time, in seconds, between sending probes to members. Changing this creates a new monitor.`,
-				},
-				resource.Attribute{
-					Name:        "timeout",
-					Description: `(Required) Maximum number of seconds for a monitor to wait for a ping reply before it times out. The value must be less than the delay value. Changing this updates the timeout of the existing monitor.`,
-				},
-				resource.Attribute{
-					Name:        "max_retries",
-					Description: `(Required) Number of permissible ping failures before changing the member's status to INACTIVE. Must be a number between 1 and 10. Changing this updates the max_retries of the existing monitor.`,
-				},
-				resource.Attribute{
-					Name:        "url_path",
-					Description: `(Optional) Required for HTTP(S) types. URI path that will be accessed if monitor type is HTTP or HTTPS. Changing this updates the url_path of the existing monitor.`,
-				},
-				resource.Attribute{
-					Name:        "http_method",
-					Description: `(Optional) Required for HTTP(S) types. The HTTP method used for requests by the monitor. If this attribute is not specified, it defaults to "GET". Changing this updates the http_method of the existing monitor.`,
-				},
-				resource.Attribute{
-					Name:        "expected_codes",
-					Description: `(Optional) Required for HTTP(S) types. Expected HTTP codes for a passing HTTP(S) monitor. You can either specify a single status like "200", or a range like "200-202". Changing this updates the expected_codes of the existing monitor.`,
-				},
-				resource.Attribute{
-					Name:        "admin_state_up",
-					Description: `(Optional) The administrative state of the monitor. Acceptable values are "true" and "false". Changing this value updates the state of the existing monitor.`,
-				},
-				resource.Attribute{
-					Name:        "tenant_id",
-					Description: `(Optional) The owner of the monitor. Required if admin wants to create a monitor for another tenant. Changing this creates a new monitor. ## Attributes Reference The following attributes are exported:`,
-				},
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "type",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "delay",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "timeout",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "max_retries",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "url_path",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "http_method",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "expected_codes",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "admin_state_up",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "tenant_id",
-					Description: `See Argument Reference above. ## Import Load Balancer Members can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_monitor_v1.monitor_1 119d7530-72e9-449a-aa97-124a5ef1992c ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-			},
-			Attributes: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "type",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "delay",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "timeout",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "max_retries",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "url_path",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "http_method",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "expected_codes",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "admin_state_up",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "tenant_id",
-					Description: `See Argument Reference above. ## Import Load Balancer Members can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_monitor_v1.monitor_1 119d7530-72e9-449a-aa97-124a5ef1992c ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-			},
-		},
-		&resource.Resource{
-			Name:             "",
 			Type:             "openstack_lb_monitor_v2",
-			Category:         "Load Balancer Resources",
+			Category:         "Load Balancing as a Service / Octavia",
 			ShortDescription: `Manages a V2 monitor resource within OpenStack.`,
 			Description:      ``,
 			Icon:             "lb-gray.svg",
 			Keywords: []string{
 				"load",
-				"balancer",
+				"balancing",
+				"as",
+				"a",
+				"service",
+				"octavia",
 				"lb",
 				"monitor",
 				"v2",
@@ -6797,7 +7273,7 @@ var (
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create an . If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new monitor.`,
+					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create a monitor. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new monitor.`,
 				},
 				resource.Attribute{
 					Name:        "pool_id",
@@ -6808,12 +7284,16 @@ var (
 					Description: `(Optional) The Name of the Monitor.`,
 				},
 				resource.Attribute{
+					Name:        "domain_name",
+					Description: `(Optional) The domain name to use in the HTTP host header health monitor requests. Supported in Octavia API version 2.10 or later.`,
+				},
+				resource.Attribute{
 					Name:        "tenant_id",
 					Description: `(Optional) Required for admins. The UUID of the tenant who owns the monitor. Only administrative users can specify a tenant UUID other than their own. Changing this creates a new monitor.`,
 				},
 				resource.Attribute{
 					Name:        "type",
-					Description: `(Required) The type of probe, which is PING, TCP, HTTP, HTTPS, TLS-HELLO or UDP-CONNECT (supported only in Octavia), that is sent by the load balancer to verify the member state. Changing this creates a new monitor.`,
+					Description: `(Required) The type of probe, which is PING, TCP, HTTP, HTTPS, TLS-HELLO, SCTP or UDP-CONNECT, that is sent by the loadbalancer to verify the member state. Changing this creates a new monitor.`,
 				},
 				resource.Attribute{
 					Name:        "delay",
@@ -6829,15 +7309,23 @@ var (
 				},
 				resource.Attribute{
 					Name:        "max_retries_down",
-					Description: `(Optional) Number of permissible ping failures befor changing the member's status to ERROR. Must be a number between 1 and 10 (supported only in Octavia). Changing this updates the max_retries_down of the existing monitor.`,
+					Description: `(Optional) Number of permissible ping failures before changing the member's status to ERROR. Must be a number between 1 and 10. The default is 3. Changing this updates the max_retries_down of the existing monitor.`,
 				},
 				resource.Attribute{
 					Name:        "url_path",
-					Description: `(Optional) Required for HTTP(S) types. URI path that will be accessed if monitor type is HTTP or HTTPS.`,
+					Description: `(Optional) Required for HTTP(S) types. URI path that will be accessed if monitor type is HTTP or HTTPS. Default is ` + "`" + `/` + "`" + `.`,
+				},
+				resource.Attribute{
+					Name:        "http_method",
+					Description: `(Optional) Required for HTTP(S) types. The HTTP method that the health monitor uses for requests. One of CONNECT, DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT, or TRACE. The default is GET.`,
+				},
+				resource.Attribute{
+					Name:        "http_version",
+					Description: `(Optional) Required for HTTP(S) types. The HTTP version that the health monitor uses for requests. One of ` + "`" + `1.0` + "`" + ` or 1.1` + "`" + ` is supported for HTTP(S) monitors. The default is ` + "`" + `1.0` + "`" + `. Supported in Octavia API version 2.10 or later.`,
 				},
 				resource.Attribute{
 					Name:        "expected_codes",
-					Description: `(Optional) Required for HTTP(S) types. Expected HTTP codes for a passing HTTP(S) monitor. You can either specify a single status like "200", or a range like "200-202".`,
+					Description: `(Optional) Required for HTTP(S) types. Expected HTTP codes for a passing HTTP(S) monitor. You can either specify a single status like "200", a list like "200, 202" or a range like "200-202". Default is "200".`,
 				},
 				resource.Attribute{
 					Name:        "admin_state_up",
@@ -6848,6 +7336,14 @@ var (
 					Description: `The unique ID for the monitor.`,
 				},
 				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "domain_name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "tenant_id",
 					Description: `See Argument Reference above.`,
 				},
@@ -6877,6 +7373,10 @@ var (
 				},
 				resource.Attribute{
 					Name:        "http_method",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "http_version",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -6894,6 +7394,14 @@ var (
 					Description: `The unique ID for the monitor.`,
 				},
 				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "domain_name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "tenant_id",
 					Description: `See Argument Reference above.`,
 				},
@@ -6926,6 +7434,10 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "http_version",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "expected_codes",
 					Description: `See Argument Reference above.`,
 				},
@@ -6937,155 +7449,17 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
-			Type:             "openstack_lb_pool_v1",
-			Category:         "Load Balancer Resources",
-			ShortDescription: `Manages a V1 load balancer pool resource within OpenStack.`,
-			Description:      ``,
-			Keywords: []string{
-				"load",
-				"balancer",
-				"lb",
-				"pool",
-				"v1",
-			},
-			Arguments: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create an LB pool. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new LB pool.`,
-				},
-				resource.Attribute{
-					Name:        "name",
-					Description: `(Required) The name of the pool. Changing this updates the name of the existing pool.`,
-				},
-				resource.Attribute{
-					Name:        "protocol",
-					Description: `(Required) The protocol used by the pool members, you can use either 'TCP, 'HTTP', or 'HTTPS'. Changing this creates a new pool.`,
-				},
-				resource.Attribute{
-					Name:        "subnet_id",
-					Description: `(Required) The network on which the members of the pool will be located. Only members that are on this network can be added to the pool. Changing this creates a new pool.`,
-				},
-				resource.Attribute{
-					Name:        "lb_method",
-					Description: `(Required) The algorithm used to distribute load between the members of the pool. The current specification supports 'ROUND_ROBIN' and 'LEAST_CONNECTIONS' as valid values for this attribute.`,
-				},
-				resource.Attribute{
-					Name:        "lb_provider",
-					Description: `(Optional) The backend load balancing provider. For example: ` + "`" + `haproxy` + "`" + `, ` + "`" + `F5` + "`" + `, etc.`,
-				},
-				resource.Attribute{
-					Name:        "tenant_id",
-					Description: `(Optional) The owner of the pool. Required if admin wants to create a pool member for another tenant. Changing this creates a new pool.`,
-				},
-				resource.Attribute{
-					Name:        "monitor_ids",
-					Description: `(Optional) A list of IDs of monitors to associate with the pool.`,
-				},
-				resource.Attribute{
-					Name:        "member",
-					Description: `(Optional) An existing node to add to the pool. Changing this updates the members of the pool. The member object structure is documented below. Please note that the ` + "`" + `member` + "`" + ` block is deprecated in favor of the ` + "`" + `openstack_lb_member_v1` + "`" + ` resource. The ` + "`" + `member` + "`" + ` block supports:`,
-				},
-				resource.Attribute{
-					Name:        "address",
-					Description: `(Required) The IP address of the member. Changing this creates a new member.`,
-				},
-				resource.Attribute{
-					Name:        "port",
-					Description: `(Required) An integer representing the port on which the member is hosted. Changing this creates a new member.`,
-				},
-				resource.Attribute{
-					Name:        "admin_state_up",
-					Description: `(Required) The administrative state of the member. Acceptable values are 'true' and 'false'. Changing this value updates the state of the existing member.`,
-				},
-				resource.Attribute{
-					Name:        "tenant_id",
-					Description: `(Optional) The owner of the member. Required if admin wants to create a pool member for another tenant. Changing this creates a new member. ## Attributes Reference The following attributes are exported:`,
-				},
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "name",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "protocol",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "subnet_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "lb_method",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "lb_provider",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "tenant_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "monitor_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "member",
-					Description: `See Argument Reference above. ## Notes The ` + "`" + `member` + "`" + ` block is deprecated in favor of the ` + "`" + `openstack_lb_member_v1` + "`" + ` resource. ## Import Load Balancer Pools can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_pool_v1.pool_1 b255e6ba-02ad-43e6-8951-3428ca26b713 ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-			},
-			Attributes: []resource.Attribute{
-				resource.Attribute{
-					Name:        "region",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "name",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "protocol",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "subnet_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "lb_method",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "lb_provider",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "tenant_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "monitor_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "member",
-					Description: `See Argument Reference above. ## Notes The ` + "`" + `member` + "`" + ` block is deprecated in favor of the ` + "`" + `openstack_lb_member_v1` + "`" + ` resource. ## Import Load Balancer Pools can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_pool_v1.pool_1 b255e6ba-02ad-43e6-8951-3428ca26b713 ` + "`" + `` + "`" + `` + "`" + ``,
-				},
-			},
-		},
-		&resource.Resource{
-			Name:             "",
 			Type:             "openstack_lb_pool_v2",
-			Category:         "Load Balancer Resources",
+			Category:         "Load Balancing as a Service / Octavia",
 			ShortDescription: `Manages a V2 pool resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"load",
-				"balancer",
+				"balancing",
+				"as",
+				"a",
+				"service",
+				"octavia",
 				"lb",
 				"pool",
 				"v2",
@@ -7093,7 +7467,7 @@ var (
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create an . If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new pool.`,
+					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create a pool. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new pool.`,
 				},
 				resource.Attribute{
 					Name:        "tenant_id",
@@ -7109,7 +7483,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "protocol",
-					Description: `(Required) The protocol - can either be TCP, HTTP, HTTPS, PROXY, UDP (supported only in Octavia), PROXYV2 (`,
+					Description: `(Required) The protocol - can either be TCP, HTTP, HTTPS, PROXY, UDP, PROXYV2 (`,
 				},
 				resource.Attribute{
 					Name:        "loadbalancer_id",
@@ -7121,11 +7495,39 @@ var (
 				},
 				resource.Attribute{
 					Name:        "lb_method",
-					Description: `(Required) The load balancing algorithm to distribute traffic to the pool's members. Must be one of ROUND_ROBIN, LEAST_CONNECTIONS, SOURCE_IP, or SOURCE_IP_PORT (supported only in Octavia).`,
+					Description: `(Required) The load balancing algorithm to distribute traffic to the pool's members. Must be one of ROUND_ROBIN, LEAST_CONNECTIONS, SOURCE_IP, or SOURCE_IP_PORT.`,
 				},
 				resource.Attribute{
 					Name:        "persistence",
-					Description: `Omit this field to prevent session persistence. Indicates whether connections in the same session will be processed by the same Pool member or not. Changing this creates a new pool.`,
+					Description: `(Optional) Omit this field to prevent session persistence. Indicates whether connections in the same session will be processed by the same Pool member or not. Changing this creates a new pool.`,
+				},
+				resource.Attribute{
+					Name:        "alpn_protocols",
+					Description: `(Optional) A list of ALPN protocols. Available protocols: ` + "`" + `http/1.0` + "`" + `, ` + "`" + `http/1.1` + "`" + `, ` + "`" + `h2` + "`" + `. Supported only in`,
+				},
+				resource.Attribute{
+					Name:        "ca_tls_container_ref",
+					Description: `(Optional) The reference of the key manager service secret containing a PEM format CA certificate bundle for ` + "`" + `tls_enabled` + "`" + ` pools. Supported only in`,
+				},
+				resource.Attribute{
+					Name:        "crl_container_ref",
+					Description: `(Optional) The reference of the key manager service secret containing a PEM format CA revocation list file for ` + "`" + `tls_enabled` + "`" + ` pools. Supported only in`,
+				},
+				resource.Attribute{
+					Name:        "tls_enabled",
+					Description: `(Optional) When true connections to backend member servers will use TLS encryption. Default is false. Supported only in`,
+				},
+				resource.Attribute{
+					Name:        "tls_container_ref",
+					Description: `(Optional) The reference to the key manager service secret containing a PKCS12 format certificate/key bundle for ` + "`" + `tls_enabled` + "`" + ` pools for TLS client authentication to the member servers. Supported only in`,
+				},
+				resource.Attribute{
+					Name:        "tls_ciphers",
+					Description: `(Optional) List of ciphers in OpenSSL format (colon-separated). See https://www.openssl.org/docs/man1.1.1/man1/ciphers.html for more information. Supported only in`,
+				},
+				resource.Attribute{
+					Name:        "tls_versions",
+					Description: `(Optional) A list of TLS protocol versions. Available versions: ` + "`" + `TLSv1` + "`" + `, ` + "`" + `TLSv1.1` + "`" + `, ` + "`" + `TLSv1.2` + "`" + `, ` + "`" + `TLSv1.3` + "`" + `. Supported only in`,
 				},
 				resource.Attribute{
 					Name:        "admin_state_up",
@@ -7160,11 +7562,47 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "loadbalancer_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "listener_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "lb_method",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
 					Name:        "persistence",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "alpn_protocols",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "ca_tls_container_ref",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "crl_container_ref",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tls_enabled",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tls_container_ref",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tls_ciphers",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tls_versions",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -7194,11 +7632,47 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "loadbalancer_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "listener_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "lb_method",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
 					Name:        "persistence",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "alpn_protocols",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "ca_tls_container_ref",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "crl_container_ref",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tls_enabled",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tls_container_ref",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tls_ciphers",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tls_versions",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -7210,12 +7684,16 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_lb_quota_v2",
-			Category:         "Load Balancer Resources",
+			Category:         "Load Balancing as a Service / Octavia",
 			ShortDescription: `Manages a V2 quota resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"load",
-				"balancer",
+				"balancing",
+				"as",
+				"a",
+				"service",
+				"octavia",
 				"lb",
 				"quota",
 				"v2",
@@ -7327,78 +7805,37 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
-			Type:             "openstack_lb_vip_v1",
-			Category:         "Load Balancer Resources",
-			ShortDescription: `Manages a V1 load balancer vip resource within OpenStack.`,
+			Type:             "openstack_networking_address_group_v2",
+			Category:         "Networking / Neutron",
+			ShortDescription: `Manages a V2 Neutron address group resource within OpenStack.`,
 			Description:      ``,
-			Icon:             "lb-gray.svg",
 			Keywords: []string{
-				"load",
-				"balancer",
-				"lb",
-				"vip",
-				"v1",
+				"networking",
+				"neutron",
+				"address",
+				"group",
+				"v2",
 			},
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
-					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create a VIP. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new VIP.`,
+					Description: `(Optional) The region in which to obtain the V2 networking client. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new address group.`,
 				},
 				resource.Attribute{
 					Name:        "name",
-					Description: `(Required) The name of the vip. Changing this updates the name of the existing vip.`,
-				},
-				resource.Attribute{
-					Name:        "subnet_id",
-					Description: `(Required) The network on which to allocate the vip's address. A tenant can only create vips on networks authorized by policy (e.g. networks that belong to them or networks that are shared). Changing this creates a new vip.`,
-				},
-				resource.Attribute{
-					Name:        "protocol",
-					Description: `(Required) The protocol - can be either 'TCP, 'HTTP', or HTTPS'. Changing this creates a new vip.`,
-				},
-				resource.Attribute{
-					Name:        "port",
-					Description: `(Required) The port on which to listen for client traffic. Changing this creates a new vip.`,
-				},
-				resource.Attribute{
-					Name:        "pool_id",
-					Description: `(Required) The ID of the pool with which the vip is associated. Changing this updates the pool_id of the existing vip.`,
-				},
-				resource.Attribute{
-					Name:        "tenant_id",
-					Description: `(Optional) The owner of the vip. Required if admin wants to create a vip member for another tenant. Changing this creates a new vip.`,
-				},
-				resource.Attribute{
-					Name:        "address",
-					Description: `(Optional) The IP address of the vip. Changing this creates a new vip.`,
+					Description: `(Optional) A name of the address group.`,
 				},
 				resource.Attribute{
 					Name:        "description",
-					Description: `(Optional) Human-readable description for the vip. Changing this updates the description of the existing vip.`,
+					Description: `(Optional) A description of the address group.`,
 				},
 				resource.Attribute{
-					Name:        "persistence",
-					Description: `(Optional) Omit this field to prevent session persistence. The persistence object structure is documented below. Changing this updates the persistence of the existing vip.`,
+					Name:        "project_id",
+					Description: `(Optional) The owner of the address group. Required if admin wants to create a group for a specific project. Changing this creates a new address group.`,
 				},
 				resource.Attribute{
-					Name:        "conn_limit",
-					Description: `(Optional) The maximum number of connections allowed for the vip. Default is -1, meaning no limit. Changing this updates the conn_limit of the existing vip.`,
-				},
-				resource.Attribute{
-					Name:        "floating_ip",
-					Description: `(Optional) A`,
-				},
-				resource.Attribute{
-					Name:        "admin_state_up",
-					Description: `(Optional) The administrative state of the vip. Acceptable values are "true" and "false". Changing this value updates the state of the existing vip. The ` + "`" + `persistence` + "`" + ` block supports:`,
-				},
-				resource.Attribute{
-					Name:        "type",
-					Description: `(Required) The type of persistence mode. Valid values are "SOURCE_IP", "HTTP_COOKIE", or "APP_COOKIE".`,
-				},
-				resource.Attribute{
-					Name:        "cookie_name",
-					Description: `(Optional) The name of the cookie if persistence mode is set appropriately. ## Attributes Reference The following attributes are exported:`,
+					Name:        "addresses",
+					Description: `(Required) A list of CIDR blocks that define the addresses in the address group. Each address must be a valid IPv4 or IPv6 CIDR block. ## Attributes Reference The following attributes are exported:`,
 				},
 				resource.Attribute{
 					Name:        "region",
@@ -7409,52 +7846,16 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "subnet_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "protocol",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "port",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "pool_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "tenant_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "address",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
 					Name:        "description",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "persistence",
+					Name:        "project_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "conn_limit",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "floating_ip",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "admin_state_up",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "port_id",
-					Description: `Port UUID for this VIP at associated floating IP (if any). ## Import Load Balancer VIPs can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_vip_v1.vip_1 50e16b26-89c1-475e-a492-76167182511e ` + "`" + `` + "`" + `` + "`" + ``,
+					Name:        "addresses",
+					Description: `See Argument Reference above. ## Import Address Groups can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_networking_address_group_v2.group_1 782fef9c-d03c-400a-9735-2f9af5681cb3 ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -7467,63 +7868,28 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "subnet_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "protocol",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "port",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "pool_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "tenant_id",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "address",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
 					Name:        "description",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "persistence",
+					Name:        "project_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "conn_limit",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "floating_ip",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "admin_state_up",
-					Description: `See Argument Reference above.`,
-				},
-				resource.Attribute{
-					Name:        "port_id",
-					Description: `Port UUID for this VIP at associated floating IP (if any). ## Import Load Balancer VIPs can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_lb_vip_v1.vip_1 50e16b26-89c1-475e-a492-76167182511e ` + "`" + `` + "`" + `` + "`" + ``,
+					Name:        "addresses",
+					Description: `See Argument Reference above. ## Import Address Groups can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_networking_address_group_v2.group_1 782fef9c-d03c-400a-9735-2f9af5681cb3 ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_addressscope_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Manages a V2 Neutron addressscope resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"addressscope",
 				"v2",
 			},
@@ -7594,13 +7960,68 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
+			Type:             "openstack_networking_bgp_peer_v2",
+			Category:         "Networking / Neutron",
+			ShortDescription: `Manages a V2 Neutron BGP Peer resource within OpenStack.`,
+			Description:      ``,
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"bgp",
+				"peer",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create a Neutron network. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new BGP peer.`,
+				},
+			},
+			Attributes: []resource.Attribute{},
+		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_networking_bgp_speaker_v2",
+			Category:         "Networking / Neutron",
+			ShortDescription: `Manages a V2 Neutron BGP Speaker resource within OpenStack.`,
+			Description:      ``,
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"bgp",
+				"speaker",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create a Neutron network. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new BGP speaker.`,
+				},
+				resource.Attribute{
+					Name:        "advertise_tenant_networks",
+					Description: `(Optional) A boolean value indicating whether to advertise tenant networks. Defaults to ` + "`" + `true` + "`" + `.`,
+				},
+				resource.Attribute{
+					Name:        "networks",
+					Description: `(Optional) A list of network IDs to associate with the BGP speaker.`,
+				},
+				resource.Attribute{
+					Name:        "peers",
+					Description: `(Optional) A list of BGP peer IDs to associate with the BGP speaker. ## Attributes Reference The following attributes are exported:`,
+				},
+			},
+			Attributes: []resource.Attribute{},
+		},
+		&resource.Resource{
+			Name:             "",
 			Type:             "openstack_networking_floatingip_associate_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Associates a Floating IP to a Port`,
 			Description:      ``,
 			Icon:             "floatingip-gray.svg",
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"floatingip",
 				"associate",
 				"v2",
@@ -7649,12 +8070,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_floatingip_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Manages a V2 floating IP resource within OpenStack Neutron (networking).`,
 			Description:      ``,
 			Icon:             "floatingip-gray.svg",
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"floatingip",
 				"v2",
 			},
@@ -7806,12 +8228,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_network_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Manages a V2 Neutron network resource within OpenStack.`,
 			Description:      ``,
 			Icon:             "network-gray.svg",
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"network",
 				"v2",
 			},
@@ -7846,7 +8269,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "segments",
-					Description: `(Optional) An array of one or more provider segment objects.`,
+					Description: `(Optional) An array of one or more provider segment objects. Note: most Networking plug-ins (e.g. ML2 Plugin) and drivers do not support updating any provider related segments attributes. Check your plug-in whether it supports updating.`,
 				},
 				resource.Attribute{
 					Name:        "value_specs",
@@ -7937,6 +8360,10 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "segments",
+					Description: `An array of one or more provider segment objects.`,
+				},
+				resource.Attribute{
 					Name:        "port_security_enabled",
 					Description: `See Argument Reference above.`,
 				},
@@ -7999,6 +8426,10 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "segments",
+					Description: `An array of one or more provider segment objects.`,
+				},
+				resource.Attribute{
 					Name:        "port_security_enabled",
 					Description: `See Argument Reference above.`,
 				},
@@ -8019,11 +8450,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_port_secgroup_associate_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Manages a V2 port's security groups within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"port",
 				"secgroup",
 				"associate",
@@ -8085,11 +8517,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_port_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Manages a V2 port resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"port",
 				"v2",
 			},
@@ -8180,7 +8613,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "subnet_id",
-					Description: `(Required) Subnet in which to allocate IP address for this port.`,
+					Description: `(Optional) Subnet in which to allocate IP address for this port.`,
 				},
 				resource.Attribute{
 					Name:        "ip_address",
@@ -8216,7 +8649,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "vnic_type",
-					Description: `(Optional) VNIC type for the port. Can either be ` + "`" + `direct` + "`" + `, ` + "`" + `direct-physical` + "`" + `, ` + "`" + `macvtap` + "`" + `, ` + "`" + `normal` + "`" + `, ` + "`" + `baremetal` + "`" + ` or ` + "`" + `virtio-forwarder` + "`" + `. Default value is ` + "`" + `normal` + "`" + `.`,
+					Description: `(Optional) VNIC type for the port. Can either be ` + "`" + `direct` + "`" + `, ` + "`" + `direct-physical` + "`" + `, ` + "`" + `macvtap` + "`" + `, ` + "`" + `normal` + "`" + `, ` + "`" + `baremetal` + "`" + ` or ` + "`" + `virtio-forwarder` + "`" + `. Default value is ` + "`" + `normal` + "`" + `. It can be updated on unbound ports only.`,
 				},
 				resource.Attribute{
 					Name:        "vif_details",
@@ -8376,12 +8809,138 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
+			Type:             "openstack_networking_portforwarding_v2",
+			Category:         "Networking / Neutron",
+			ShortDescription: `Manages a V2 port forwarding resource within OpenStack.`,
+			Description:      ``,
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"portforwarding",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 networking client. A networking client is needed to create a port forwarding. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new port forwarding.`,
+				},
+				resource.Attribute{
+					Name:        "floatingip_id",
+					Description: `The ID of the Neutron floating IP address. Changing this creates a new port forwarding.`,
+				},
+				resource.Attribute{
+					Name:        "internal_port_id",
+					Description: `The ID of the Neutron port associated with the port forwarding. Changing this updates the ` + "`" + `internal_port_id` + "`" + ` of an existing port forwarding.`,
+				},
+				resource.Attribute{
+					Name:        "internal_ip_address",
+					Description: `The fixed IPv4 address of the Neutron port associated with the port forwarding. Changing this updates the ` + "`" + `internal_ip_address` + "`" + ` of an existing port forwarding.`,
+				},
+				resource.Attribute{
+					Name:        "internal_port",
+					Description: `The TCP/UDP/other protocol port number of the Neutron port fixed IP address associated to the port forwarding. Changing this updates the ` + "`" + `internal_port` + "`" + ` of an existing port forwarding.`,
+				},
+				resource.Attribute{
+					Name:        "external_port",
+					Description: `The TCP/UDP/other protocol port number of the port forwarding. Changing this updates the ` + "`" + `external_port` + "`" + ` of an existing port forwarding.`,
+				},
+				resource.Attribute{
+					Name:        "protocol",
+					Description: `The IP protocol used in the port forwarding. Changing this updates the ` + "`" + `protocol` + "`" + ` of an existing port forwarding.`,
+				},
+				resource.Attribute{
+					Name:        "tenant_id",
+					Description: `(Optional) The owner of the port forwarding. Required if admin wants to create a port forwarding for another tenant. Changing this creates a new port forwarding.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `(Optional) A text describing the port forwarding. Changing this updates the ` + "`" + `description` + "`" + ` of an existing port forwarding. ## Attributes Reference The following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "id",
+					Description: `The ID of the floating IP port forwarding.`,
+				},
+				resource.Attribute{
+					Name:        "floatingip_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "internal_port_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "internal_ip_address",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "internal_port",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "external_port",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "protocol",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `See Argument Reference above.`,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "id",
+					Description: `The ID of the floating IP port forwarding.`,
+				},
+				resource.Attribute{
+					Name:        "floatingip_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "internal_port_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "internal_ip_address",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "internal_port",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "external_port",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "protocol",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `See Argument Reference above.`,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
 			Type:             "openstack_networking_qos_bandwidth_limit_rule_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Manages a V2 Neutron QoS bandwidth limit rule resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"qos",
 				"bandwidth",
 				"limit",
@@ -8456,11 +9015,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_qos_dscp_marking_rule_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Manages a V2 Neutron QoS DSCP marking rule resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"qos",
 				"dscp",
 				"marking",
@@ -8511,11 +9071,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_qos_minimum_bandwidth_rule_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Manages a V2 Neutron QoS minimum bandwidth rule resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"qos",
 				"minimum",
 				"bandwidth",
@@ -8578,11 +9139,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_qos_policy_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Manages a V2 Neutron QoS policy resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"qos",
 				"policy",
 				"v2",
@@ -8723,11 +9285,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_quota_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Manages a V2 networking quota resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"quota",
 				"v2",
 			},
@@ -8871,11 +9434,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_rbac_policy_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Creates an RBAC policy for an OpenStack V2 resource.`,
 			Description:      ``,
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"rbac",
 				"policy",
 				"v2",
@@ -8895,7 +9459,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "object_type",
-					Description: `(Required) The type of the object that the RBAC policy affects. Can be one of the following: ` + "`" + `address_scope` + "`" + `, ` + "`" + `address_group` + "`" + `, ` + "`" + `network` + "`" + `, ` + "`" + `qos_policy` + "`" + `, ` + "`" + `security_group` + "`" + ` or ` + "`" + `subnetpool` + "`" + `.`,
+					Description: `(Required) The type of the object that the RBAC policy affects. Can be one of the following: ` + "`" + `address_scope` + "`" + `, ` + "`" + `address_group` + "`" + `, ` + "`" + `network` + "`" + `, ` + "`" + `qos_policy` + "`" + `, ` + "`" + `security_group` + "`" + `, ` + "`" + `subnetpool` + "`" + ` or ` + "`" + `bgpvpn` + "`" + `.`,
 				},
 				resource.Attribute{
 					Name:        "target_tenant",
@@ -8956,12 +9520,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_router_interface_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Manages a V2 router interface resource within OpenStack.`,
 			Description:      ``,
 			Icon:             "router-gray.svg",
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"router",
 				"interface",
 				"v2",
@@ -8981,7 +9546,11 @@ var (
 				},
 				resource.Attribute{
 					Name:        "port_id",
-					Description: `ID of the port this interface connects to. Changing this creates a new router interface. ## Attributes Reference The following attributes are exported:`,
+					Description: `ID of the port this interface connects to. Changing this creates a new router interface.`,
+				},
+				resource.Attribute{
+					Name:        "force_destroy",
+					Description: `A boolean indicating whether the routes from the corresponding router ID should be deleted so that the router interface can be destroyed without any errors. The default value is ` + "`" + `false` + "`" + `. ## Attributes Reference The following attributes are exported:`,
 				},
 				resource.Attribute{
 					Name:        "region",
@@ -8997,7 +9566,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "port_id",
-					Description: `See Argument Reference above. ## Import Router Interfaces can be imported using the port ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ openstack port list --router <router name or id> $ terraform import openstack_networking_router_interface_v2.int_1 <port id from above output> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument Reference above. ## Import Router Interfaces can be imported using the port ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ openstack port list --router <router name or id> $ terraform import openstack_networking_router_interface_v2.int_1 port_id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -9015,19 +9584,20 @@ var (
 				},
 				resource.Attribute{
 					Name:        "port_id",
-					Description: `See Argument Reference above. ## Import Router Interfaces can be imported using the port ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ openstack port list --router <router name or id> $ terraform import openstack_networking_router_interface_v2.int_1 <port id from above output> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument Reference above. ## Import Router Interfaces can be imported using the port ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ openstack port list --router <router name or id> $ terraform import openstack_networking_router_interface_v2.int_1 port_id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_router_route_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Creates a routing entry on a OpenStack V2 router.`,
 			Description:      ``,
 			Icon:             "router-gray.svg",
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"router",
 				"route",
 				"v2",
@@ -9087,13 +9657,76 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
+			Type:             "openstack_networking_router_routes_v2",
+			Category:         "Networking / Neutron",
+			ShortDescription: `Creates routing entries on a OpenStack V2 router.`,
+			Description:      ``,
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"router",
+				"routes",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 networking client. A networking client is needed to configure routing entres on a router. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates new routing entries.`,
+				},
+				resource.Attribute{
+					Name:        "router_id",
+					Description: `(Required) ID of the router these routing entries belong to. Changing this creates new routing entries.`,
+				},
+				resource.Attribute{
+					Name:        "routes",
+					Description: `(Optional) A set of routing entries to add to the router. The ` + "`" + `routes` + "`" + ` block supports the following arguments:`,
+				},
+				resource.Attribute{
+					Name:        "destination_cidr",
+					Description: `(Required) CIDR block to match on the packet’s destination IP.`,
+				},
+				resource.Attribute{
+					Name:        "next_hop",
+					Description: `(Required) IP address of the next hop gateway. ## Attributes Reference The following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "router_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "routes",
+					Description: `See Argument Reference above. ## Notes The ` + "`" + `next_hop` + "`" + ` IP address must be directly reachable from the router at the ` + "`" + `` + "`" + `openstack_networking_router_routes_v2` + "`" + `` + "`" + ` resource creation time. You can ensure that by explicitly specifying a dependency on the ` + "`" + `` + "`" + `openstack_networking_router_interface_v2` + "`" + `` + "`" + ` resource that connects the next hop to the router, as in the example above. ## Import Routing entries can be imported using a router ` + "`" + `id` + "`" + `: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_networking_router_routes_v2.router_routes_1 686fe248-386c-4f70-9f6c-281607dad079 ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "router_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "routes",
+					Description: `See Argument Reference above. ## Notes The ` + "`" + `next_hop` + "`" + ` IP address must be directly reachable from the router at the ` + "`" + `` + "`" + `openstack_networking_router_routes_v2` + "`" + `` + "`" + ` resource creation time. You can ensure that by explicitly specifying a dependency on the ` + "`" + `` + "`" + `openstack_networking_router_interface_v2` + "`" + `` + "`" + ` resource that connects the next hop to the router, as in the example above. ## Import Routing entries can be imported using a router ` + "`" + `id` + "`" + `: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_networking_router_routes_v2.router_routes_1 686fe248-386c-4f70-9f6c-281607dad079 ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
 			Type:             "openstack_networking_router_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Manages a V2 router resource within OpenStack.`,
 			Description:      ``,
 			Icon:             "router-gray.svg",
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"router",
 				"v2",
 			},
@@ -9119,12 +9752,12 @@ var (
 					Description: `(Optional) Indicates whether or not to create a distributed router. The default policy setting in Neutron restricts usage of this property to administrative users only.`,
 				},
 				resource.Attribute{
-					Name:        "external_gateway",
-					Description: `(`,
-				},
-				resource.Attribute{
 					Name:        "external_network_id",
 					Description: `(Optional) The network UUID of an external gateway for the router. A router with an external gateway is required if any compute instances or load balancers will be using floating IPs. Changing this updates the external gateway of the router.`,
+				},
+				resource.Attribute{
+					Name:        "external_qos_policy_id",
+					Description: `(Optional) The QoS policy UUID that will be applied on the external gateway for the router. Changing this updates the external gateway of the router.`,
 				},
 				resource.Attribute{
 					Name:        "enable_snat",
@@ -9191,11 +9824,11 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "external_gateway",
+					Name:        "external_network_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "external_network_id",
+					Name:        "external_qos_policy_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -9249,11 +9882,11 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "external_gateway",
+					Name:        "external_network_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "external_network_id",
+					Name:        "external_qos_policy_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -9289,11 +9922,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_secgroup_rule_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Manages a V2 Neutron security group rule resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"secgroup",
 				"rule",
 				"v2",
@@ -9334,6 +9968,10 @@ var (
 				resource.Attribute{
 					Name:        "remote_group_id",
 					Description: `(Optional) The remote group id, the value needs to be an Openstack ID of a security group in the same tenant. Changing this creates a new security group rule.`,
+				},
+				resource.Attribute{
+					Name:        "remote_address_group_id",
+					Description: `(Optional) The remote address group id, the value needs to be an OpenStack ID of an address group in the same tenant. Changing this creates a new security group rule. This argument is mutually exclusive with ` + "`" + `remote_ip_prefix` + "`" + ` and ` + "`" + `remote_group_id` + "`" + `.`,
 				},
 				resource.Attribute{
 					Name:        "security_group_id",
@@ -9377,6 +10015,10 @@ var (
 				},
 				resource.Attribute{
 					Name:        "remote_group_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "remote_address_group_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -9426,6 +10068,10 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "remote_address_group_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "security_group_id",
 					Description: `See Argument Reference above.`,
 				},
@@ -9438,11 +10084,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_secgroup_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Manages a V2 Neutron security group resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"secgroup",
 				"v2",
 			},
@@ -9466,6 +10113,10 @@ var (
 				resource.Attribute{
 					Name:        "delete_default_rules",
 					Description: `(Optional) Whether or not to delete the default egress security rules. This is ` + "`" + `false` + "`" + ` by default. See the below note for more information.`,
+				},
+				resource.Attribute{
+					Name:        "stateful",
+					Description: `(Optional) Indicates if the security group is stateful or stateless. Update of the stateful argument is allowed when there is no port associated with the security group. Available only in OpenStack environments with the ` + "`" + `stateful-security-group` + "`" + ` extension. Defaults to true.`,
 				},
 				resource.Attribute{
 					Name:        "tags",
@@ -9525,13 +10176,34 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
+			Type:             "openstack_networking_segment_v2",
+			Category:         "Networking / Neutron",
+			ShortDescription: `Manages a Neutron network segment resource within OpenStack.`,
+			Description:      ``,
+			Keywords: []string{
+				"networking",
+				"neutron",
+				"segment",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create a Neutron network. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new segment.`,
+				},
+			},
+			Attributes: []resource.Attribute{},
+		},
+		&resource.Resource{
+			Name:             "",
 			Type:             "openstack_networking_subnet_route_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Creates a routing entry on a OpenStack V2 subnet.`,
 			Description:      ``,
 			Icon:             "network-gray.svg",
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"subnet",
 				"route",
 				"v2",
@@ -9592,12 +10264,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_subnet_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Manages a V2 Neutron subnet resource within OpenStack.`,
 			Description:      ``,
 			Icon:             "network-gray.svg",
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"subnet",
 				"v2",
 			},
@@ -9643,10 +10316,6 @@ var (
 					Description: `(Optional) The owner of the subnet. Required if admin wants to create a subnet for another tenant. Changing this creates a new subnet.`,
 				},
 				resource.Attribute{
-					Name:        "allocation_pools",
-					Description: `(`,
-				},
-				resource.Attribute{
 					Name:        "allocation_pool",
 					Description: `(Optional) A block declaring the start and end range of the IP addresses available for use with DHCP in this subnet. Multiple ` + "`" + `allocation_pool` + "`" + ` blocks can be declared, providing the subnet with more than one range of IP addresses to use with DHCP. However, each IP range must be from the same CIDR that the subnet is part of. The ` + "`" + `allocation_pool` + "`" + ` block is documented below.`,
 				},
@@ -9667,8 +10336,16 @@ var (
 					Description: `(Optional) An array of DNS name server names used by hosts in this subnet. Changing this updates the DNS name servers for the existing subnet.`,
 				},
 				resource.Attribute{
-					Name:        "host_routes",
-					Description: `(`,
+					Name:        "dns_publish_fixed_ip",
+					Description: `(Optional) Whether to publish DNS records for IPs from this subnet. Defaults is false.`,
+				},
+				resource.Attribute{
+					Name:        "service_types",
+					Description: `(Optional) An array of service types used by the subnet. Changing this updates the service types for the existing subnet.`,
+				},
+				resource.Attribute{
+					Name:        "segment_id",
+					Description: `(Optional) The segment ID of the subnet. This is used to specify which segment the subnet belongs to when using Neutron's routed provider networks. Available when neutron segment extension is enabled.`,
 				},
 				resource.Attribute{
 					Name:        "subnetpool_id",
@@ -9680,7 +10357,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "tags",
-					Description: `(Optional) A set of string tags for the subnet. The deprecated ` + "`" + `allocation_pools` + "`" + ` block supports:`,
+					Description: `(Optional) A set of string tags for the subnet. The ` + "`" + `allocation_pool` + "`" + ` block supports:`,
 				},
 				resource.Attribute{
 					Name:        "start",
@@ -9688,23 +10365,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "end",
-					Description: `(Required) The ending address. The ` + "`" + `allocation_pool` + "`" + ` block supports:`,
-				},
-				resource.Attribute{
-					Name:        "start",
-					Description: `(Required) The starting address.`,
-				},
-				resource.Attribute{
-					Name:        "end",
-					Description: `(Required) The ending address. The ` + "`" + `host_routes` + "`" + ` block supports:`,
-				},
-				resource.Attribute{
-					Name:        "destination_cidr",
-					Description: `(Required) The destination CIDR.`,
-				},
-				resource.Attribute{
-					Name:        "next_hop",
-					Description: `(Required) The next hop in the route. ## Attributes Reference The following attributes are exported:`,
+					Description: `(Required) The ending address. ## Attributes Reference The following attributes are exported:`,
 				},
 				resource.Attribute{
 					Name:        "region",
@@ -9735,7 +10396,7 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "allocation_pools",
+					Name:        "allocation_pool",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -9751,7 +10412,11 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "host_routes",
+					Name:        "service_types",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "segment_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -9797,7 +10462,7 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "allocation_pools",
+					Name:        "allocation_pool",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -9813,7 +10478,11 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
-					Name:        "host_routes",
+					Name:        "service_types",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "segment_id",
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
@@ -9833,11 +10502,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_subnetpool_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Manages a V2 Neutron subnetpool resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"subnetpool",
 				"v2",
 			},
@@ -10057,11 +10727,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_networking_trunk_v2",
-			Category:         "Networking Resources",
+			Category:         "Networking / Neutron",
 			ShortDescription: `Manages a networking V2 trunk resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"networking",
+				"neutron",
 				"trunk",
 				"v2",
 			},
@@ -10188,13 +10859,109 @@ var (
 		},
 		&resource.Resource{
 			Name:             "",
+			Type:             "openstack_objectstorage_account_v1",
+			Category:         "Object Storage / Swift",
+			ShortDescription: `Manages a V1 account resource within OpenStack.`,
+			Description:      ``,
+			Keywords: []string{
+				"object",
+				"storage",
+				"swift",
+				"objectstorage",
+				"account",
+				"v1",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to create the account. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new account.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `(Optional) The project ID of the corresponding account. If omitted, the token's project ID is used. Changing this creates a new account.`,
+				},
+				resource.Attribute{
+					Name:        "metadata",
+					Description: `(Optional) A map of custom key/value pairs to associate with the account metadata. Changing the ` + "`" + `Quota-Bytes` + "`" + ` key value is allowed to be updated only by the cloud administrator. ## Attributes Reference The following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "metadata",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "headers",
+					Description: `A map of headers returned for the account.`,
+				},
+				resource.Attribute{
+					Name:        "bytes_used",
+					Description: `The number of bytes used by the account.`,
+				},
+				resource.Attribute{
+					Name:        "quota_bytes",
+					Description: `The number of bytes allowed for the account.`,
+				},
+				resource.Attribute{
+					Name:        "container_count",
+					Description: `The number of containers in the account.`,
+				},
+				resource.Attribute{
+					Name:        "object_count",
+					Description: `The number of objects in the account. ## Import This resource can be imported by specifying the project ID of the account: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_objectstorage_account_v1.account_1 1202b3d0aaa44cfc8b79475c007b0711 ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "metadata",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "headers",
+					Description: `A map of headers returned for the account.`,
+				},
+				resource.Attribute{
+					Name:        "bytes_used",
+					Description: `The number of bytes used by the account.`,
+				},
+				resource.Attribute{
+					Name:        "quota_bytes",
+					Description: `The number of bytes allowed for the account.`,
+				},
+				resource.Attribute{
+					Name:        "container_count",
+					Description: `The number of containers in the account.`,
+				},
+				resource.Attribute{
+					Name:        "object_count",
+					Description: `The number of objects in the account. ## Import This resource can be imported by specifying the project ID of the account: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_objectstorage_account_v1.account_1 1202b3d0aaa44cfc8b79475c007b0711 ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
 			Type:             "openstack_objectstorage_container_v1",
-			Category:         "Object Storage Resources",
+			Category:         "Object Storage / Swift",
 			ShortDescription: `Manages a V1 container resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"object",
 				"storage",
+				"swift",
 				"objectstorage",
 				"container",
 				"v1",
@@ -10226,7 +10993,11 @@ var (
 				},
 				resource.Attribute{
 					Name:        "versioning",
-					Description: `(Optional) Enable object versioning. The structure is described below.`,
+					Description: `(Optional) A boolean that can enable or disable object versioning. The default value is ` + "`" + `false` + "`" + `. To use this feature, your Swift version must be 2.24 or higher (as described in the [OpenStack Swift Ussuri release notes](https://docs.openstack.org/releasenotes/swift/ussuri.html#relnotes-2-24-0-stable-ussuri)), and a cloud administrator must have set the ` + "`" + `allow_object_versioning = true` + "`" + ` configuration option in Swift. If you cannot set this versioning type, you may want to consider using ` + "`" + `versioning_legacy` + "`" + ` instead.`,
+				},
+				resource.Attribute{
+					Name:        "versioning_legacy",
+					Description: `(Deprecated) Enable legacy object versioning. The structure is described below.`,
 				},
 				resource.Attribute{
 					Name:        "metadata",
@@ -10241,12 +11012,16 @@ var (
 					Description: `(Optional) The storage policy to be used for the container. Changing this creates a new container.`,
 				},
 				resource.Attribute{
+					Name:        "storage_class",
+					Description: `(Optional) The storage class to be used for the container. Changing this creates a new container. This option is only available in Ceph RGW Swift API implementation.`,
+				},
+				resource.Attribute{
 					Name:        "force_destroy",
-					Description: `(Optional, Default:false ) A boolean that indicates all objects should be deleted from the container so that the container can be destroyed without error. These objects are not recoverable. The ` + "`" + `versioning` + "`" + ` block supports:`,
+					Description: `(Optional, Default:false ) A boolean that indicates all objects should be deleted from the container so that the container can be destroyed without error. These objects are not recoverable. The ` + "`" + `versioning_legacy` + "`" + ` block supports:`,
 				},
 				resource.Attribute{
 					Name:        "type",
-					Description: `(Required) Versioning type which can be ` + "`" + `versions` + "`" + ` or ` + "`" + `history` + "`" + ` according to [Openstack documentation](https://docs.openstack.org/swift/latest/api/object_versioning.html).`,
+					Description: `(Required) Versioning type which can be ` + "`" + `versions` + "`" + ` or ` + "`" + `history` + "`" + ` according to [OpenStack documentation](https://docs.openstack.org/swift/latest/api/object_versioning.html).`,
 				},
 				resource.Attribute{
 					Name:        "location",
@@ -10281,6 +11056,10 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "versioning_legacy",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "metadata",
 					Description: `See Argument Reference above.`,
 				},
@@ -10290,6 +11069,10 @@ var (
 				},
 				resource.Attribute{
 					Name:        "storage_policy",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "storage_class",
 					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the name of the container: Some attributes can't be imported :`,
 				},
 			},
@@ -10323,6 +11106,10 @@ var (
 					Description: `See Argument Reference above.`,
 				},
 				resource.Attribute{
+					Name:        "versioning_legacy",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
 					Name:        "metadata",
 					Description: `See Argument Reference above.`,
 				},
@@ -10332,6 +11119,10 @@ var (
 				},
 				resource.Attribute{
 					Name:        "storage_policy",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "storage_class",
 					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the name of the container: Some attributes can't be imported :`,
 				},
 			},
@@ -10339,12 +11130,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_objectstorage_object_v1",
-			Category:         "Object Storage Resources",
+			Category:         "Object Storage / Swift",
 			ShortDescription: `Manages a V1 container object resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"object",
 				"storage",
+				"swift",
 				"objectstorage",
 				"v1",
 			},
@@ -10564,12 +11356,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_objectstorage_tempurl_v1",
-			Category:         "Object Storage Resources",
+			Category:         "Object Storage / Swift",
 			ShortDescription: `Generate a TempURL for a Swift container and object.`,
 			Description:      ``,
 			Keywords: []string{
 				"object",
 				"storage",
+				"swift",
 				"objectstorage",
 				"tempurl",
 				"v1",
@@ -10594,6 +11387,18 @@ var (
 				resource.Attribute{
 					Name:        "method",
 					Description: `(Optional) The method allowed when accessing this URL. Valid values are ` + "`" + `GET` + "`" + `, and ` + "`" + `POST` + "`" + `. Default is ` + "`" + `GET` + "`" + `.`,
+				},
+				resource.Attribute{
+					Name:        "split",
+					Description: `(Optional) Split is the string on which to split the object URL. Default is ` + "`" + `/v1/` + "`" + `.`,
+				},
+				resource.Attribute{
+					Name:        "key",
+					Description: `(Optional) The key to use when generating the tempurl. If not provided, the key will be read from the container or account metadata.`,
+				},
+				resource.Attribute{
+					Name:        "digest",
+					Description: `(Optional) The digest to use when generating the tempurl. Supported values are ` + "`" + `sha1` + "`" + `, ` + "`" + `sha256` + "`" + ` and ` + "`" + `sha512` + "`" + `. Default is ` + "`" + `sha1` + "`" + `.`,
 				},
 				resource.Attribute{
 					Name:        "regenerate",
@@ -10662,12 +11467,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_orchestration_stack_v1",
-			Category:         "Orchestration Resources",
+			Category:         "Orchestration / Heat",
 			ShortDescription: `Manages a V1 stack resource within OpenStack.`,
 			Description:      ``,
 			Icon:             "stack-gray.svg",
 			Keywords: []string{
 				"orchestration",
+				"heat",
 				"stack",
 				"v1",
 			},
@@ -10823,13 +11629,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_sharedfilesystem_securityservice_v2",
-			Category:         "Shared File System Resources",
+			Category:         "Shared Filesystem / Manila",
 			ShortDescription: `Configure a Shared File System security service.`,
 			Description:      ``,
 			Keywords: []string{
 				"shared",
-				"file",
-				"system",
+				"filesystem",
+				"manila",
 				"sharedfilesystem",
 				"securityservice",
 				"v2",
@@ -10921,7 +11727,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "server",
-					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the ID of the security service: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_sharedfilesystem_securityservice_v2.securityservice_1 <id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the ID of the security service: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_sharedfilesystem_securityservice_v2.securityservice_1 id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -10971,20 +11777,20 @@ var (
 				},
 				resource.Attribute{
 					Name:        "server",
-					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the ID of the security service: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_sharedfilesystem_securityservice_v2.securityservice_1 <id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `See Argument Reference above. ## Import This resource can be imported by specifying the ID of the security service: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_sharedfilesystem_securityservice_v2.securityservice_1 id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_sharedfilesystem_share_access_v2",
-			Category:         "Shared File System Resources",
+			Category:         "Shared Filesystem / Manila",
 			ShortDescription: `Configure a Shared File System share access list.`,
 			Description:      ``,
 			Keywords: []string{
 				"shared",
-				"file",
-				"system",
+				"filesystem",
+				"manila",
 				"sharedfilesystem",
 				"share",
 				"access",
@@ -10993,7 +11799,7 @@ var (
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
-					Description: `The region in which to obtain the V2 Shared File System client. A Shared File System client is needed to create a share access. Changing this creates a new share access.`,
+					Description: `(Optional) The region in which to obtain the V2 Shared File System client. A Shared File System client is needed to create a share access. Changing this creates a new share access.`,
 				},
 				resource.Attribute{
 					Name:        "share_id",
@@ -11037,7 +11843,11 @@ var (
 				},
 				resource.Attribute{
 					Name:        "access_key",
-					Description: `The access credential of the entity granted access. ## Import This resource can be imported by specifying the ID of the share and the ID of the share access, separated by a slash, e.g.: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_sharedfilesystem_share_access_v2.share_access_1 <share id>/<share access id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `The access credential of the entity granted access.`,
+				},
+				resource.Attribute{
+					Name:        "state",
+					Description: `The share access state. ## Import This resource can be imported by specifying the ID of the share and the ID of the share access, separated by a slash, e.g.: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_sharedfilesystem_share_access_v2.share_access_1 share_id/share_access_id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -11067,20 +11877,24 @@ var (
 				},
 				resource.Attribute{
 					Name:        "access_key",
-					Description: `The access credential of the entity granted access. ## Import This resource can be imported by specifying the ID of the share and the ID of the share access, separated by a slash, e.g.: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_sharedfilesystem_share_access_v2.share_access_1 <share id>/<share access id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `The access credential of the entity granted access.`,
+				},
+				resource.Attribute{
+					Name:        "state",
+					Description: `The share access state. ## Import This resource can be imported by specifying the ID of the share and the ID of the share access, separated by a slash, e.g.: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_sharedfilesystem_share_access_v2.share_access_1 share_id/share_access_id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_sharedfilesystem_share_v2",
-			Category:         "Shared File System Resources",
+			Category:         "Shared Filesystem / Manila",
 			ShortDescription: `Configure a Shared File System share.`,
 			Description:      ``,
 			Keywords: []string{
 				"shared",
-				"file",
-				"system",
+				"filesystem",
+				"manila",
 				"sharedfilesystem",
 				"share",
 				"v2",
@@ -11088,7 +11902,7 @@ var (
 			Arguments: []resource.Attribute{
 				resource.Attribute{
 					Name:        "region",
-					Description: `The region in which to obtain the V2 Shared File System client. A Shared File System client is needed to create a share. Changing this creates a new share.`,
+					Description: `(Optional) The region in which to obtain the V2 Shared File System client. A Shared File System client is needed to create a share. Changing this creates a new share.`,
 				},
 				resource.Attribute{
 					Name:        "name",
@@ -11204,7 +12018,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "all_metadata",
-					Description: `The map of metadata, assigned on the share, which has been explicitly and implicitly added. ## Import This resource can be imported by specifying the ID of the share: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_sharedfilesystem_share_v2.share_1 <id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `The map of metadata, assigned on the share, which has been explicitly and implicitly added. ## Import This resource can be imported by specifying the ID of the share: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_sharedfilesystem_share_v2.share_1 id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -11282,20 +12096,20 @@ var (
 				},
 				resource.Attribute{
 					Name:        "all_metadata",
-					Description: `The map of metadata, assigned on the share, which has been explicitly and implicitly added. ## Import This resource can be imported by specifying the ID of the share: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_sharedfilesystem_share_v2.share_1 <id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `The map of metadata, assigned on the share, which has been explicitly and implicitly added. ## Import This resource can be imported by specifying the ID of the share: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_sharedfilesystem_share_v2.share_1 id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_sharedfilesystem_sharenetwork_v2",
-			Category:         "Shared File System Resources",
+			Category:         "Shared Filesystem / Manila",
 			ShortDescription: `Configure a Shared File System share network.`,
 			Description:      ``,
 			Keywords: []string{
 				"shared",
-				"file",
-				"system",
+				"filesystem",
+				"manila",
 				"sharedfilesystem",
 				"sharenetwork",
 				"v2",
@@ -11371,7 +12185,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "ip_version",
-					Description: `The IP version of the share network. Can either be 4 or 6. ## Import This resource can be imported by specifying the ID of the share network: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_sharedfilesystem_sharenetwork_v2.sharenetwork_1 <id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `The IP version of the share network. Can either be 4 or 6. ## Import This resource can be imported by specifying the ID of the share network: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_sharedfilesystem_sharenetwork_v2.sharenetwork_1 id ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 			Attributes: []resource.Attribute{
@@ -11421,18 +12235,157 @@ var (
 				},
 				resource.Attribute{
 					Name:        "ip_version",
-					Description: `The IP version of the share network. Can either be 4 or 6. ## Import This resource can be imported by specifying the ID of the share network: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_sharedfilesystem_sharenetwork_v2.sharenetwork_1 <id> ` + "`" + `` + "`" + `` + "`" + ``,
+					Description: `The IP version of the share network. Can either be 4 or 6. ## Import This resource can be imported by specifying the ID of the share network: ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_sharedfilesystem_sharenetwork_v2.sharenetwork_1 id ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+		},
+		&resource.Resource{
+			Name:             "",
+			Type:             "openstack_taas_tap_mirror_v2",
+			Category:         "TaaS / Neutron",
+			ShortDescription: `Manages a V2 Neutron Tap Mirror resource within OpenStack tap-as-a-service extension.`,
+			Description:      ``,
+			Keywords: []string{
+				"taas",
+				"neutron",
+				"tap",
+				"mirror",
+				"v2",
+			},
+			Arguments: []resource.Attribute{
+				resource.Attribute{
+					Name:        "region",
+					Description: `(Optional) The region in which to obtain the V2 Networking client. A Networking client is needed to create an endpoint group. If omitted, the ` + "`" + `region` + "`" + ` argument of the provider is used. Changing this creates a new group.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `(Optional) The name of the Tap Mirror. Changing this updates the name of the existing Tap Mirror.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `(Optional) The human-readable description for the Tap Mirror. Changing this updates the description of the existing Tap Mirror.`,
+				},
+				resource.Attribute{
+					Name:        "tenant_id",
+					Description: `(Optional) The owner of the Tap Mirror. Required if admin wants to create a Tap Mirror for another project. Changing this creates a new Tap Mirror.`,
+				},
+				resource.Attribute{
+					Name:        "port_id",
+					Description: `(Required) The Port ID of the Tap Mirror, this will be the source of the mirrored traffic, and this traffic will be tunneled into the GRE or ERSPAN v1 tunnel. The tunnel itself is not starting from this port. Changing this creates a new Tap Mirror.`,
+				},
+				resource.Attribute{
+					Name:        "mirror_type",
+					Description: `(Required) The type of the mirroring, can be ` + "`" + `gre` + "`" + ` or ` + "`" + `erspanv1` + "`" + `. Changing this creates a new Tap Mirror.`,
+				},
+				resource.Attribute{
+					Name:        "remote_ip",
+					Description: `(Required) The remote IP of the Tap Mirror, this will be the remote end of the GRE or ERSPAN v1 tunnel. Changing this creates a new Tap Mirror.`,
+				},
+				resource.Attribute{
+					Name:        "directions",
+					Description: `(Required) A block declaring the directions to be mirrored and their identifiers. One block has to be declared with at least one direction. Changing this creates a new Tap Mirror. The ` + "`" + `directions` + "`" + ` block supports:`,
+				},
+				resource.Attribute{
+					Name:        "in",
+					Description: `(Optional) Declares ingress traffic to the port will be mirrored. The value is the identifier of the ERSPAN or GRE session between the source and destination, this must be unique within the project.`,
+				},
+				resource.Attribute{
+					Name:        "out",
+					Description: `(Optional) Declares egress traffic will be mirrored. The value is the identifier of the ERSPAN or GRE session between the source and destination, this must be unique within the project. ## Attributes Reference The following attributes are exported:`,
+				},
+				resource.Attribute{
+					Name:        "id",
+					Description: `Id of the Tap Mirror.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `Id of the OpenStack project.`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tenant_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "port_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "mirror_type",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tenant_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "directions",
+					Description: `See Argument Reference above. ## Import Tap Mirrors can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_taas_tap_mirror_v2.tap_mirror_1 0837b488-f0e2-4689-99b3-e3ed531f9b10 ` + "`" + `` + "`" + `` + "`" + ``,
+				},
+			},
+			Attributes: []resource.Attribute{
+				resource.Attribute{
+					Name:        "id",
+					Description: `Id of the Tap Mirror.`,
+				},
+				resource.Attribute{
+					Name:        "project_id",
+					Description: `Id of the OpenStack project.`,
+				},
+				resource.Attribute{
+					Name:        "region",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "name",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "description",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tenant_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "port_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "mirror_type",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "tenant_id",
+					Description: `See Argument Reference above.`,
+				},
+				resource.Attribute{
+					Name:        "directions",
+					Description: `See Argument Reference above. ## Import Tap Mirrors can be imported using the ` + "`" + `id` + "`" + `, e.g. ` + "`" + `` + "`" + `` + "`" + ` $ terraform import openstack_taas_tap_mirror_v2.tap_mirror_1 0837b488-f0e2-4689-99b3-e3ed531f9b10 ` + "`" + `` + "`" + `` + "`" + ``,
 				},
 			},
 		},
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_vpnaas_endpoint_group_v2",
-			Category:         "VPNaaS Resources",
+			Category:         "VPNaaS / Neutron",
 			ShortDescription: `Manages a V2 Neutron Endpoint Group resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"vpnaas",
+				"neutron",
 				"endpoint",
 				"group",
 				"v2",
@@ -11529,11 +12482,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_vpnaas_ike_policy_v2",
-			Category:         "VPNaaS Resources",
+			Category:         "VPNaaS / Neutron",
 			ShortDescription: `Manages a V2 Neutron IKE policy resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"vpnaas",
+				"neutron",
 				"ike",
 				"policy",
 				"v2",
@@ -11557,15 +12511,15 @@ var (
 				},
 				resource.Attribute{
 					Name:        "auth_algorithm",
-					Description: `(Optional) The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512. Default is sha1. Changing this updates the algorithm of the existing policy.`,
+					Description: `(Optional) The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512, aes-xcbc, aes-cmac. Default is sha1. Changing this updates the algorithm of the existing policy.`,
 				},
 				resource.Attribute{
 					Name:        "encryption_algorithm",
-					Description: `(Optional) The encryption algorithm. Valid values are 3des, aes-128, aes-192 and so on. The default value is aes-128. Changing this updates the existing policy.`,
+					Description: `(Optional) The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256, aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV). The default value is aes-128. Changing this updates the existing policy.`,
 				},
 				resource.Attribute{
 					Name:        "pfs",
-					Description: `(Optional) The perfect forward secrecy mode. Valid values are Group2, Group5 and Group14. Default is Group5. Changing this updates the existing policy.`,
+					Description: `(Optional) The perfect forward secrecy mode. Valid values are group2, group5 and group14 to group31. Default is group5. Changing this updates the existing policy.`,
 				},
 				resource.Attribute{
 					Name:        "phase1_negotiation_mode",
@@ -11573,7 +12527,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "ike_version",
-					Description: `(Optional) The IKE mode. A valid value is v1 or v2. Default is v1. Changing this updates the existing policy.`,
+					Description: `(Optional) The IKE version. A valid value is v1 or v2. Default is v1. Changing this updates the existing policy.`,
 				},
 				resource.Attribute{
 					Name:        "lifetime",
@@ -11678,11 +12632,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_vpnaas_ipsec_policy_v2",
-			Category:         "VPNaaS Resources",
+			Category:         "VPNaaS / Neutron",
 			ShortDescription: `Manages a V2 Neutron IPSec policy resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"vpnaas",
+				"neutron",
 				"ipsec",
 				"policy",
 				"v2",
@@ -11706,7 +12661,7 @@ var (
 				},
 				resource.Attribute{
 					Name:        "auth_algorithm",
-					Description: `(Optional) The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512. Default is sha1. Changing this updates the algorithm of the existing policy.`,
+					Description: `(Optional) The authentication hash algorithm. Valid values are sha1, sha256, sha384, sha512, aes-xcbc, aes-cmac. Default is sha1. Changing this updates the algorithm of the existing policy.`,
 				},
 				resource.Attribute{
 					Name:        "encapsulation_mode",
@@ -11714,15 +12669,15 @@ var (
 				},
 				resource.Attribute{
 					Name:        "encryption_algorithm",
-					Description: `(Optional) The encryption algorithm. Valid values are 3des, aes-128, aes-192 and so on. The default value is aes-128. Changing this updates the existing policy.`,
+					Description: `(Optional) The encryption algorithm. Valid values are 3des, aes-128, aes-192, aes-256, aes-KKK-ctr, aes-KKK-ccm-II, aes-KKK-gcm-II (with KKK = 128/192/256 bits key size and II = 8/12/16 octets ICV). The default value is aes-128. Changing this updates the existing policy.`,
 				},
 				resource.Attribute{
 					Name:        "pfs",
-					Description: `(Optional) The perfect forward secrecy mode. Valid values are Group2, Group5 and Group14. Default is Group5. Changing this updates the existing policy.`,
+					Description: `(Optional) The perfect forward secrecy mode. Valid values are group2, group5 and group14 to group31. Default is group5. Changing this updates the existing policy.`,
 				},
 				resource.Attribute{
 					Name:        "transform_protocol",
-					Description: `(Optional) The transform protocol. Valid values are ESP, AH and AH-ESP. Changing this updates the existing policy. Default is ESP.`,
+					Description: `(Optional) The transform protocol. Valid values are esp, ah and ah-esp. Changing this updates the existing policy. Default is ESP.`,
 				},
 				resource.Attribute{
 					Name:        "lifetime",
@@ -11827,12 +12782,13 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_vpnaas_service_v2",
-			Category:         "VPNaaS Resources",
+			Category:         "VPNaaS / Neutron",
 			ShortDescription: `Manages a V2 Neutron VPN service resource within OpenStack.`,
 			Description:      ``,
 			Icon:             "vpn-gray.svg",
 			Keywords: []string{
 				"vpnaas",
+				"neutron",
 				"service",
 				"v2",
 			},
@@ -11964,11 +12920,12 @@ var (
 		&resource.Resource{
 			Name:             "",
 			Type:             "openstack_vpnaas_site_connection_v2",
-			Category:         "VPNaaS Resources",
+			Category:         "VPNaaS / Neutron",
 			ShortDescription: `Manages a V2 Neutron IPSec site connection resource within OpenStack.`,
 			Description:      ``,
 			Keywords: []string{
 				"vpnaas",
+				"neutron",
 				"site",
 				"connection",
 				"v2",
@@ -12202,105 +13159,114 @@ var (
 
 	resourcesMap = map[string]int{
 
-		"openstack_blockstorage_qos_association_v3":          0,
-		"openstack_blockstorage_qos_v3":                      1,
-		"openstack_blockstorage_quotaset_v2":                 2,
-		"openstack_blockstorage_quotaset_v3":                 3,
-		"openstack_blockstorage_volume_attach_v2":            4,
-		"openstack_blockstorage_volume_attach_v3":            5,
-		"openstack_blockstorage_volume_type_access_v3":       6,
-		"openstack_blockstorage_volume_type_v3":              7,
-		"openstack_blockstorage_volume_v1":                   8,
-		"openstack_blockstorage_volume_v2":                   9,
+		"openstack_bgpvpn_network_associate_v2":              0,
+		"openstack_bgpvpn_port_associate_v2":                 1,
+		"openstack_bgpvpn_router_associate_v2":               2,
+		"openstack_bgpvpn_v2":                                3,
+		"openstack_blockstorage_qos_association_v3":          4,
+		"openstack_blockstorage_qos_v3":                      5,
+		"openstack_blockstorage_quotaset_v3":                 6,
+		"openstack_blockstorage_volume_attach_v3":            7,
+		"openstack_blockstorage_volume_type_access_v3":       8,
+		"openstack_blockstorage_volume_type_v3":              9,
 		"openstack_blockstorage_volume_v3":                   10,
-		"openstack_compute_flavor_access_v2":                 11,
-		"openstack_compute_flavor_v2":                        12,
-		"openstack_compute_floatingip_associate_v2":          13,
-		"openstack_compute_floatingip_v2":                    14,
-		"openstack_compute_instance_v2":                      15,
-		"openstack_compute_interface_attach_v2":              16,
-		"openstack_compute_keypair_v2":                       17,
-		"openstack_compute_quotaset_v2":                      18,
-		"openstack_compute_secgroup_v2":                      19,
-		"openstack_compute_servergroup_v2":                   20,
-		"openstack_compute_volume_attach_v2":                 21,
-		"openstack_containerinfra_cluster_v1":                22,
-		"openstack_containerinfra_clustertemplate_v1":        23,
-		"openstack_containerinfra_nodegroup_v1":              24,
-		"openstack_db_configuration_v1":                      25,
-		"openstack_db_database_v1":                           26,
-		"openstack_db_instance_v1":                           27,
-		"openstack_db_user_v1":                               28,
-		"openstack_dns_recordset_v2":                         29,
-		"openstack_dns_transfer_accept_v2":                   30,
-		"openstack_dns_transfer_request_v2":                  31,
+		"openstack_compute_aggregate_v2":                     11,
+		"openstack_compute_flavor_access_v2":                 12,
+		"openstack_compute_flavor_v2":                        13,
+		"openstack_compute_instance_v2":                      14,
+		"openstack_compute_interface_attach_v2":              15,
+		"openstack_compute_keypair_v2":                       16,
+		"openstack_compute_quotaset_v2":                      17,
+		"openstack_compute_servergroup_v2":                   18,
+		"openstack_compute_volume_attach_v2":                 19,
+		"openstack_containerinfra_cluster_v1":                20,
+		"openstack_containerinfra_clustertemplate_v1":        21,
+		"openstack_containerinfra_nodegroup_v1":              22,
+		"openstack_db_configuration_v1":                      23,
+		"openstack_db_database_v1":                           24,
+		"openstack_db_instance_v1":                           25,
+		"openstack_db_user_v1":                               26,
+		"openstack_dns_quota_v2":                             27,
+		"openstack_dns_recordset_v2":                         28,
+		"openstack_dns_transfer_accept_v2":                   29,
+		"openstack_dns_transfer_request_v2":                  30,
+		"openstack_dns_zone_share_v2":                        31,
 		"openstack_dns_zone_v2":                              32,
-		"openstack_fw_firewall_v1":                           33,
-		"openstack_fw_policy_v1":                             34,
-		"openstack_fw_rule_v1":                               35,
+		"openstack_fw_group_v2":                              33,
+		"openstack_fw_policy_v2":                             34,
+		"openstack_fw_rule_v2":                               35,
 		"openstack_identity_application_credential_v3":       36,
 		"openstack_identity_ec2_credential_v3":               37,
 		"openstack_identity_endpoint_v3":                     38,
 		"openstack_identity_group_v3":                        39,
-		"openstack_identity_project_v3":                      40,
-		"openstack_identity_role_assignment_v3":              41,
-		"openstack_identity_role_v3":                         42,
-		"openstack_identity_service_v3":                      43,
-		"openstack_identity_user_membership_v3":              44,
-		"openstack_identity_user_v3":                         45,
-		"openstack_images_image_access_accept_v2":            46,
-		"openstack_images_image_access_v2":                   47,
-		"openstack_images_image_v2":                          48,
-		"openstack_keymanager_container_v1":                  49,
-		"openstack_keymanager_order_v1":                      50,
-		"openstack_keymanager_secret_v1":                     51,
-		"openstack_lb_l7policy_v2":                           52,
-		"openstack_lb_l7rule_v2":                             53,
-		"openstack_lb_listener_v2":                           54,
-		"openstack_lb_loadbalancer_v2":                       55,
-		"openstack_lb_member_v1":                             56,
-		"openstack_lb_member_v2":                             57,
-		"openstack_lb_members_v2":                            58,
-		"openstack_lb_monitor_v1":                            59,
-		"openstack_lb_monitor_v2":                            60,
-		"openstack_lb_pool_v1":                               61,
-		"openstack_lb_pool_v2":                               62,
-		"openstack_lb_quota_v2":                              63,
-		"openstack_lb_vip_v1":                                64,
-		"openstack_networking_addressscope_v2":               65,
-		"openstack_networking_floatingip_associate_v2":       66,
-		"openstack_networking_floatingip_v2":                 67,
-		"openstack_networking_network_v2":                    68,
-		"openstack_networking_port_secgroup_associate_v2":    69,
-		"openstack_networking_port_v2":                       70,
-		"openstack_networking_qos_bandwidth_limit_rule_v2":   71,
-		"openstack_networking_qos_dscp_marking_rule_v2":      72,
-		"openstack_networking_qos_minimum_bandwidth_rule_v2": 73,
-		"openstack_networking_qos_policy_v2":                 74,
-		"openstack_networking_quota_v2":                      75,
-		"openstack_networking_rbac_policy_v2":                76,
-		"openstack_networking_router_interface_v2":           77,
-		"openstack_networking_router_route_v2":               78,
-		"openstack_networking_router_v2":                     79,
-		"openstack_networking_secgroup_rule_v2":              80,
-		"openstack_networking_secgroup_v2":                   81,
-		"openstack_networking_subnet_route_v2":               82,
-		"openstack_networking_subnet_v2":                     83,
-		"openstack_networking_subnetpool_v2":                 84,
-		"openstack_networking_trunk_v2":                      85,
-		"openstack_objectstorage_container_v1":               86,
-		"openstack_objectstorage_object_v1":                  87,
-		"openstack_objectstorage_tempurl_v1":                 88,
-		"openstack_orchestration_stack_v1":                   89,
-		"openstack_sharedfilesystem_securityservice_v2":      90,
-		"openstack_sharedfilesystem_share_access_v2":         91,
-		"openstack_sharedfilesystem_share_v2":                92,
-		"openstack_sharedfilesystem_sharenetwork_v2":         93,
-		"openstack_vpnaas_endpoint_group_v2":                 94,
-		"openstack_vpnaas_ike_policy_v2":                     95,
-		"openstack_vpnaas_ipsec_policy_v2":                   96,
-		"openstack_vpnaas_service_v2":                        97,
-		"openstack_vpnaas_site_connection_v2":                98,
+		"openstack_identity_inherit_role_assignment_v3":      40,
+		"openstack_identity_limit_v3":                        41,
+		"openstack_identity_project_v3":                      42,
+		"openstack_identity_registered_limit_v3":             43,
+		"openstack_identity_role_assignment_v3":              44,
+		"openstack_identity_role_v3":                         45,
+		"openstack_identity_service_v3":                      46,
+		"openstack_identity_user_membership_v3":              47,
+		"openstack_identity_user_v3":                         48,
+		"openstack_images_image_access_accept_v2":            49,
+		"openstack_images_image_access_v2":                   50,
+		"openstack_images_image_v2":                          51,
+		"openstack_keymanager_container_v1":                  52,
+		"openstack_keymanager_order_v1":                      53,
+		"openstack_keymanager_secret_v1":                     54,
+		"openstack_lb_flavor_v2":                             55,
+		"openstack_lb_flavorprofile_v2":                      56,
+		"openstack_lb_l7policy_v2":                           57,
+		"openstack_lb_l7rule_v2":                             58,
+		"openstack_lb_listener_v2":                           59,
+		"openstack_lb_loadbalancer_v2":                       60,
+		"openstack_lb_member_v2":                             61,
+		"openstack_lb_members_v2":                            62,
+		"openstack_lb_monitor_v2":                            63,
+		"openstack_lb_pool_v2":                               64,
+		"openstack_lb_quota_v2":                              65,
+		"openstack_networking_address_group_v2":              66,
+		"openstack_networking_addressscope_v2":               67,
+		"openstack_networking_bgp_peer_v2":                   68,
+		"openstack_networking_bgp_speaker_v2":                69,
+		"openstack_networking_floatingip_associate_v2":       70,
+		"openstack_networking_floatingip_v2":                 71,
+		"openstack_networking_network_v2":                    72,
+		"openstack_networking_port_secgroup_associate_v2":    73,
+		"openstack_networking_port_v2":                       74,
+		"openstack_networking_portforwarding_v2":             75,
+		"openstack_networking_qos_bandwidth_limit_rule_v2":   76,
+		"openstack_networking_qos_dscp_marking_rule_v2":      77,
+		"openstack_networking_qos_minimum_bandwidth_rule_v2": 78,
+		"openstack_networking_qos_policy_v2":                 79,
+		"openstack_networking_quota_v2":                      80,
+		"openstack_networking_rbac_policy_v2":                81,
+		"openstack_networking_router_interface_v2":           82,
+		"openstack_networking_router_route_v2":               83,
+		"openstack_networking_router_routes_v2":              84,
+		"openstack_networking_router_v2":                     85,
+		"openstack_networking_secgroup_rule_v2":              86,
+		"openstack_networking_secgroup_v2":                   87,
+		"openstack_networking_segment_v2":                    88,
+		"openstack_networking_subnet_route_v2":               89,
+		"openstack_networking_subnet_v2":                     90,
+		"openstack_networking_subnetpool_v2":                 91,
+		"openstack_networking_trunk_v2":                      92,
+		"openstack_objectstorage_account_v1":                 93,
+		"openstack_objectstorage_container_v1":               94,
+		"openstack_objectstorage_object_v1":                  95,
+		"openstack_objectstorage_tempurl_v1":                 96,
+		"openstack_orchestration_stack_v1":                   97,
+		"openstack_sharedfilesystem_securityservice_v2":      98,
+		"openstack_sharedfilesystem_share_access_v2":         99,
+		"openstack_sharedfilesystem_share_v2":                100,
+		"openstack_sharedfilesystem_sharenetwork_v2":         101,
+		"openstack_taas_tap_mirror_v2":                       102,
+		"openstack_vpnaas_endpoint_group_v2":                 103,
+		"openstack_vpnaas_ike_policy_v2":                     104,
+		"openstack_vpnaas_ipsec_policy_v2":                   105,
+		"openstack_vpnaas_service_v2":                        106,
+		"openstack_vpnaas_site_connection_v2":                107,
 	}
 )
 
