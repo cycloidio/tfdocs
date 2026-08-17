@@ -15,7 +15,7 @@ func main() {
 	var err error
 	switch os.Args[1] {
 	case "generate":
-		generate()
+		err = generate()
 	case "sync":
 		err = sync()
 	default:
